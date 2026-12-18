@@ -28,7 +28,7 @@ export function ProjectCover({
   const number = String(index + 1).padStart(2, "0");
 
   return (
-    <div className={cn("relative overflow-hidden bg-surface-2", className)}>
+    <div className={cn("@container relative overflow-hidden bg-surface-2", className)}>
       {cover ? (
         <Image
           src={cover.src}
@@ -52,7 +52,7 @@ export function ProjectCover({
           </div>
           <div className="relative flex items-end gap-4">
             <span aria-hidden="true" className="mb-2 hidden h-px w-8 shrink-0 bg-accent sm:block" />
-            <span className="font-heading text-[clamp(1.9rem,4.2vw,3.25rem)] leading-[0.95] font-semibold tracking-[-0.035em] text-fg">
+            <span className="min-w-0 font-heading text-[clamp(1.5rem,8.5cqw,3.25rem)] leading-[0.98] font-semibold tracking-[-0.035em] break-words text-fg">
               {project.title}
             </span>
           </div>

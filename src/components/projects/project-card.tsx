@@ -15,6 +15,8 @@ type ProjectCardProps = {
   project: Project;
   variant?: "flagship" | "default";
   showFeaturedBadge?: boolean;
+  /** Render category labels (used in the full project collection). */
+  showCategories?: boolean;
   className?: string;
   headingLevel?: "h2" | "h3";
 };
@@ -27,6 +29,7 @@ export function ProjectCard({
   project,
   variant = "default",
   showFeaturedBadge = false,
+  showCategories = false,
   className,
   headingLevel = "h3",
 }: ProjectCardProps) {
@@ -95,6 +98,13 @@ export function ProjectCard({
         >
           {project.summary}
         </p>
+
+        {showCategories && project.categories.length > 0 ? (
+          <p className="mt-4 font-mono text-[0.6875rem] leading-relaxed tracking-[0.1em] text-fg-muted uppercase">
+            <span className="sr-only">Categories: </span>
+            {project.categories.join(" / ")}
+          </p>
+        ) : null}
 
         {project.stack.length > 0 ? (
           <ul
