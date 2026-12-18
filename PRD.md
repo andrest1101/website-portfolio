@@ -147,8 +147,8 @@ The website uses a hybrid structure: a comprehensive homepage with anchored sect
 | `/projects`        | Complete project collection with category filtering. |
 | `/projects/[slug]` | Individual project case study.                       |
 | `/certificates`    | Complete certificate gallery.                        |
-| `/cv`              | CV preview or redirect to downloadable PDF.          |
-| `/404`             | Custom not-found experience.                         |
+| `/cv`              | CV download handler (serves the PDF, see FR8).      |
+| Not Found          | Custom 404 page via `src/app/not-found.tsx` (HTTP 404). |
 
 ### 5.2 Homepage Sections
 
@@ -188,7 +188,7 @@ Avoid unnecessarily long paragraphs.
 
 Purpose: Present the strongest evidence of technical ability.
 
-Show three featured projects.
+Show up to three featured projects that have verified content.
 
 Initial candidates:
 
@@ -196,7 +196,7 @@ Initial candidates:
 2. Sigap Netra.
 3. LiterasiAI.
 
-The final selection must be based on project quality, implementation progress, and the owner's actual contribution.
+The final selection must be based on project quality, implementation progress, and the owner's actual contribution. The homepage is data-driven: if fewer than three projects are verified as featured, show only the verified ones rather than inventing content.
 
 Each card includes:
 
@@ -255,7 +255,7 @@ Each certificate includes:
 - Image preview.
 - Relevant category.
 
-Display up to six certificates on the homepage and link to the complete gallery.
+Display up to six verified certificates on the homepage and link to the complete gallery. The homepage certificates section and its navigation link are hidden while no verified certificates exist; `/certificates` renders an honest empty state.
 
 #### 7. Contact
 
@@ -290,7 +290,11 @@ Content:
 
 Each project detail page must communicate more than a list of features.
 
-### Required Sections
+### Section Template
+
+Each project detail page is rendered from a shared case-study template. A section is rendered only when verified content for it exists. Sections without verified content are omitted rather than filled with placeholders.
+
+Template sections:
 
 1. Project Overview.
 2. Problem Statement.
@@ -307,7 +311,7 @@ Each project detail page must communicate more than a list of features.
 13. Repository and Live Demo Links.
 14. Related Projects.
 
-Not every project needs every section if the information is unavailable.
+Not every project needs every section. Render only sections whose information is verified and available.
 
 Never invent:
 
@@ -353,7 +357,7 @@ Projects, certificates, skills, education, and experience must come from typed c
 
 ### FR5 — Project Filtering
 
-The `/projects` page must support filtering by relevant technology or category.
+The `/projects` page must support filtering by project category. A project may belong to multiple categories.
 
 Filters must work without requiring a backend.
 
@@ -382,9 +386,9 @@ Version 1.1:
 ### FR8 — CV
 
 - Provide a downloadable PDF.
-- Use a stable `/cv` route.
+- Use a stable `/cv` route implemented as a server route handler that returns the PDF as an attachment.
 - Include a clear download action.
-- Do not expose a broken or missing file.
+- Do not expose a broken or missing file. If the PDF is not configured, the route returns 404 and CV download CTAs are hidden across the UI.
 
 ### FR9 — SEO
 
@@ -398,7 +402,7 @@ Version 1.1:
 
 ### FR10 — Analytics
 
-Integrate privacy-conscious Vercel Analytics and Speed Insights when deployment is ready.
+Integrate privacy-conscious Vercel Analytics and Speed Insights only after deployment is ready (Phase 11). Gate them behind an environment flag so development and preview builds do not load analytics scripts.
 
 ### FR11 — Error Handling
 
