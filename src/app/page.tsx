@@ -1,17 +1,25 @@
-export default function Home() {
+import { AboutSection } from "@/components/sections/about";
+import { CertificatesSection } from "@/components/sections/certificates";
+import { ContactSection } from "@/components/sections/contact";
+import { ExperienceSection } from "@/components/sections/experience";
+import { FeaturedProjects } from "@/components/sections/featured-projects";
+import { Hero } from "@/components/sections/hero";
+import { SkillsSection } from "@/components/sections/skills";
+import { getVerifiedCertificates } from "@/lib/content";
+
+export default function HomePage() {
+  const certificates = getVerifiedCertificates();
+  const hasCertificates = certificates.length > 0;
+
   return (
     <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
-      <section
-        id="top"
-        className="flex min-h-[70svh] flex-col items-center justify-center gap-6 px-5 py-16 text-center"
-      >
-        <p className="eyebrow">Design system foundation</p>
-        <h1 className="type-hero max-w-4xl">Andre Robert Silitonga</h1>
-        <p className="type-lead measure-narrow">
-          Building thoughtful digital products through software, engineering, and continuous
-          learning.
-        </p>
-      </section>
+      <Hero />
+      <AboutSection />
+      <FeaturedProjects />
+      <ExperienceSection />
+      <SkillsSection />
+      {hasCertificates ? <CertificatesSection certificates={certificates} /> : null}
+      <ContactSection index={hasCertificates ? "06" : "05"} />
     </main>
   );
 }

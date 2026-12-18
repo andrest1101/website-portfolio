@@ -29,12 +29,9 @@ type SiteHeaderProps = {
 export function SiteHeader({ items }: SiteHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const scrolled = useScrolled();
-  const trackedIds = useMemo(
-    () => items.filter((item) => item.id !== "top").map((item) => item.id),
-    [items],
-  );
+  const trackedIds = useMemo(() => items.map((item) => item.id), [items]);
   const activeSection = useActiveSection(trackedIds);
-  const activeId = activeSection ?? "top";
+  const activeId = activeSection;
 
   return (
     <header

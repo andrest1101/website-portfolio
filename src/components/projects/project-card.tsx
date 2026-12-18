@@ -1,0 +1,140 @@
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
+
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { getProjectIndex } from "@/lib/content";
+import { cn } from "@/lib/utils";
+import type { Project } from "@/types/content";
+
+import { ProjectCover } from "./project-cover";
+import { ProjectLinks } from "./project-links";
+import { ProjectStatusLabel } from "./project-status";
+
+type ProjectCardProps = {
+  project: Project;
+  variant?: "flagship" | "default";
+  showFeaturedBadge?: boolean;
+  className?: string;
+  headingLevel?: "h2" | "h3";
+};
+
+/**
+ * Shared project card. `flagship` uses a horizontal editorial composition on
+ * desktop; `default` is a consistent vertical card for grids and listings.
+ */
+export function ProjectCard({
+  project,
+  variant = "default",
+  showFeaturedBadge = false,
+  className,
+  headingLevel = "h3",
+}: ProjectCardProps) {
+  const Heading = headingLevel;
+  const isFlagship = variant === "flagship";
+  const index = getProjectIndex(project.slug);
+  const titleId = `project-${project.slug}-${variant}-title`;
+  const showFeaturedLabel = showFeaturedBadge && project.featured;
+  const showMetaRow = showFeaturedLabel || project.status !== undefined;
+
+  return (
+    <article
+      aria-labelledby={titleId}
+      className={cn(
+        "group relative flex h-full overflow-hidden rounded-2xl border border-border bg-surface transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-fg/20 hover:shadow-[0_24px_48px_-32px_rgba(0,0,0,0.35)]",
+        isFlagship ? "flex-col md:grid md:grid-cols-[1.05fr_1fr]" : "flex-col",
+        className,
+      )}
+    >
+      <ProjectCover
+        project={project}
+        index={index}
+        sizes={
+          isFlagship
+            ? "(min-width: 768px) 55vw, 100vw"
+            : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+        }
+        className={
+          isFlagship
+            ? "aspect-[16/10] border-b border-border md:aspect-auto md:h-full md:min-h-[24rem] md:border-r md:border-b-0"
+            : "aspect-[16/10] border-b border-border"
+        }
+      />
+
+      <div className={cn("flex flex-1 flex-col", isFlagship ? "p-6 sm:p-8" : "p-5 sm:p-6")}>
+        {showMetaRow ? (
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            {showFeaturedLabel ? <Badge variant="accent">Featured</Badge> : null}
+            {project.status ? <ProjectStatusLabel status={project.status} /> : null}
+          </div>
+        ) : null}
+
+        <Heading
+          id={titleId}
+          className={cn(
+            "font-heading font-semibold tracking-[-0.025em] text-fg",
+            showMetaRow ? "mt-4" : "",
+            isFlagship
+              ? "text-2xl leading-[1.1] sm:text-3xl md:text-[2.125rem]"
+              : "text-xl leading-snug sm:text-[1.375rem]",
+          )}
+        >
+          <Link
+            href={`/projects/${project.slug}`}
+            className="rounded-sm transition-colors duration-200 hover:text-accent-strong focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
+          >
+            {project.title}
+          </Link>
+        </Heading>
+
+        <p
+          className={cn(
+            "mt-3 text-fg-muted",
+            isFlagship ? "type-body measure" : "text-sm leading-relaxed sm:text-[0.9375rem]",
+          )}
+        >
+          {project.summary}
+        </p>
+
+        {project.stack.length > 0 ? (
+          <ul
+            aria-label={`${project.title} technology stack`}
+            className={cn("flex flex-wrap gap-1.5", isFlagship ? "mt-6" : "mt-5")}
+          >
+            {project.stack.map((technology) => (
+              <li key={technology}>
+                <Badge variant="outline" className="tracking-[0.02em] normal-case">
+                  {technology}
+                </Badge>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-x-5 gap-y-2 pt-6">
+          {isFlagship ? (
+            <Button asChild className="rounded-full">
+              <Link
+                href={`/projects/${project.slug}`}
+                aria-label={`View ${project.title} case study`}
+              >
+                View case study
+                <ArrowRight aria-hidden="true" strokeWidth={1.9} />
+              </Link>
+            </Button>
+          ) : (
+            <Link
+              href={`/projects/${project.slug}`}
+              aria-label={`View ${project.title} case study`}
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm font-medium text-fg transition-colors duration-200 hover:text-accent-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+            >
+              Case study
+              <ArrowRight aria-hidden="true" className="size-4" strokeWidth={1.9} />
+            </Link>
+          )}
+          <ProjectLinks project={project} />
+        </div>
+      </div>
+    </article>
+  );
+}

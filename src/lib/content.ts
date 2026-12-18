@@ -109,6 +109,30 @@ export function getVerifiedSocialLinks(): SocialLink[] {
   return socialLinks.filter((link) => getSafeSocialHref(link) !== undefined);
 }
 
+/** Format a `YYYY-MM` or `YYYY-MM-DD` issue date without timezone drift. */
+export function formatCertificateDate(value: string): string {
+  const match = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(value);
+
+  if (!match) {
+    return value;
+  }
+
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3] ?? "1");
+  const date = new Date(Date.UTC(year, month - 1, day));
+
+  if (Number.isNaN(date.getTime())) {
+    return value;
+  }
+
+  return new Intl.DateTimeFormat("en-US", {
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(date);
+}
+
 /** Verified certificates only. */
 export function getVerifiedCertificates(): Certificate[] {
   return certificates;
@@ -116,6 +140,32 @@ export function getVerifiedCertificates(): Certificate[] {
 
 export function hasVerifiedCertificates(): boolean {
   return certificates.length > 0;
+}
+
+export type ProjectLinkItem = {
+  kind: "repository" | "live" | "demo";
+  label: string;
+  href: string;
+};
+
+/** Verified project links with safe, absolute destinations. */
+export function getProjectLinks(project: Project): ProjectLinkItem[] {
+  const entries: Array<[ProjectLinkItem["kind"], string, string | undefined]> = [
+    ["live", "Live demo", project.links.live],
+    ["repository", "Repository", project.links.repository],
+    ["demo", "Demo video", project.links.demo],
+  ];
+
+  return entries.flatMap(([kind, label, value]) => {
+    const href = getSafeExternalUrl(value);
+    return href ? [{ kind, label, href }] : [];
+  });
+}
+
+/** Zero-based position of a project in the published collection. */
+export function getProjectIndex(slug: string): number {
+  const index = projects.findIndex((project) => project.slug === slug);
+  return index === -1 ? 0 : index;
 }
 
 export type ContactEmail = {
