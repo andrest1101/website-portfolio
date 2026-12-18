@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
 
+import { Footer } from "@/components/layout/footer";
 import { MotionProvider } from "@/components/layout/motion-provider";
+import { Navbar } from "@/components/layout/navbar";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -69,13 +71,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
       className={cn("font-sans", geistSans.variable, geistMono.variable, spaceGrotesk.variable)}
     >
-      <body className="min-h-svh bg-bg text-fg antialiased">
+      <body className="flex min-h-svh flex-col bg-bg text-fg antialiased">
         <ThemeProvider>
           <MotionProvider>
             <a href="#main-content" className="skip-link">
-              Skip to content
+              Skip to main content
             </a>
+            <Navbar />
             {children}
+            <Footer />
           </MotionProvider>
         </ThemeProvider>
       </body>
