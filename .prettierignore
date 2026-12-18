@@ -1,0 +1,19 @@
+# dependencies and build output
+node_modules
+.next
+out
+coverage
+
+# lockfile and generated files
+pnpm-lock.yaml
+next-env.d.ts
+
+# static assets
+public
+
+# documentation is maintained manually
+*.md
+
+# env
+.env*
+!.env.example

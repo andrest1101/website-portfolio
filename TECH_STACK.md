@@ -203,7 +203,7 @@ For v1, use `mailto:` and social links.
 
 ## 6. UI Utilities
 
-`shadcn init` generates `src/lib/utils.ts` with the shared `cn()` helper and installs `clsx`, `tailwind-merge`, and related shadcn dependencies. Reuse that helper; do not install or create duplicates.
+`shadcn init` generates `src/lib/utils.ts` with the shared `cn()` helper. With the current shadcn CLI (4.24.x) that helper is re-exported from the `cn` package; the CLI also installs the other dependencies the generated primitives need (`lucide-react`, `radix-ui`, `class-variance-authority`, `tw-animate-css`). Reuse that helper; do not install or create duplicates.
 
 Do not create unnecessary abstraction layers.
 
@@ -439,7 +439,7 @@ pnpm dlx shadcn@latest add dialog sheet
 
 # 6. Add remaining approved dependencies
 #    Check package.json first: shadcn init already installs lucide-react,
-#    clsx, tailwind-merge, class-variance-authority (and possibly tw-animate-css).
+#    radix-ui, class-variance-authority, cn, tw-animate-css, and the shadcn CLI.
 pnpm add motion next-themes
 pnpm add -D prettier prettier-plugin-tailwindcss
 ```
