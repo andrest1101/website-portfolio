@@ -30,7 +30,7 @@ export const profile: Profile = {
     height: 1869,
   },
   photoAbout: {
-    src: "/images/profile/andre-about.jpg",
+    src: "/images/profile/andre-about-side.jpg",
     alt: "Andre Robert Silitonga mengenakan kaus putih menoleh ke samping di tepi pantai",
     width: 1920,
     height: 1532,

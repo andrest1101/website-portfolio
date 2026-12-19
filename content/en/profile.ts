@@ -30,7 +30,7 @@ export const profile: Profile = {
     height: 1869,
   },
   photoAbout: {
-    src: "/images/profile/andre-about.jpg",
+    src: "/images/profile/andre-about-side.jpg",
     alt: "Andre Robert Silitonga in a white shirt looking to the side on a beach",
     width: 1920,
     height: 1532,

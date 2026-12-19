@@ -560,7 +560,7 @@ Every icon-only button must have an accessible label.
 - Real professional cutouts: `public/images/profile/andre-portrait.webp` (base) and `public/images/profile/andre-dragon.webp` (silver-chrome dragon overlay), both 1400×1869 WebP with alpha, served through `next/image`. Full-resolution originals stay in the gitignored `source-assets/profile/`.
 - Hero: the two layers share one container, `object-fit`, and `object-position`; a pointer-following feathered radial mask reveals the dragon cutout, with a full-swap toggle for touch and keyboard users.
 - Static per-layer alignment is expressed with `--dragon-x`, `--dragon-y`, and `--dragon-scale` around a face anchor. Open `?debugPortrait=1` to overlay both cutouts with a labeled grid and readout (`base` and `dragon` modes isolate each layer).
-- About: a separate side-profile beach portrait, `public/images/profile/andre-about.jpg` (1920×1532), shown in the same 16:10 frame as before with the face centered.
+- About: a separate side-profile beach portrait, `public/images/profile/andre-about-side.jpg` (1920×1532), shown in the same 16:10 frame as before with the face centered.
 - Optimized formats (AVIF/WebP) delivered by Next.js image optimization.
 - Natural appearance.
 - Appropriate alt text; the decorative overlay is `aria-hidden` with an empty alt.
