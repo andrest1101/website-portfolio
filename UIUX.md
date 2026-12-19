@@ -286,7 +286,7 @@ Visual treatment (expressive direction approved by owner):
 
 - Clear typography as the primary focus, with the brand name underlined by an animated accent rule.
 - One technical grid motif plus two soft, slow-drifting brand-tinted aura orbs and a pointer-reactive spotlight within the green/neutral palette.
-- Staggered entrance choreography: eyebrow, headline, positioning, tagline, CTAs, social links, and stats rise in sequence; the portrait frame reveals with a compact clip-path/scale settle.
+- Staggered entrance choreography: eyebrow, headline, positioning, tagline, a typewriter focus line, CTAs, social links, and stats rise in sequence; the portrait frame reveals with a compact clip-path/scale settle.
 - A circular rotating text badge overlapping the portrait frame plus floating location and focus chips.
 - No generic multi-color gradient blobs; the palette remains green/neutral.
 
@@ -503,32 +503,38 @@ Motion must express hierarchy, respond to intent, and make the interface feel al
 
 ### Choreography
 
-- **Hero:** CSS-keyframed entrance for eyebrow, headline, positioning, tagline, CTAs, social links, and stats; a clip-path/scale frame reveal for the portrait; slow-drifting aura orbs; rotating circular text badge; pulse dot on the availability pill; pointer-tracked spotlight (`--mx`/`--my`).
+- **Hero:** CSS-keyframed entrance for eyebrow, headline, positioning, tagline, CTAs, social links, and stats; a typewriter focus line that cycles verified `currentFocus` phrases after hydration; a clip-path/scale frame reveal for the portrait; slow-drifting aura orbs; rotating circular text badge; pulse dot on the availability pill; pointer-tracked spotlight (`--mx`/`--my`).
 - **Page enter:** `src/app/template.tsx` applies a short transform-only rise on route change so every page enters without hiding content.
-- **Toolkit marquee:** a continuous CSS strip under the hero listing verified tools, duplicated for seamless looping, masked at the edges, paused on hover/focus, with a static screen-reader list.
+- **Toolkit marquee:** a draggable strip under the hero listing verified tools. It auto-scrolls slowly, supports pointer drag with momentum, arrow-key panning, pause on hover/focus, and a screen-reader list. Under reduced motion the automatic scroll stops but manual dragging still works.
 - **Scroll reveals:** progressive-enhancement `Reveal` wrapper with `up`, `left`, `right`, `zoom`, and `fade` variants. Hidden only after hydration for below-fold elements; content stays visible in server HTML and for no-JS/reduced-motion visitors.
+- **Text effects:** section headings split into letter spans that flip in 3D with a stagger when they enter the viewport. The accessible title stays as plain text; the animated glyphs are `aria-hidden` and only armed after hydration.
 
 ### Scroll-driven effects
 
-- Native CSS `animation-timeline: view()` where supported (`@supports`) for slow image parallax and growing rules; static fallback otherwise.
+- Native CSS `animation-timeline: view()` where supported (`@supports`) for slow image parallax, growing rules, and the experience timeline draw; static fallback otherwise.
 - Top reading-progress bar driven by scroll position (`transform: scaleX`).
-- Section heading oversized ghost indices with a growing hairline rule.
+- Section heading oversized ghost indices with a growing hairline rule and letter-flip titles.
 
 ### Interactive effects
 
 - Pointer-driven 3D tilt + spotlight on project, certificate, experience, skill, and about cards (fine pointers only; subtle strength caps).
 - Magnetic primary CTAs with capped translation.
-- Image hover zoom and a sheen sweep on project covers and certificate previews.
-- Circular theme wipe using the View Transitions API when available; instant switch otherwise.
+- Image hover zoom and a sheen sweep on project covers, the About portrait, and certificate previews.
+- Sliding active pill and icon settle in the theme toggle. Theme changes use a circular View Transitions wipe from the button, with a JS overlay circle fallback for browsers without View Transitions.
+- Underline, arrow, icon, and chip micro-interactions on nav links, social links, project cards, footer links, and skill chips.
+
+### Motion preference
+
+The site follows `prefers-reduced-motion` by default. A compact Motion toggle (footer and mobile menu) lets a visitor explicitly opt into full motion when their operating system requests reduced motion; this choice is stored in `localStorage` and applied before paint through `data-motion="full"`.
 
 ### Accessibility & Performance
 
-- Respect `prefers-reduced-motion`: every keyframe, scroll-driven effect, tilt, magnetic transform, and view transition is disabled; content renders in its final visible state.
+- Respect `prefers-reduced-motion`: every keyframe, scroll-driven effect, tilt, magnetic transform, and view transition is disabled unless the visitor explicitly enables full motion; content renders in its final visible state.
 - All motion uses transform, opacity, clip-path, or filter — never layout-triggering properties.
-- Never hide essential content behind animation. Reveal wrappers must be progressive enhancement: content renders visible in HTML/CSS without JavaScript, and no-JS or reduced-motion users see the full content immediately. Do not rely on client-side animation state to make content visible.
+- Never hide essential content behind animation. Reveal wrappers and flip headings must be progressive enhancement: content renders visible in HTML/CSS without JavaScript, and no-JS or reduced-motion users see the full content immediately. Do not rely on client-side animation state to make content visible.
 - Lighthouse LCP element (hero heading/portrait) never starts at `opacity: 0`.
-- Continuous CSS animations stay decorative, use `pointer-events: none`, and pause on hover/focus where they carry text.
-- `MotionConfig` / media-query checks keep `motion/react` aligned with the user's reduced-motion preference.
+- Continuous animations stay decorative, use `pointer-events: none`, and pause on hover/focus where they carry text.
+- Media-query checks (not `MotionConfig`) keep `motion/react` aligned with the visitor's effective motion preference.
 
 ---
 
@@ -550,7 +556,7 @@ Every icon-only button must have an accessible label.
 
 ### Profile
 
-- Real professional photograph: `public/images/profile/andre.jpeg` (1086×1448 JPEG, served through `next/image`).
+- Real professional photograph: `public/images/profile/andre.jpeg` (842×1070 JPEG, served through `next/image`).
 - Portrait crop; upper-center `object-position` in the hero and a 16:10 crop in the About card.
 - Optimized formats (AVIF/WebP) delivered by Next.js image optimization.
 - Natural appearance.
