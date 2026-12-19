@@ -291,7 +291,7 @@ Visual treatment (expressive direction approved by owner):
 - One technical grid motif plus two soft, slow-drifting brand-tinted aura orbs and a pointer-reactive spotlight within the green/neutral palette.
 - Staggered entrance choreography: eyebrow, headline, positioning, tagline, a typewriter focus line, CTAs, social links, and stats rise in sequence; the portrait frame reveals with a compact clip-path/scale settle.
 - A vinyl play/pause badge at the bottom-left corner of the portrait, plus a floating focus chip at the top-right. Availability is stated once in the hero eyebrow row, not repeated on the portrait.
-- The portrait caption carries only the full name; location is not repeated there because it already appears in the eyebrow, About facts, and footer.
+- No caption under the portrait: the name is already in the header brand and the hero copy, so the top-left and bottom-right brackets stay perfectly symmetric.
 - No generic multi-color gradient blobs; the palette remains green/neutral.
 
 ### 6.3 About

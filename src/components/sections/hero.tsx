@@ -279,9 +279,7 @@ export async function Hero() {
                 </span>
               </div>
 
-              <figcaption className="mt-6 flex items-center justify-end pr-14 font-mono text-[10px] tracking-[0.12em] text-fg-muted uppercase sm:pr-16">
-                <span>{profile.fullName}</span>
-              </figcaption>
+              </div>
             </figure>
           ) : (
             <IdentityPlate
