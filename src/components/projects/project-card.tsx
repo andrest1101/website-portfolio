@@ -81,7 +81,7 @@ export function ProjectCard({
         >
           <Link
             href={`/projects/${project.slug}`}
-            className="rounded-sm transition-colors duration-200 hover:text-accent-strong focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
+            className="relative rounded-sm transition-colors duration-200 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-300 group-hover:after:scale-x-100 hover:text-accent-strong focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
           >
             {project.title}
           </Link>
@@ -110,7 +110,10 @@ export function ProjectCard({
           >
             {project.stack.map((technology) => (
               <li key={technology}>
-                <Badge variant="outline" className="tracking-[0.02em] normal-case">
+                <Badge
+                  variant="outline"
+                  className="tracking-[0.02em] normal-case transition-colors duration-300 group-hover:border-accent/35"
+                >
                   {technology}
                 </Badge>
               </li>
@@ -136,7 +139,11 @@ export function ProjectCard({
               className="inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm font-medium text-fg transition-colors duration-200 hover:text-accent-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
             >
               Case study
-              <ArrowRight aria-hidden="true" className="size-4" strokeWidth={1.9} />
+              <ArrowRight
+                aria-hidden="true"
+                className="size-4 transition-transform duration-300 group-hover:translate-x-0.5"
+                strokeWidth={1.9}
+              />
             </Link>
           )}
           <ProjectLinks project={project} />

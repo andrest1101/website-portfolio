@@ -59,7 +59,7 @@ export function SiteHeader({ items }: SiteHeaderProps) {
                     href={item.href}
                     aria-current={isActive ? "location" : undefined}
                     className={cn(
-                      "relative inline-flex h-11 items-center rounded-lg px-3 text-sm transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+                      "group relative inline-flex h-11 items-center rounded-lg px-3 text-sm transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
                       isActive
                         ? "font-medium text-fg"
                         : "text-fg-muted hover:bg-surface-2/70 hover:text-fg",
@@ -69,7 +69,7 @@ export function SiteHeader({ items }: SiteHeaderProps) {
                     <span
                       aria-hidden="true"
                       className={cn(
-                        "absolute inset-x-3 bottom-1.5 h-px origin-left bg-accent transition-transform duration-200",
+                        "absolute inset-x-3 bottom-1.5 h-px origin-left bg-accent transition-transform duration-300 group-hover:scale-x-100",
                         isActive ? "scale-x-100" : "scale-x-0",
                       )}
                     />

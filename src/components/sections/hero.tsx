@@ -7,12 +7,21 @@ import { profile } from "@content/profile";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { SocialLinks } from "@/components/ui/social-links";
+import { Typewriter } from "@/components/ui/typewriter";
 import { getAllProjects, getVerifiedCertificates, getVerifiedSocialLinks } from "@/lib/content";
 
 const identityRows = [
   { label: "Location", value: profile.location },
   { label: "Institution", value: profile.institution },
   { label: "Program", value: profile.program },
+] as const;
+
+/** Short, verified focus phrases drawn from profile.currentFocus. */
+const focusPhrases = [
+  "Software development",
+  "Mobile & web applications",
+  "AI integration",
+  "Digital product development",
 ] as const;
 
 function motionDelay(delay: number): CSSProperties {
@@ -171,6 +180,14 @@ export function Hero() {
 
           <p className="type-lead measure hero-lift mt-5" style={motionDelay(380)}>
             {profile.tagline}
+          </p>
+
+          <p
+            className="hero-lift mt-4 flex min-h-5 items-baseline gap-2 font-mono text-[0.625rem] tracking-[0.12em] text-fg-muted uppercase sm:text-[0.6875rem]"
+            style={motionDelay(430)}
+          >
+            <span className="shrink-0 text-accent-strong">Focus /</span>
+            <Typewriter phrases={focusPhrases} />
           </p>
 
           <div

@@ -3,6 +3,7 @@ import { cacheLife } from "next/cache";
 import Link from "next/link";
 
 import { Brand } from "@/components/layout/brand";
+import { MotionToggle } from "@/components/layout/motion-toggle";
 import { Container } from "@/components/ui/container";
 import { SocialLinks } from "@/components/ui/social-links";
 import { profile } from "@content/profile";
@@ -11,7 +12,7 @@ import { isCvAvailable } from "@/lib/cv";
 import { sectionNavItems } from "@/lib/navigation";
 
 const footerLinkClass =
-  "inline-flex min-h-11 items-center text-sm text-fg-muted transition-colors hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus rounded-md";
+  "group relative inline-flex min-h-11 items-center text-sm text-fg-muted transition-colors hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus rounded-md after:absolute after:inset-x-0 after:bottom-2 after:h-px after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-300 hover:after:scale-x-100";
 
 async function getCopyrightYear(): Promise<number> {
   "use cache";
@@ -84,7 +85,8 @@ export async function Footer() {
           <p>
             © {year} {profile.fullName}. All rights reserved.
           </p>
-          <div className="flex items-center gap-5">
+          <div className="flex flex-wrap items-center gap-3">
+            <MotionToggle showLabel />
             <span className="font-mono text-xs tracking-[0.08em] uppercase">
               {profile.location}
             </span>

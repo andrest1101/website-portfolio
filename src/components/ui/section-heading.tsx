@@ -1,5 +1,6 @@
 import * as React from "react";
 
+import { FlipText } from "@/components/ui/flip-text";
 import { cn } from "@/lib/utils";
 
 type SectionHeadingProps = {
@@ -38,7 +39,7 @@ function SectionHeading({
         <span aria-hidden="true" className="rule-grow h-px min-w-4 flex-1 bg-border" />
       </div>
       <h2 id={titleId} className="type-h2 relative mt-5">
-        {title}
+        {typeof title === "string" ? <FlipText text={title} /> : title}
       </h2>
       {description ? <p className="type-lead measure relative mt-4">{description}</p> : null}
     </div>

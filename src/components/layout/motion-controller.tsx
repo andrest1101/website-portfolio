@@ -1,9 +1,10 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 import type { RevealVariant } from "@/components/ui/reveal";
+import { getReducedMotionQuery, MOTION_EVENT, prefersReducedMotion } from "@/lib/motion";
 
 const TILT_PROPS = ["--rx", "--ry", "--lift"] as const;
 const SPOT_PROPS = ["--mx", "--my"] as const;
@@ -61,9 +62,17 @@ function revealVariant(value: string | undefined): RevealVariant {
  */
 export function MotionController() {
   const pathname = usePathname();
+  const [motionVersion, setMotionVersion] = useState(0);
 
   useEffect(() => {
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const handleMotionChange = () => setMotionVersion((version) => version + 1);
+    window.addEventListener(MOTION_EVENT, handleMotionChange);
+
+    return () => window.removeEventListener(MOTION_EVENT, handleMotionChange);
+  }, []);
+
+  useEffect(() => {
+    const reduceMotion = getReducedMotionQuery();
     const progress = document.querySelector<HTMLElement>("[data-scroll-progress]");
 
     let progressFrame = 0;
@@ -116,7 +125,7 @@ export function MotionController() {
     const handlePointerMove = (event: PointerEvent) => {
       if (
         event.pointerType === "touch" ||
-        reduceMotion.matches ||
+        prefersReducedMotion() ||
         !window.matchMedia("(pointer: fine)").matches
       ) {
         clearAll();
@@ -156,7 +165,7 @@ export function MotionController() {
             tiltCandidate.classList.add("is-tilting");
             tiltCandidate.style.setProperty("--ry", `${((px - 0.5) * strength * 2).toFixed(2)}deg`);
             tiltCandidate.style.setProperty("--rx", `${((0.5 - py) * strength * 2).toFixed(2)}deg`);
-            tiltCandidate.style.setProperty("--lift", "-6px");
+            tiltCandidate.style.setProperty("--lift", "-9px");
           }
         }
       }
@@ -175,7 +184,7 @@ export function MotionController() {
     };
 
     const handleReducedMotionChange = () => {
-      if (reduceMotion.matches) {
+      if (prefersReducedMotion()) {
         clearAll();
       }
       updateProgress();
@@ -187,7 +196,8 @@ export function MotionController() {
     document.addEventListener("pointermove", handlePointerMove, { passive: true });
     document.documentElement.addEventListener("pointerleave", clearAll);
     window.addEventListener("blur", clearAll);
-    reduceMotion.addEventListener("change", handleReducedMotionChange);
+    reduceMotion?.addEventListener("change", handleReducedMotionChange);
+    window.addEventListener(MOTION_EVENT, handleReducedMotionChange);
 
     return () => {
       if (progressFrame !== 0) {
@@ -199,7 +209,8 @@ export function MotionController() {
       document.removeEventListener("pointermove", handlePointerMove);
       document.documentElement.removeEventListener("pointerleave", clearAll);
       window.removeEventListener("blur", clearAll);
-      reduceMotion.removeEventListener("change", handleReducedMotionChange);
+      reduceMotion?.removeEventListener("change", handleReducedMotionChange);
+      window.removeEventListener(MOTION_EVENT, handleReducedMotionChange);
     };
   }, []);
 
@@ -208,7 +219,7 @@ export function MotionController() {
       return;
     }
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (prefersReducedMotion()) {
       return;
     }
 
@@ -239,6 +250,31 @@ export function MotionController() {
     }
 
     let observer: IntersectionObserver | undefined;
+    const flipObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) {
+            continue;
+          }
+
+          entry.target.classList.add("is-flipped");
+          flipObserver.unobserve(entry.target);
+        }
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.15 },
+    );
+
+    for (const element of document.querySelectorAll<HTMLElement>("[data-flip-text]")) {
+      const rect = element.getBoundingClientRect();
+
+      if (rect.top < viewportHeight * 0.92) {
+        element.classList.add("is-flipped");
+        continue;
+      }
+
+      element.setAttribute("data-flip-armed", "");
+      flipObserver.observe(element);
+    }
 
     if (staged.size > 0) {
       observer = new IntersectionObserver(
@@ -262,7 +298,7 @@ export function MotionController() {
               element.style.transform = "";
             };
 
-            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            if (prefersReducedMotion()) {
               restore();
               continue;
             }
@@ -294,6 +330,7 @@ export function MotionController() {
 
     return () => {
       observer?.disconnect();
+      flipObserver.disconnect();
 
       for (const [element, config] of staged) {
         config.disposed = true;
@@ -301,8 +338,13 @@ export function MotionController() {
         element.style.opacity = "";
         element.style.transform = "";
       }
+
+      for (const element of document.querySelectorAll<HTMLElement>("[data-flip-text]")) {
+        element.removeAttribute("data-flip-armed");
+        element.classList.remove("is-flipped");
+      }
     };
-  }, [pathname]);
+  }, [motionVersion, pathname]);
 
   return <div className="scroll-progress" data-scroll-progress aria-hidden="true" />;
 }

@@ -30,14 +30,16 @@ export function ProjectCover({
   return (
     <div className={cn("sheen @container relative overflow-hidden bg-surface-2", className)}>
       {cover ? (
-        <Image
-          src={cover.src}
-          alt={cover.alt}
-          fill
-          sizes={sizes}
-          priority={priority}
-          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
-        />
+        <div className="scroll-parallax absolute inset-0">
+          <Image
+            src={cover.src}
+            alt={cover.alt}
+            fill
+            sizes={sizes}
+            priority={priority}
+            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+          />
+        </div>
       ) : (
         <div
           aria-hidden="true"

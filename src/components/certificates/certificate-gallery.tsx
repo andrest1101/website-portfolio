@@ -78,7 +78,7 @@ export function CertificateGallery({ certificates, limit, className }: Certifica
               <article
                 data-tilt=""
                 data-tilt-strength="2.4"
-                className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface"
+                className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-colors duration-300 hover:border-accent/40"
               >
                 <button
                   type="button"
@@ -92,7 +92,7 @@ export function CertificateGallery({ certificates, limit, className }: Certifica
                       alt={certificate.image.alt}
                       fill
                       sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                      className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+                      className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.06]"
                     />
                   ) : (
                     <span
@@ -107,7 +107,7 @@ export function CertificateGallery({ certificates, limit, className }: Certifica
                   )}
                   <span
                     aria-hidden="true"
-                    className="absolute right-3 bottom-3 grid size-9 place-items-center rounded-full border border-border bg-surface/90 text-fg"
+                    className="absolute right-3 bottom-3 grid size-9 place-items-center rounded-full border border-border bg-surface/90 text-fg transition-transform duration-300 group-hover:scale-110"
                   >
                     <ZoomIn className="size-4" strokeWidth={1.9} />
                   </span>

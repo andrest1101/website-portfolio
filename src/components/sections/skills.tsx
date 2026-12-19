@@ -55,7 +55,7 @@ export function SkillsSection() {
                       <ul aria-label={`${group.category} skills`} className="flex flex-wrap gap-2">
                         {group.items.map((item) => (
                           <li key={item}>
-                            <span className="inline-flex min-h-9 items-center rounded-full border border-border bg-surface px-3.5 font-mono text-[0.6875rem] tracking-[0.02em] text-fg transition-colors duration-300 hover:border-accent hover:bg-accent hover:text-accent-fg sm:text-xs">
+                            <span className="inline-flex min-h-9 items-center rounded-full border border-border bg-surface px-3.5 font-mono text-[0.6875rem] tracking-[0.02em] text-fg transition-[color,background-color,border-color,transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-accent hover:bg-accent hover:text-accent-fg hover:shadow-[0_12px_28px_-18px_var(--accent)] sm:text-xs">
                               {item}
                             </span>
                           </li>

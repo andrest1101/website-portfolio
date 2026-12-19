@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 
 import { ThemeToggle } from "@/components/layout/theme-toggle";
+import { MotionToggle } from "@/components/layout/motion-toggle";
 import { buttonVariants } from "@/components/ui/button";
 import {
   Sheet,
@@ -94,6 +95,10 @@ export function MobileNav({ items, activeId, open, onOpenChange, onReturnFocus }
           <div className="flex items-center justify-between gap-4">
             <span className="eyebrow">Theme</span>
             <ThemeToggle />
+          </div>
+          <div className="flex items-center justify-between gap-4">
+            <span className="eyebrow">Motion</span>
+            <MotionToggle showLabel />
           </div>
           <SheetClose asChild>
             <Link

@@ -86,21 +86,26 @@ export function AboutSection() {
             className="group relative h-full overflow-hidden rounded-3xl border border-border bg-surface"
           >
             {profile.photo ? (
-              <div className="relative aspect-[16/10] overflow-hidden border-b border-border bg-surface-2">
-                <Image
-                  src={profile.photo.src}
-                  alt={profile.photo.alt}
-                  fill
-                  sizes="(min-width: 1024px) 40vw, 100vw"
-                  className="object-cover object-[center_24%] transition-transform duration-700 ease-out group-hover:scale-[1.05]"
-                />
+              <div className="sheen relative aspect-[16/10] overflow-hidden border-b border-border bg-surface-2">
+                <div className="scroll-parallax absolute inset-0">
+                  <Image
+                    src={profile.photo.src}
+                    alt={profile.photo.alt}
+                    fill
+                    sizes="(min-width: 1024px) 40vw, 100vw"
+                    className="object-cover object-[center_22%] transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+                  />
+                </div>
                 <div
                   aria-hidden="true"
                   className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent"
                 />
                 {profile.availability ? (
                   <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full border border-border bg-bg/90 px-3 py-1.5 font-mono text-[0.5625rem] leading-none tracking-[0.1em] text-fg uppercase backdrop-blur">
-                    <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
+                    <span aria-hidden="true" className="relative flex size-1.5">
+                      <span className="pulse-dot absolute inline-flex size-1.5 rounded-full bg-accent" />
+                      <span className="relative inline-flex size-1.5 rounded-full bg-accent" />
+                    </span>
                     Open to opportunities
                   </span>
                 ) : null}

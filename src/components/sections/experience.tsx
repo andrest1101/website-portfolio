@@ -40,19 +40,19 @@ export function ExperienceSection() {
             const isLast = index === experience.length - 1;
 
             return (
-              <li key={entry.title} className="relative pl-8 sm:pl-10">
+              <li key={entry.title} className="group/timeline relative pl-8 sm:pl-10">
                 <span
                   aria-hidden="true"
                   className={
                     isCollaborative
-                      ? "pulse-dot absolute top-7 left-0 z-10 size-3.5 rounded-full border-2 border-accent bg-accent"
-                      : "absolute top-7 left-0 z-10 size-3.5 rounded-full border-2 border-accent bg-bg"
+                      ? "pulse-dot absolute top-7 left-0 z-10 size-3.5 rounded-full border-2 border-accent bg-accent transition-transform duration-300 group-hover/timeline:scale-125"
+                      : "absolute top-7 left-0 z-10 size-3.5 rounded-full border-2 border-accent bg-bg transition-transform duration-300 group-hover/timeline:scale-125 group-hover/timeline:bg-accent"
                   }
                 />
                 {!isLast ? (
                   <span
                     aria-hidden="true"
-                    className="absolute top-10 -bottom-7 left-[6px] w-px bg-gradient-to-b from-accent/60 via-border to-border"
+                    className="timeline-line absolute top-10 -bottom-7 left-[6px] w-px bg-gradient-to-b from-accent/60 via-border to-border"
                   />
                 ) : null}
 
