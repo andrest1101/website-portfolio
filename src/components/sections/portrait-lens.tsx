@@ -2,7 +2,14 @@
 
 import { Sparkles, UserRound } from "lucide-react";
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type CSSProperties,
+} from "react";
 
 import { prefersReducedMotion } from "@/lib/motion";
 import { cn } from "@/lib/utils";
@@ -18,11 +25,39 @@ type PortraitLensProps = {
 
 const LERP = 0.18;
 
+/**
+ * Static per-layer correction for the two independently prepared cutouts.
+ * The dragon face sits slightly higher and left of the base face, so the
+ * overlay is nudged up/left around the face anchor. Tune with
+ * `?debugPortrait=1`.
+ */
+const DRAGON_ALIGNMENT = { x: "-0.5%", y: "0%", scale: 0.96 } as const;
+
+const emptySubscribe = () => () => {};
+
+function useDebugPortraitParam(): string | null {
+  return useSyncExternalStore(
+    emptySubscribe,
+    () => new URLSearchParams(window.location.search).get("debugPortrait"),
+    () => null,
+  );
+}
+
 function depth(scale: number): CSSProperties {
   return {
     "--depth-x": "6px",
     "--depth-y": "4px",
     "--depth-scale": scale,
+  } as CSSProperties;
+}
+
+function dragonTransform(): CSSProperties {
+  return {
+    "--dragon-x": DRAGON_ALIGNMENT.x,
+    "--dragon-y": DRAGON_ALIGNMENT.y,
+    "--dragon-scale": DRAGON_ALIGNMENT.scale,
+    transform: "translate3d(var(--dragon-x), var(--dragon-y), 0) scale(var(--dragon-scale))",
+    transformOrigin: "50% 28%",
   } as CSSProperties;
 }
 
@@ -41,6 +76,10 @@ export function PortraitLens({ base, overlay, sizes, labels, className }: Portra
   const state = useRef({ x: 50, y: 38, r: 0, targetX: 50, targetY: 38, targetR: 0, frame: 0 });
   const [showDragon, setShowDragon] = useState(false);
   const [overlayRequested, setOverlayRequested] = useState(false);
+  const debugParam = useDebugPortraitParam();
+  const debug = debugParam !== null && debugParam !== "0";
+  const debugBaseOnly = debugParam === "base";
+  const debugDragonOnly = debugParam === "dragon";
 
   const applyLens = useCallback(() => {
     const lens = lensRef.current;
@@ -62,7 +101,7 @@ export function PortraitLens({ base, overlay, sizes, labels, className }: Portra
   }, [applyLens, overlayRequested]);
 
   useEffect(() => {
-    if (showDragon) {
+    if (showDragon || debug) {
       return;
     }
 
@@ -140,7 +179,7 @@ export function PortraitLens({ base, overlay, sizes, labels, className }: Portra
         current.frame = 0;
       }
     };
-  }, [applyLens, overlayRequested, showDragon]);
+  }, [applyLens, debug, overlayRequested, showDragon]);
 
   function handleToggle() {
     const next = !showDragon;
@@ -191,20 +230,20 @@ export function PortraitLens({ base, overlay, sizes, labels, className }: Portra
           quality={90}
           className={cn(
             "pointer-events-none object-contain object-center transition-opacity duration-300",
-            showDragon && "opacity-0",
+            (showDragon || debugDragonOnly) && "opacity-0",
+            debug && !debugDragonOnly && "outline outline-2 outline-accent",
           )}
         />
 
-        {overlay && overlayRequested ? (
+        {overlay && (overlayRequested || debug) ? (
           <div
             ref={lensRef}
             aria-hidden="true"
             className={cn(
               "portrait-lens pointer-events-none absolute inset-0",
-              showDragon && "is-full",
+              (showDragon || debug) && "is-full",
             )}
           >
-            {/* Static alignment nudge for the separately prepared cutouts; it never changes on hover. */}
             <Image
               src={overlay.src}
               alt=""
@@ -212,11 +251,49 @@ export function PortraitLens({ base, overlay, sizes, labels, className }: Portra
               sizes={sizes}
               quality={90}
               fetchPriority="low"
-              className="-translate-x-[1%] translate-y-[7%] object-contain object-center"
+              style={dragonTransform()}
+              className={cn(
+                "object-contain object-center",
+                debug &&
+                  !debugBaseOnly &&
+                  (debugDragonOnly
+                    ? "outline outline-2 outline-[#f59e0b]"
+                    : "opacity-45 outline outline-2 outline-[#f59e0b]"),
+                debugBaseOnly && "opacity-0",
+              )}
             />
           </div>
         ) : null}
       </div>
+
+      {debug ? (
+        <>
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-20">
+            {[20, 25, 30, 35, 40, 45].map((percent) => (
+              <span
+                key={percent}
+                className="absolute inset-x-0 h-px bg-[#f59e0b]/50"
+                style={{ top: `${percent}%` }}
+              >
+                <em className="absolute top-0 left-1 -translate-y-1/2 font-mono text-[8px] leading-none text-[#b45309] not-italic">
+                  {percent}
+                </em>
+              </span>
+            ))}
+            {[45, 50, 55].map((percent) => (
+              <span
+                key={percent}
+                className="absolute inset-y-0 w-px bg-[#f59e0b]/40"
+                style={{ left: `${percent}%` }}
+              />
+            ))}
+          </div>
+          <span className="pointer-events-none absolute bottom-3 left-3 z-30 rounded-md border border-border bg-bg/90 px-2 py-1 font-mono text-[10px] tracking-[0.04em] text-fg">
+            {debugParam ?? "1"} · x {DRAGON_ALIGNMENT.x} · y {DRAGON_ALIGNMENT.y} · scale{" "}
+            {DRAGON_ALIGNMENT.scale.toFixed(2)}
+          </span>
+        </>
+      ) : null}
 
       {overlay ? (
         <button
