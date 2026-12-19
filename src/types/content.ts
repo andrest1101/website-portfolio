@@ -26,10 +26,17 @@ export type ProjectImage = {
   height?: number;
 };
 
+export type ProjectExtraLink = {
+  label: string;
+  href: string;
+};
+
 export type ProjectLinks = {
   repository?: string;
   live?: string;
   demo?: string;
+  /** Additional verified destinations, such as a separate device repository. */
+  extra?: ProjectExtraLink[];
 };
 
 export type ProjectChallenge = {

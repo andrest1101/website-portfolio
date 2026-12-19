@@ -29,7 +29,7 @@ export function ProjectLinks({ project, className }: ProjectLinksProps) {
         const Icon = linkIcons[link.kind];
 
         return (
-          <li key={link.kind}>
+          <li key={`${link.kind}-${link.href}`}>
             <a
               href={link.href}
               target="_blank"

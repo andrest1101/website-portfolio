@@ -151,8 +151,13 @@ export type ProjectLinkItem = {
 /** Verified project links with safe, absolute destinations. */
 export function getProjectLinks(project: Project): ProjectLinkItem[] {
   const entries: Array<[ProjectLinkItem["kind"], string, string | undefined]> = [
-    ["live", "Live demo", project.links.live],
     ["repository", "Repository", project.links.repository],
+    ...(project.links.extra ?? []).map((link): [ProjectLinkItem["kind"], string, string] => [
+      "repository",
+      link.label,
+      link.href,
+    ]),
+    ["live", "Live demo", project.links.live],
     ["demo", "Demo video", project.links.demo],
   ];
 

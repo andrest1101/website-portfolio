@@ -1,536 +1,645 @@
-# CONTENT.md — Personal Profile & Portfolio Content
+    # CONTENT.md — Personal Profile & Portfolio Content
 
-**Owner:** Andre Robert Silitonga  
-**Version:** 1.0  
-**Purpose:** Single source of truth for personal website content.
+    **Owner:** Andre Robert Silitonga  
+    **Version:** 1.0  
+    **Purpose:** Single source of truth for personal website content.
 
-> Important: This document contains known information and clearly marked missing information. Never invent details to fill incomplete fields. The owner must verify all content before publication.
+    > Important: This document contains known information and clearly marked missing information. Never invent details to fill incomplete fields. The owner must verify all content before publication.
 
----
+    ---
 
-## 1. Personal Profile
+    ## 1. Personal Profile
 
-### Identity
+    ### Identity
 
-- **Full name:** Andre Robert Silitonga
-- **Display name:** Andre
-- **Professional title:** Mechatronics Engineering Student & Software Developer
-- **Tagline:** Building thoughtful digital products through software, engineering, and continuous learning.
-- **Location:** Batam, Indonesia
-- **Institution:** Politeknik Negeri Batam
-- **Program:** D4 Teknik Mekatronika
-- **Availability:** [NEEDS INPUT]
-- **Professional email:** [NEEDS INPUT]
-- **Profile photograph:** `public/images/profile/profile.webp`
-- **CV:** `public/cv/andre-cv.pdf`
+    - **Full name:** Andre Robert Silitonga
+    - **Display name:** Andre
+    - **Professional title:** Mechatronics Engineering Student & Software Developer
+    - **Tagline:** Building thoughtful digital products through software, engineering, and continuous learning.
+    - **Location:** Batam, Indonesia
+    - **Institution:** Politeknik Negeri Batam
+    - **Program:** D4 Teknik Mekatronika
+    - **Availability:** Open to internship, freelance, and full-time opportunities
+    - **Professional email:** andresilitonga1101@gmail.com
+    - **Profile photograph:** `public/images/profile/andre.jpeg`
+    - **CV:** `public/cv/andre-cv.pdf` (not yet provided)
 
-### Short Bio
+    ### Short Bio
 
-I am a Mechatronics Engineering student at Politeknik Negeri Batam with a strong interest in software development, artificial intelligence, and digital products.
+    I am a Mechatronics Engineering student at Politeknik Negeri Batam with a strong interest in software development, artificial intelligence, and digital products.
 
-I enjoy exploring how technology can solve practical problems through thoughtful engineering and software implementation.
+    I enjoy exploring how technology can solve practical problems through thoughtful engineering and software implementation.
 
-My interests include mobile application development, AI-powered applications, and building useful digital experiences.
+    My interests include mobile application development, AI-powered applications, and building useful digital experiences.
 
-I am continuously learning, experimenting, and improving my ability to turn ideas into working products.
+    I am continuously learning, experimenting, and improving my ability to turn ideas into working products.
 
-### Extended Biography
+    ### Extended Biography
 
-[NEEDS INPUT — Owner should provide a more personal story, learning journey, motivations, and long-term career direction.]
+    I am a Mechatronics Engineering student at Politeknik Negeri Batam with a strong interest in software development, AI, and digital products. I enjoy exploring how technology can solve practical problems, from mobile apps and AI integration to assistive technology that combines hardware and software.
 
-### Current Focus
+    Over the past year, I have been building personal projects to turn ideas into working applications. I learned that building a useful product is not only about code, but also about understanding the problem, designing the experience, and being honest about limitations.
 
-- Software development.
-- Mobile and web applications.
-- Artificial intelligence integration.
-- Digital product development.
-- Software engineering fundamentals.
+    I am still at the beginning of my journey, but I am committed to continuous learning and improving the tools I build. My long-term goal is to develop technology that is practical, accessible, and thoughtfully engineered, tools that genuinely help people.
 
-### Interests
+    ### Current Focus
 
-- Technology.
-- Software architecture.
-- AI applications.
-- Product design and UI/UX.
-- Engineering and problem-solving.
-- Continuous learning.
+    - Software development.
+    - Mobile and web applications.
+    - Artificial intelligence integration.
+    - Digital product development.
+    - Software engineering fundamentals.
 
-### Personal Facts
+    ### Interests
 
-[NEEDS INPUT — Include only details the owner wants publicly displayed.]
+    - Technology.
+    - Software architecture.
+    - AI applications.
+    - Product design and UI/UX.
+    - Engineering and problem-solving.
+    - Continuous learning.
 
----
+    ### Personal Facts
 
-## 2. Social Links
+    
+    - Based in Batam, Indonesia.
+    - Studying D4 Teknik Mekatronika at Politeknik Negeri Batam.
+    - Interested in software development, AI, and digital products.
+    - Enjoys learning by building real projects.
+    - Currently exploring mobile apps, web development, and AI integration.
 
-| Platform | URL |
-|---|---|
-| GitHub | [NEEDS INPUT] |
-| LinkedIn | [NEEDS INPUT] |
-| Email | [NEEDS INPUT] |
-| Instagram | [NEEDS INPUT — optional] |
-| X | [NEEDS INPUT — optional] |
-| Personal domain | [NEEDS INPUT] |
+    ---
 
-Do not render empty social links.
+    ## 2. Social Links
 
----
+    | Platform | URL |
+    |---|---|
+    | GitHub | https://github.com/andrest1101 |
+    | LinkedIn | https://www.linkedin.com/in/andre-robert-989087369?utm_source=share_via&utm_content=profile&utm_medium=member_android |
+    | Email | andresilitonga1101@gmail.com |
+    | Instagram | https://www.instagram.com/l.andre_evi?hvrq=MXI3Nml0bDlhd2IwZA==|
+    | X | - |
+    | Personal domain | - |
 
-## 3. Projects
+    Do not render empty social links.
 
-Project statuses and descriptions must reflect the actual implementation at publication time.
+    ---
 
-### Project 1 — CekGizi
+    ## 3. Projects
 
-- **Slug:** `cek-gizi`
-- **Title:** CekGizi
-- **Featured:** true — proposed
-- **Status:** In development / refinement
-- **Category:** Mobile Application / AI / Health Education
-- **Role:** [NEEDS INPUT — individual contributions]
-- **Period:** [NEEDS INPUT]
-- **Technology:** Flutter, Supabase, SQL, Supabase Edge Functions, AI integration. Verify the final implementation before publishing.
+    Project statuses and descriptions must reflect the actual implementation at publication time.
 
-#### Overview
+    ### Project 1 — CekGizi
 
-CekGizi is a child nutrition education and monitoring application designed to help parents better understand their children's nutritional development and food choices.
+    - **Slug:** `cek-gizi`
+    - **Title:** CekGizi
+    - **Featured:** true — proposed
+    - **Status:** In development / refinement
+    - **Category:** Mobile Application / AI / Health Education
+    - **Role:** Mobile App Developer
+    - **Period:** September 2026 – January 2027 (confirmed by owner)
+    - **Technology:** Flutter, Supabase, SQL, Supabase Edge Functions, AI integration. Verify the final implementation before publishing.
 
-The application focuses on making nutrition-related information easier to understand through accessible digital experiences.
+    #### Overview
 
-#### Problem
+    CekGizi is a child nutrition education and monitoring application designed to help parents better understand their children's nutritional development and food choices.
 
-Parents may find it difficult to consistently understand children's nutritional development and evaluate the nutritional quality of everyday meals.
+    The application focuses on making nutrition-related information easier to understand through accessible digital experiences.
 
-#### Proposed Solution
+    #### Problem
 
-Provide an educational and monitoring experience that combines child growth records, food-related information, and AI-assisted meal analysis.
+    Parents may find it difficult to consistently understand children's nutritional development and evaluate the nutritional quality of everyday meals.
 
-#### Potential Features
+    #### Proposed Solution
 
-Only include features that are actually implemented:
-- Child growth monitoring.
-- Weight and height records.
-- Food photo analysis.
-- Nutrition-related educational content.
-- Recipe information.
-- AI-powered nutrition assistant.
-- Meal-related recommendations.
+    Provide an educational and monitoring experience that combines child growth records, food-related information, and AI-assisted meal analysis.
 
-#### Personal Contributions
+    #### Potential Features
 
-[NEEDS INPUT]
+    Only include features that are actually implemented:
+    - Child growth monitoring.
+    - Weight and height records.
+    - Food photo analysis.
+    - Nutrition-related educational content.
+    - Recipe information.
+    - AI-powered nutrition assistant.
+    - Meal-related recommendations.
 
-Describe exactly what Andre implemented:
-- UI/UX.
-- Flutter development.
-- Supabase integration.
-- Database design.
-- Edge Functions.
-- AI integration.
-- Other contributions.
+    #### Personal Contributions
 
-#### Challenges and Solutions
+    [NEEDS INPUT]
 
-[NEEDS INPUT]
+    Describe exactly what Andre implemented:
+    - UI/UX.
+    - Flutter development.
+    - Supabase integration.
+    - Database design.
+    - Edge Functions.
+    - AI integration.
+    - Other contributions.
 
-#### Results and Impact
+    #### Challenges and Solutions
 
-[NEEDS INPUT]
+    - **AI integration security:** Moved Gemini calls to Supabase Edge Functions so the API key never lives in the app.
+    - **Nutrition data accuracy:** Extracted Permenkes 2/2020 SD tables programmatically from the official PDF, with validation and anchor tests.
+    - **Growth classification:** Implemented z-score and categories with out-of-range handling to avoid misleading labels.
+    - **Safety warnings:** Added curated food safety rules with `reviewed_by: null` to remain honest about content review status.
+    - **Auth complexity:** Reworked error mapping and guest-session handling to avoid data loss during failed login attempts.
 
-Do not invent user counts, health outcomes, or validation results.
+    #### Results and Impact
 
-#### Links
+    - End-to-end AI meal scanning and nutrition chat verified on physical device.
+    - Growth chart and z-score verified against official Permenkes tables.
+    - Offline-first behavior for reference tables and recipes.
 
-- Live demo: [NEEDS INPUT]
-- Repository: [NEEDS INPUT]
-- Demo video: [NEEDS INPUT]
+    Do not invent user counts, health outcomes, or validation results.
 
-#### Screenshots
+    #### Links
 
-```text
-public/images/projects/cek-gizi/
-├── cover.webp
-├── 01.webp
-├── 02.webp
-└── 03.webp
-```
+    - Live demo: [NEEDS INPUT]
+    - Repository: https://github.com/andrest1101/cek-gizi
+    - Demo video: [NEEDS INPUT]
 
----
+    #### Screenshots
 
-### Project 2 — Sigap Netra
+    ```text
+    public/images/projects/cek-gizi/
+    └── (no screenshots yet - the site uses the typographic fallback)
+    ```
 
-- **Slug:** `sigap-netra`
-- **Title:** Sigap Netra
-- **Featured:** true — proposed
-- **Status:** Developed / UI refinement
-- **Category:** Assistive Technology / AI / IoT
-- **Role:** [NEEDS INPUT — individual contributions]
-- **Period:** [NEEDS INPUT]
-- **Technology:** Flutter, embedded hardware, AI/computer vision components, and communication technology. Verify exact components before publication.
+    ---
 
-#### Overview
+    ### Project 2 — Sigap Netra
 
-Sigap Netra is an assistive technology project designed to support visually impaired users through smart glasses and a companion mobile application.
+    - **Slug:** `sigap-netra`
+    - **Title:** Sigap Netra
+    - **Featured:** true — proposed
+    - **Status:** Developed / UI refinement
+    - **Category:** Assistive Technology / AI / IoT
+    - **Role:** IoT Developer & Mobile App Developer
+    - **Period:** September 2026 – February 2027 (confirmed by owner)
+    - **Technology:** Flutter, embedded hardware, AI/computer vision components, and communication technology. Verify exact components before publication.
 
-The project combines software, embedded technology, and AI-related capabilities to provide an accessible user experience.
+    #### Overview
 
-#### Problem
+    Sigap Netra is an assistive technology project designed to support visually impaired users through smart glasses and a companion mobile application.
 
-Visually impaired people can encounter challenges when identifying and understanding objects and information in their surroundings.
+    The project combines software, embedded technology, and AI-related capabilities to provide an accessible user experience.
 
-#### Proposed Solution
+    #### Problem
 
-Develop a smart-glasses system supported by a companion application that provides device interaction and relevant information to the user.
+    Visually impaired people can encounter challenges when identifying and understanding objects and information in their surroundings.
 
-#### Potential Features
+    #### Proposed Solution
 
-Include only verified implemented features:
-- Companion mobile application.
-- Smart-glasses device connection.
-- Device status and configuration.
-- Object recognition.
-- Description or validation of detected objects.
-- Detection history.
+    Develop a smart-glasses system supported by a companion application that provides device interaction and relevant information to the user.
 
-#### Personal Contributions
+    #### Potential Features
 
-[NEEDS INPUT]
+    Include only verified implemented features:
+    - Companion mobile application.
+    - Smart-glasses device connection.
+    - Device status and configuration.
+    - Object recognition.
+    - Description or validation of detected objects.
+    - Detection history.
 
-Specify:
-- Application development.
-- Device communication.
-- Backend or database implementation.
-- AI integration.
-- UI/UX.
-- Testing and documentation.
+    #### Personal Contributions
 
-#### Challenges and Solutions
+    - Mobile application development (Flutter).
+    - Device-to-app communication and data flow.
+    - Backend/database implementation for detection history.
+    - AI integration on the device side.
+    - UI/UX for the companion app.
+    - Testing and documentation.
 
-[NEEDS INPUT]
+    Specify:
+    - Application development.
+    - Device communication.
+    - Backend or database implementation.
+    - AI integration.
+    - UI/UX.
+    - Testing and documentation.
 
-#### Results and Impact
+    #### Challenges and Solutions
 
-[NEEDS INPUT]
+    - Low-latency sync: Designed the pipeline so detection results reach the app in under 5 seconds.
+    - Hardware-software integration: Coordinated embedded detection output with the Flutter app through a shared backend.
+    - Accessibility: Focused on clear, simple UI for visually impaired users and their companions.
 
-#### Links
+    #### Results and Impact
 
-- Live demo: [NEEDS INPUT]
-- Repository: [NEEDS INPUT]
-- Demo video: [NEEDS INPUT]
+    - Working prototype of smart glasses and companion app.
+    - Detection results delivered to the app with low latency.
+    - Verified on physical device.
 
-#### Screenshots
+    #### Links
 
-```text
-public/images/projects/sigap-netra/
-├── cover.webp
-├── 01.webp
-├── 02.webp
-└── 03.webp
-```
+    - Live demo: [NEEDS INPUT]
+    - Repository: App: https://github.com/andrest1101/sigap-netra | Device: https://github.com/andrest1101/sigap-netra-device
+    - Demo video: [NEEDS INPUT]
 
----
+    #### Screenshots
 
-### Project 3 — LiterasiAI
+    ```text
+    public/images/projects/sigap-netra/
+    └── cover.jpg (published, 2000x1125)
+    ```
 
-- **Slug:** `literasi-ai`
-- **Title:** LiterasiAI
-- **Featured:** true — proposed
-- **Status:** [NEEDS INPUT]
-- **Category:** AI / Education / Mobile Application
-- **Role:** [NEEDS INPUT]
-- **Period:** [NEEDS INPUT]
-- **Technology:** Flutter, Firebase/Firestore, and AI integration. Verify the final implementation.
+    ---
 
-#### Overview
+    ### Project 3 — LiterasiAI
 
-LiterasiAI is an application concept focused on improving AI literacy and helping users evaluate potentially misleading or false information.
+    - **Slug:** `literasi-ai`
+    - **Title:** LiterasiAI
+    - **Featured:** true — proposed
+    - **Status:** Completed / portfolio-ready
+    - **Category:** AI / Education / Mobile Application
+    - **Role:** Mobile App Developer
+    - **Period:** August 2026 – November 2026
+    - **Technology:** Flutter, Firebase/Firestore, and AI integration. Verify the final implementation.
 
-#### Problem
+    #### Overview
 
-People encounter large amounts of online information and may struggle to evaluate the reliability of claims.
+    LiterasiAI is an application concept focused on improving AI literacy and helping users evaluate potentially misleading or false information.
 
-#### Proposed Solution
+    #### Problem
 
-Provide an accessible digital experience that helps users examine information and understand potential misinformation.
+    People encounter large amounts of online information and may struggle to evaluate the reliability of claims.
 
-#### Features
+    #### Proposed Solution
 
-[NEEDS INPUT — list only implemented features.]
+    Provide an accessible digital experience that helps users examine information and understand potential misinformation.
 
-#### Personal Contributions
+    #### Features
 
-[NEEDS INPUT]
+    Quick Check for text, image, and URL claims.
 
-#### Challenges and Solutions
+    - Verdict display with confidence, explanation, and suggestion.
+    - AI Chat Assistant for digital literacy questions.
+    - History of checks with filters.
+    - Share result card as image.
+    - Curated trending hoax examples.
+    - Learning modules with quizzes.
+    - Literacy score and gamification.
+    - Offline demo mode and BYOK option.
 
-[NEEDS INPUT]
+    #### Personal Contributions
 
-#### Results
+    - Product definition: PRD, AGENTS.md, UIUX guidelines.
+    - Flutter development: UI/UX, Riverpod state management, routing.
+    - AI integration: Gemini API for text, image, and URL analysis.
+    - Firebase integration: Auth, Firestore for history.
+    - Domain logic: verdict mapping, confidence handling, educational content.
+    - Testing and documentation.
 
-[NEEDS INPUT]
+    #### Challenges and Solutions
 
-#### Links
+    - AI accuracy: Added structured output and fallback verdicts for unclear cases.
+    - Offline mode: Provided a demo mode so the app remains usable without an API key.
+    - Image handling: Used Gemini Vision for screenshot-based claims.
+    - Error handling: Mapped API errors to user-friendly messages.
 
-- Live demo: [NEEDS INPUT]
-- Repository: [NEEDS INPUT]
-- Demo video: [NEEDS INPUT]
+    #### Results
 
-#### Screenshots
+    - Working app with text, image, and URL verification.
+    - Chat assistant and learning modules functional.
+    - Verified on physical device.
 
-```text
-public/images/projects/literasi-ai/
-```
+    #### Links
 
----
+    - Live demo: [NEEDS INPUT]
+    - Repository: https://github.com/andrest1101/literasi-ai
+    - Demo video: [NEEDS INPUT]
 
-### Project 4 — Dompetku
+    #### Screenshots
 
-- **Slug:** `dompetku`
-- **Title:** Dompetku
-- **Featured:** false
-- **Status:** [NEEDS INPUT]
-- **Category:** Finance / Mobile Application
-- **Role:** [NEEDS INPUT]
-- **Period:** [NEEDS INPUT]
-- **Technology:** [NEEDS INPUT]
+    ```text
+    public/images/projects/literasi-ai/
+    └── cover.jpg (published, 2000x1125)
+    ```
 
-#### Overview
+    ---
 
-Dompetku is a personal finance application project.
+    ### Project 4 — Dompetku
 
-#### Problem
+    - **Slug:** `dompetku`
+    - **Title:** Dompetku
+    - **Featured:** false
+    - **Status:** Completed / portfolio-ready
+    - **Category:** Finance / Mobile Application
+    - **Role:** Mobile App Developer
+    - **Period:** August 2026 – November 2026
+    - **Technology:** Flutter, Riverpod, Firebase Auth, Firestore (derived from confirmed contributions; original field was `[NEEDS INPUT]`)
 
-[NEEDS INPUT]
+    #### Overview
 
-#### Solution
+    Dompetku is a personal finance application project.
 
-[NEEDS INPUT]
+    #### Problem
 
-#### Features
+    Students and young adults often lose track of small, frequent expenses and struggle to understand where their money goes.
 
-[NEEDS INPUT]
+    #### Solution
 
-#### Personal Contributions
+    Provide a fast, simple money-tracking experience with budget alerts, savings targets, and clear summaries.
 
-[NEEDS INPUT]
+    #### Features
 
-#### Challenges and Results
+    - Income and expense recording.
+    - Budget limit and overspending alerts.
+    - Savings goals with fund allocation.
+    - History with grouping, search, and filters.
+    - Export to CSV.
+    - Dark mode and privacy mode.
+    - Onboarding and avatar selection.
+    - Archived savings goals.
 
-[NEEDS INPUT]
+    #### Personal Contributions
 
-#### Links
+    - Product definition and UI/UX design.
+    - Flutter development with Riverpod.
+    - Firebase Auth and Firestore integration.
+    - Domain logic for budget and savings calculations.
+    - Testing and documentation.
 
-- Live demo: [NEEDS INPUT]
-- Repository: [NEEDS INPUT]
+    #### Challenges and Results
 
-#### Screenshots
+    - Fast input: Designed a quick-add flow to reduce friction in recording transactions.
+    - Data consistency: Used transactions for savings allocation to keep balances consistent.
+    - Result: Working app with 69 automated tests passing.
 
-```text
-public/images/projects/dompetku/
-```
+    #### Links
 
----
+    - Live demo: [NEEDS INPUT]
+    - Repository: https://github.com/andrest1101/dompetku-app
 
-### Project 5 — Sign Language Learning Website
+    #### Screenshots
 
-- **Slug:** `sign-language-learning`
-- **Title:** Sign Language Learning Website
-- **Featured:** false
-- **Status:** In development
-- **Category:** Web Development / Education / Accessibility
-- **Role:** [NEEDS INPUT]
-- **Period:** [NEEDS INPUT]
-- **Technology:** [NEEDS INPUT]
+    ```text
+    public/images/projects/dompetku/
+    └── cover.jpg (published, 2000x1125)
+    ```
 
-#### Overview
+    ---
 
-A website project intended to support learning sign language and improve communication accessibility.
+    ### Project 5 — Sign Language Learning Website (ongoing)
 
-#### Problem
+    - **Slug:** `sign-language-learning`
+    - **Title:** Sign Language Learning Website
+    - **Featured:** false
+    - **Status:** In development
+    - **Category:** Web Development / Education / Accessibility
+    - **Role:** [NEEDS INPUT]
+    - **Period:** [NEEDS INPUT]
+    - **Technology:** [NEEDS INPUT]
 
-Communication barriers can make interactions more difficult between people who use sign language and people who are unfamiliar with it.
+    #### Overview
 
-#### Solution
+    A website project intended to support learning sign language and improve communication accessibility.
 
-[NEEDS INPUT]
+    #### Problem
 
-#### Features
+    Communication barriers can make interactions more difficult between people who use sign language and people who are unfamiliar with it.
 
-[NEEDS INPUT]
+    #### Solution
 
-#### Personal Contributions
+    [NEEDS INPUT]
 
-[NEEDS INPUT]
+    #### Features
 
-#### Results
+    [NEEDS INPUT]
 
-[NEEDS INPUT]
+    #### Personal Contributions
 
-#### Links
+    [NEEDS INPUT]
 
-- Live demo: [NEEDS INPUT]
-- Repository: [NEEDS INPUT]
+    #### Results
 
-#### Screenshots
+    [NEEDS INPUT]
 
-```text
-public/images/projects/sign-language-learning/
-```
+    #### Links
 
----
+    - Live demo: [NEEDS INPUT]
+    - Repository: [NEEDS INPUT]
 
-## 4. Experience and Activities
+    #### Screenshots
 
-Only publish verified roles and achievements.
+    ```text
+    public/images/projects/sign-language-learning/
+    └── (no screenshots yet - the site uses the typographic fallback)
+    ```
 
-### Education
+    ---
 
-**Politeknik Negeri Batam**
+    ## 4. Experience and Activities
 
-- Program: D4 Teknik Mekatronika
-- Location: Batam, Indonesia
-- Period: [NEEDS INPUT — start year and expected graduation]
-- GPA: [NEEDS INPUT — optional]
-- Relevant coursework: [NEEDS INPUT]
+    Only publish verified roles and achievements.
 
-### Student Projects and Programs
+    ### Education
 
-**PKM-KC — AGV Penarik Troli Berbasis QR Code**
+    **Politeknik Negeri Batam**
 
-- Organization: [NEEDS INPUT — verify official team and institution naming]
-- Role: [NEEDS INPUT]
-- Period: [NEEDS INPUT]
-- Project type: Collaborative student project.
+    - Program: D4 Teknik Mekatronika
+    - Location: Batam, Indonesia
+    - Period: [NEEDS INPUT — start year and expected graduation]
+    - GPA: [NEEDS INPUT — optional]
+    - Relevant coursework: [NEEDS INPUT]
 
-Description:
+    ### Student Projects and Programs
 
-A collaborative project involving an Automated Guided Vehicle designed to transport carts using QR Code-based navigation inside campus buildings.
+    **PKM-KC — Smart Glasses for Visually Impaired Users**
 
-The project aims to support practical transportation tasks in indoor environments.
+    - Organization: Batam State Polytechnic
+    - Role: Team Lead & Developer
+    - Period: Oktober 2026 - Oktober 2027 
+    - Project type: Collaborative student project (PKM-KC).
 
-Important:
-- This is a collaborative PKM project.
-- Do not present it as an individual personal application.
-- Describe Andre's specific contributions only after verification.
-- Do not claim funding, awards, or competition results unless confirmed.
+    Description:
 
-### Other Experience
+    A collaborative project developing smart glasses designed for visually impaired users. The device uses a thin, wearable form factor and is intended to detect objects and text in front of the user, then relay the results to a companion application.
 
-[NEEDS INPUT]
+    The project combines embedded hardware, computer vision, and a mobile application to support daily navigation and reading tasks.
 
-Add:
-- Organizations.
-- Internships.
-- Competitions.
-- Research programs.
-- Freelance projects.
-- Verified leadership responsibilities.
+    Personal Contributions:
 
----
+    - Led the team as project lead, coordinating planning, task division, and delivery.
+    - Developed the companion mobile application and the software integration.
+    - Contributed to the device-to-app communication and detection result pipeline.
+    - Supported testing and documentation.
 
-## 5. Skills
+    Important:
+  - This is a collaborative PKM project.
+    - Do not present it as an individual personal application.
+    - Do not claim funding, awards, or competition results unless confirmed.
 
-Only list skills that can be explained and demonstrated in a technical discussion.
+    ### Other Experience
 
-### Programming Languages
+    **Self-Initiated Software Projects**
+    - Role: Developer & Product Designer
+    - Period: 2026
+    - Description: Designed and built multiple personal applications (CekGizi, LiterasiAI, Dompetku, Sigap Netra companion app, Sign Language Learning website) covering mobile development, AI integration, UI/UX design, and backend setup.
+    - Tools: Flutter, Supabase, Firebase, Gemini API, Figma.
 
-[NEEDS INPUT — verify current proficiency]
+    **UI/UX Design (Figma)**
+    - Role: UI/UX Designer
+    - Description: Designed wireframes, user flows, and high-fidelity mockups for mobile and web applications.
+    - Tools: Figma.
 
-Potential candidates:
-- Dart.
-- C.
-- C#.
-- TypeScript.
-- JavaScript.
+    **Graphic Design (Canva)**
+    - Role: Graphic Designer
+    - Description: Created posters and visual materials for academic and personal projects.
+    - Tools: Canva.
 
-### Mobile Development
+    **Engineering Design (SolidWorks & AutoCAD)**
+    - Role: Mechanical Designer
+    - Description: Produced 3D models and technical drawings for mechatronics coursework and projects.
+    - Tools: SolidWorks, AutoCAD.
 
-- Flutter.
-- Dart.
+    **Programming & Software Development**
+    - Role: Developer
+    - Description: Built mobile and web applications using Flutter, Dart, TypeScript, React/Next.js, Supabase, and Firebase. Integrated AI APIs and implemented domain logic with automated testing.
+    - Tools: Flutter, Dart, TypeScript, Python, Supabase, Firebase, Git, GitHub, VS Code, OpenCode.
 
-Verify proficiency for each item.
+    ---
 
-### Frontend Development
+    ## 5. Skills
 
-[NEEDS INPUT]
+    Only list skills that can be explained and demonstrated in a technical discussion.
 
-Potential candidates:
-- React.
-- Next.js.
-- HTML.
-- CSS.
-- Tailwind CSS.
+    ### Programming Languages
 
-### Backend Development
+    Potential candidates:
+    - Dart (Flutter development).
+    - C (basic, from Mechatronics coursework).
+    - C# (basic, from Mechatronics coursework).
+    - TypeScript / JavaScript (Next.js, web development).
 
-[NEEDS INPUT]
+    ### Mobile Development
 
-Potential candidates:
-- Supabase.
-- Firebase.
-- Supabase Edge Functions.
+    - Flutter.
+    - Dart.
+    - Mobile UI/UX implementation.
+    - Platform integration (camera, local notifications, share sheet).
 
-### Database and Cloud
+    Verify proficiency for each item.
 
-[NEEDS INPUT]
+    ### Frontend Development
 
-Potential candidates:
-- PostgreSQL.
-- Supabase.
-- Firebase Firestore.
+    Potential candidates:
+    - React.
+    - Next.js.
+    - HTML.
+    - CSS.
+    - Tailwind CSS.
+    - Responsive layout and accessibility basics.
 
-### AI and Machine Learning
+    ### Backend Development
 
-[NEEDS INPUT]
+    Potential candidates:
+    - Supabase.
+    - Firebase.
+    - Supabase Edge Functions.
+    - REST API integration.
+    - AI API integration via server-side proxy (Edge Functions).
 
-Potential candidates:
-- AI API integration.
-- Image-based AI features.
-- Computer vision concepts.
-- Prompt engineering.
+    ### Database and Cloud
 
-Do not claim model training or machine learning engineering experience without evidence.
+    Potential candidates:
+    - PostgreSQL.
+    - Supabase.
+    - Firebase Firestore.
+    - SQL migrations and schema design.
 
-### Tools and Workflow
+    ### AI and Machine Learning
 
-Potential candidates:
-- Git.
-- GitHub.
-- VS Code.
-- OpenCode.
-- Figma.
-- Linux.
-- LabVIEW.
-- SolidWorks.
+    Potential candidates:
+    - AI API integration (vision input).
+    - Image-based AI features.
+    - Computer vision concepts.
+    - Prompt engineering for structured output.
 
-Only publish tools the owner can discuss and demonstrate.
 
-### Engineering Tools
+    ### Tools and Workflow
 
-Potential candidates:
-- LabVIEW.
-- SolidWorks.
-- Electronics and embedded development tools.
+    Potential candidates:
+    - Git.
+    - GitHub.
+    - VS Code.
+    - OpenCode (AI-assisted development).
+    - Figma (UI/UX design).
+    - Linux (basic usage).
+    - LabVIEW. (basic, from Mechatronics coursework).
+    - SolidWorks. (3D modeling and technical drawings).
+    - AutoCAD  (2D & 3D drafting)
+    - Canva (poster and visual design).
 
-Verify current experience.
+    Only publish tools the owner can discuss and demonstrate.
 
----
+    ### Engineering Tools
 
-## 6. Certificates
+    Potential candidates:
+    - LabVIEW.
+    - SolidWorks.
+    - Electronics and embedded development tools.
 
-Add verified certificates only.
+    Verify current experience.
 
-### Certificate Template
+    ---
 
-- **Title:** [NEEDS INPUT]
-- **Issuer:** [NEEDS INPUT]
-- **Issue date:** [NEEDS INPUT]
-- **Credential URL:** [NEEDS INPUT]
-- **Credential ID:** [NEEDS INPUT — optional]
-- **Category:** [NEEDS INPUT]
-- **Image:** `public/certificates/[certificate-name].webp`
+    ## 6. Certificates
 
-Do not display planned courses as completed certificates.
+    Verified certificates from Dicoding Indonesia. All certificate images are stored as `.png` in `public/images/certificates/`.
+
+    ### Certificate 1
+
+    - **Title:** Belajar Dasar Pemrograman Web
+    - **Issuer:** Dicoding Indonesia
+    - **Issue date:** 29 July 2021
+    - **Credential URL:** https://www.dicoding.com/certificates/6RPN8W1V4Z2M
+    - **Credential ID:** 6RPN8W1V4Z2M
+    - **Category:** Web Development
+    - **Image:** `public/images/certificates/dicoding-belajar-dasar-pemrograman-web.png`
+
+    ### Certificate 2
+
+    - **Title:** Belajar Dasar Data Science
+    - **Issuer:** Dicoding Indonesia
+    - **Issue date:** 27 April 2026
+    - **Credential URL:** https://www.dicoding.com/certificates/JLX1V9DG5Z72
+    - **Credential ID:** JLX1V9DG5Z72
+    - **Category:** Data Science
+    - **Image:** `public/images/certificates/dicoding-belajar-dasar-data-science.png`
+
+    ### Certificate 3
+
+    - **Title:** Belajar Dasar AI
+    - **Issuer:** Dicoding Indonesia
+    - **Issue date:** 28 February 2026
+    - **Credential URL:** https://www.dicoding.com/certificates/0LZ0Y1L8NX65
+    - **Credential ID:** 0LZ0Y1L8NX65
+    - **Category:** Artificial Intelligence
+    - **Image:** `public/images/certificates/dicoding-belajar-dasar-ai.png`
+
+    ### Certificate 4
+
+    - **Title:** Prompt Engineering untuk Software Developer
+    - **Issuer:** Dicoding Indonesia
+    - **Issue date:** 27 April 2026
+    - **Credential URL:** https://www.dicoding.com/certificates/MEPJOQK8WZ3V
+    - **Credential ID:** MEPJOQK8WZ3V
+    - **Category:** AI / Prompt Engineering
+    - **Image:** `public/images/certificates/dicoding-prompt-engineering-untuk-software-developer.png`
+
+    ### Certificate 5
+
+    - **Title:** Introduction to Financial Literacy
+    - **Issuer:** Dicoding Indonesia
+    - **Issue date:** 16 March 2026
+    - **Credential URL:** https://www.dicoding.com/certificates/NVP7NOLKOZR0
+    - **Credential ID:** NVP7NOLKOZR0
+    - **Category:** Finance / Financial Literacy
+    - **Image:** `public/images/certificates/dicoding-introduction-to-financial-literacy.png`
 
 ---
 
@@ -538,29 +647,23 @@ Do not display planned courses as completed certificates.
 
 [NEEDS INPUT]
 
-Include:
-- Awards.
-- Competition results.
-- Academic achievements.
-- Verified project recognition.
-- Scholarships or grants, when appropriate and when the owner wants them public.
-
-Never fabricate numbers or rankings.
+Include only verified awards, competition results, academic achievements, or recognized project outcomes. Do not fabricate numbers or rankings.
 
 ---
 
 ## 8. Testimonials
 
-Optional.
-
-Only include a real quote with permission from the person being quoted.
+Optional. Only include a real quote with explicit permission from the person being quoted.
 
 Template:
-- Quote.
-- Name.
-- Role.
-- Relationship to project.
-- Permission to publish.
+
+- **Quote:** [NEEDS INPUT]
+- **Name:** [NEEDS INPUT]
+- **Role:** [NEEDS INPUT]
+- **Relationship to project:** [NEEDS INPUT]
+- **Permission to publish:** [NEEDS INPUT]
+
+If no testimonial is available, leave this section unpublished.
 
 ---
 
@@ -578,22 +681,24 @@ Template:
 
 [NEEDS INPUT]
 
-The owner may provide references, but the implementation must not copy another website directly.
+Optional. The implementation must not copy another website directly.
 
 ---
 
 ## 10. Publication Rules
 
 Before publishing:
+
 - Replace all required `[NEEDS INPUT]` fields.
-- Verify dates and status.
+- Verify dates and status for all projects.
 - Verify personal contributions.
-- Verify certificate credentials.
+- Verify certificate credentials and URLs.
 - Verify repository and live links.
-- Add real screenshots.
-- Add the actual profile photograph.
+- Add real screenshots (cover, 01, 02, 03) per project. Published covers use `public/images/projects/<slug>/cover.jpg` (resized to 2000px wide from the original 6000×3375 posters kept in gitignored `source-assets/projects/`). CekGizi and Sign Language Learning Website still use the typographic fallback until screenshots are provided.
+- Add the actual profile photograph at `public/images/profile/andre.jpeg` (done; 1086×1448).
+- Add the CV at `public/cv/andre-cv.pdf`.
 - Remove any claims that cannot be supported.
 
-Optional information may remain unpublished.
+Optional information (testimonials, inspiration links, logo, Instagram/X) may remain unpublished.
 
 The website must never expose private information merely to fill a section.

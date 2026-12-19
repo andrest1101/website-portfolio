@@ -3,10 +3,8 @@ import type { Profile } from "@/types/content";
 /**
  * Verified profile information from CONTENT.md.
  *
- * Optional fields are intentionally omitted until the owner confirms them.
- * To activate the professional photo, add:
- *   photo: { src: "/images/profile/profile.webp", alt: "Portrait of Andre Robert Silitonga" },
- * To publish a professional email, add a confirmed address to `email`.
+ * Only owner-confirmed details are published. The CV download stays hidden
+ * until the PDF exists in public/cv/.
  */
 export const profile: Profile = {
   fullName: "Andre Robert Silitonga",
@@ -17,11 +15,24 @@ export const profile: Profile = {
   location: "Batam, Indonesia",
   institution: "Politeknik Negeri Batam",
   program: "D4 Teknik Mekatronika",
+  availability: "Open to internship, freelance, and full-time opportunities",
+  email: "andresilitonga1101@gmail.com",
+  photo: {
+    src: "/images/profile/andre.jpeg",
+    alt: "Portrait of Andre Robert Silitonga wearing a black suit in an indoor hallway",
+    width: 1086,
+    height: 1448,
+  },
   bio: [
     "I am a Mechatronics Engineering student at Politeknik Negeri Batam with a strong interest in software development, artificial intelligence, and digital products.",
     "I enjoy exploring how technology can solve practical problems through thoughtful engineering and software implementation.",
     "My interests include mobile application development, AI-powered applications, and building useful digital experiences.",
     "I am continuously learning, experimenting, and improving my ability to turn ideas into working products.",
+  ],
+  extendedBio: [
+    "I am a Mechatronics Engineering student at Politeknik Negeri Batam with a strong interest in software development, AI, and digital products. I enjoy exploring how technology can solve practical problems, from mobile apps and AI integration to assistive technology that combines hardware and software.",
+    "Over the past year, I have been building personal projects to turn ideas into working applications. I learned that building a useful product is not only about code, but also about understanding the problem, designing the experience, and being honest about limitations.",
+    "I am still at the beginning of my journey, but I am committed to continuous learning and improving the tools I build. My long-term goal is to develop technology that is practical, accessible, and thoughtfully engineered — tools that genuinely help people.",
   ],
   currentFocus: [
     "Software development",
@@ -37,6 +48,13 @@ export const profile: Profile = {
     "Product design and UI/UX",
     "Engineering and problem-solving",
     "Continuous learning",
+  ],
+  personalFacts: [
+    "Based in Batam, Indonesia.",
+    "Studying D4 Teknik Mekatronika at Politeknik Negeri Batam.",
+    "Interested in software development, AI, and digital products.",
+    "Enjoys learning by building real projects.",
+    "Currently exploring mobile apps, web development, and AI integration.",
   ],
   cv: {
     fileName: "andre-cv.pdf",
