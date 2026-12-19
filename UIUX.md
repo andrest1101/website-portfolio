@@ -489,7 +489,7 @@ Requirements:
 
 ## 9. Motion System
 
-Motion direction revised with owner approval (2026-12-19): the site moves beyond the original restrained defaults toward a bolder, more alive experience while remaining professional, accessible, and performant. `motion/react` is used for scroll reveals only and stays behind a lazy import; all other effects are CSS and a small global controller.
+Motion direction revised with owner approval (2026-12-19): the site moves beyond the original restrained defaults toward a bolder, more alive experience while remaining professional, accessible, and performant. Continuous effects are CSS; JavaScript-driven reveals and letter flips use the Web Animations API from a single small controller, and route changes use React view transitions.
 
 ### Principles
 
@@ -504,7 +504,7 @@ Motion must express hierarchy, respond to intent, and make the interface feel al
 ### Choreography
 
 - **Hero:** CSS-keyframed entrance for eyebrow, headline, positioning, tagline, CTAs, social links, and stats; a typewriter focus line that cycles verified `currentFocus` phrases after hydration; a clip-path/scale frame reveal for the portrait; slow-drifting aura orbs; rotating circular text badge; pulse dot on the availability pill; pointer-tracked spotlight (`--mx`/`--my`).
-- **Page enter:** `src/app/template.tsx` applies a short transform-only rise on route change so every page enters without hiding content.
+- **Page enter:** each page is wrapped in a React `<ViewTransition>` with a short enter/exit fade-rise; project cover images share a `view-transition-name` so the poster morphs between its card and the case-study hero. The header and footer sit outside the transition and stay anchored. `src/app/template.tsx` keeps a transform-only fallback for browsers without View Transitions.
 - **Toolkit marquee:** a draggable strip under the hero listing verified tools. It auto-scrolls slowly, supports pointer drag with momentum, arrow-key panning, pause on hover/focus, and a screen-reader list. Under reduced motion the automatic scroll stops but manual dragging still works.
 - **Scroll reveals:** progressive-enhancement `Reveal` wrapper with `up`, `left`, `right`, `zoom`, and `fade` variants. Hidden only after hydration for below-fold elements; content stays visible in server HTML and for no-JS/reduced-motion visitors.
 - **Text effects:** section headings split into letter spans that flip in 3D with a stagger when they enter the viewport. The accessible title stays as plain text; the animated glyphs are `aria-hidden` and only armed after hydration.
@@ -534,7 +534,7 @@ The site follows `prefers-reduced-motion` by default. A compact Motion toggle (f
 - Never hide essential content behind animation. Reveal wrappers and flip headings must be progressive enhancement: content renders visible in HTML/CSS without JavaScript, and no-JS or reduced-motion users see the full content immediately. Do not rely on client-side animation state to make content visible.
 - Lighthouse LCP element (hero heading/portrait) never starts at `opacity: 0`.
 - Continuous animations stay decorative, use `pointer-events: none`, and pause on hover/focus where they carry text.
-- Media-query checks (not `MotionConfig`) keep `motion/react` aligned with the visitor's effective motion preference.
+- Media-query checks keep the Web Animations API controller aligned with the visitor's effective motion preference.
 
 ---
 
@@ -567,6 +567,7 @@ Every icon-only button must have an accessible label.
 - Real screenshots or product imagery.
 - Published covers live at `public/images/projects/<slug>/cover.jpg` (2000×1125 JPEG resized from the original 6000×3375 posters, which are kept in gitignored `source-assets/projects/`).
 - Verified project posters are 16:9 (2000×1125); cards, the flagship, and case-study heroes use a 16:9 frame so the full composition stays visible.
+- Never scale a poster beyond a 1.02 hover zoom or apply parallax to it: the project name and logo sit near the edges. Keep motion on the surrounding card (tilt, spotlight, sheen, overlay label) instead.
 - Device mockups only when they improve understanding (the owner-provided posters include three phone mockups each).
 - CekGizi and Sign Language Learning Website keep the honest typographic fallback until real screenshots are supplied.
 

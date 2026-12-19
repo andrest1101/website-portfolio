@@ -17,7 +17,7 @@ Use the latest stable compatible package versions at installation time. Do not r
 | Framework       | Next.js App Router      | Routing, rendering, SEO, static generation     |
 | Language        | TypeScript Strict       | Type safety and maintainability                |
 | Styling         | Tailwind CSS v4         | Responsive design and design tokens            |
-| Animation       | Motion (`motion/react`) | UI interactions and subtle animations          |
+| Animation       | CSS + Web Animations API | Reveals, flips, hover, and scroll-driven effects |
 | Icons           | lucide-react            | Consistent iconography                         |
 | UI Primitives   | shadcn/ui               | Accessible Dialog, Sheet, and other primitives |
 | Theme           | Custom ThemeProvider    | Light, dark, and system theme with a no-flash init script |
@@ -66,12 +66,12 @@ Use CSS-first configuration.
 
 ### Motion
 
-Use `motion/react`.
+Prefer CSS animations and transitions. Use the Web Animations API for JavaScript-driven reveals and letter flips so React-owned DOM is never mutated outside React.
 
 - Animate only meaningful UI elements.
 - Keep components server-rendered where possible.
 - Isolate interactive animation into small client components.
-- Respect reduced-motion preferences.
+- Respect reduced-motion preferences, with an explicit opt-in when provided.
 
 ### shadcn/ui
 
@@ -455,7 +455,7 @@ Notes:
 Before installation:
 
 1. Verify current Node.js LTS compatibility (verified on Node 24.19.0).
-2. Verify package versions (verified latest compatible versions: Next.js 16.5.3, React 19.3.1, Tailwind CSS 4.3.5, motion 15.0.3, shadcn CLI 4.24.1, pnpm 12.30.1 as of 2026-12-18).
+2. Verify package versions (verified latest compatible versions: Next.js 16.5.3, React 19.3.1, Tailwind CSS 4.3.5, shadcn CLI 4.24.1, pnpm 12.30.1 as of 2026-12-18).
 3. Verify the current shadcn initialization workflow.
 4. Confirm Tailwind CSS v4 is installed.
 5. Avoid mixing old and new configuration patterns.
