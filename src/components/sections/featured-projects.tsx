@@ -11,7 +11,8 @@ import { getAllProjects, getFeaturedProjects } from "@/lib/content";
 export function FeaturedProjects() {
   const featured = getFeaturedProjects(3);
   const totalProjects = getAllProjects().length;
-  const [flagship, ...secondary] = featured;
+  const flagship = featured.find((project) => project.cover !== undefined) ?? featured[0];
+  const secondary = flagship ? featured.filter((project) => project.slug !== flagship.slug) : [];
 
   return (
     <Section id="projects" titleId="projects-title" className="bg-surface/50">
@@ -54,10 +55,19 @@ export function FeaturedProjects() {
                 } from a collection of ${totalProjects}.`
               : `Browse the full collection of ${totalProjects} projects.`}
           </p>
-          <Button asChild variant="secondary" className="rounded-full">
+          <Button
+            asChild
+            className="group rounded-full"
+            data-magnetic=""
+            data-magnetic-strength="0.18"
+          >
             <Link href="/projects">
               View all projects
-              <ArrowRight aria-hidden="true" strokeWidth={1.9} />
+              <ArrowRight
+                aria-hidden="true"
+                strokeWidth={1.9}
+                className="transition-transform duration-300 group-hover:translate-x-1"
+              />
             </Link>
           </Button>
         </div>

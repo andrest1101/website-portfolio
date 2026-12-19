@@ -2,9 +2,14 @@
 
 import { Monitor, Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
-import { useSyncExternalStore } from "react";
+import { useSyncExternalStore, type MouseEvent } from "react";
+import { flushSync } from "react-dom";
 
 import { cn } from "@/lib/utils";
+
+type ViewTransitionDocument = Document & {
+  startViewTransition?: (callback: () => void) => unknown;
+};
 
 const emptySubscribe = () => () => {};
 
@@ -26,6 +31,24 @@ export function ThemeToggle({ className }: { className?: string }) {
   const { theme, setTheme } = useTheme();
   const mounted = useHydrated();
 
+  function handleThemeChange(value: string, event: MouseEvent<HTMLButtonElement>) {
+    const doc = document as ViewTransitionDocument;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!doc.startViewTransition || reduceMotion) {
+      setTheme(value);
+      return;
+    }
+
+    const rect = event.currentTarget.getBoundingClientRect();
+    document.documentElement.style.setProperty("--vt-x", `${rect.left + rect.width / 2}px`);
+    document.documentElement.style.setProperty("--vt-y", `${rect.top + rect.height / 2}px`);
+
+    doc.startViewTransition(() => {
+      flushSync(() => setTheme(value));
+    });
+  }
+
   return (
     <div
       role="group"
@@ -46,7 +69,7 @@ export function ThemeToggle({ className }: { className?: string }) {
             aria-label={option.label}
             aria-pressed={isActive}
             title={option.label}
-            onClick={() => setTheme(option.value)}
+            onClick={(event) => handleThemeChange(option.value, event)}
             className={cn(
               "grid size-11 place-items-center rounded-full transition-colors duration-200",
               isActive ? "bg-fg text-bg" : "text-fg-muted hover:bg-surface-2 hover:text-fg",

@@ -115,6 +115,7 @@
     font-family: var(--font-sans);
     font-size: 1rem;
     line-height: 1.65;
+    overflow-x: clip;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -286,5 +287,424 @@
         transparent 1px
       );
     background-size: 40px 40px;
+  }
+
+  /* Oversized editorial section index used as a background detail */
+  .ghost-index {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: 0.78;
+    letter-spacing: -0.06em;
+    color: transparent;
+    -webkit-text-stroke: 1px color-mix(in oklab, var(--fg) 13%, transparent);
+    pointer-events: none;
+    user-select: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Expressive motion system — UIUX.md §9 (revised with owner approval)
+   Everything is transform/opacity based, progressively enhanced, and fully
+   disabled under prefers-reduced-motion.
+--------------------------------------------------------------------------- */
+
+@keyframes hero-lift {
+  from {
+    transform: translate3d(0, 26px, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-frame-in {
+  from {
+    clip-path: inset(10% 10% 10% 10% round 40px);
+    transform: scale(1.05);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 28px);
+    transform: scale(1);
+  }
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes orb-drift-a {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(60px, -40px, 0) scale(1.16);
+  }
+}
+
+@keyframes orb-drift-b {
+  from {
+    transform: translate3d(0, 0, 0) scale(1.06);
+  }
+  to {
+    transform: translate3d(-52px, 38px, 0) scale(0.92);
+  }
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--accent) 55%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 9px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+@keyframes sheen-sweep {
+  from {
+    transform: translateX(-160%) skewX(-18deg);
+  }
+  to {
+    transform: translateX(320%) skewX(-18deg);
+  }
+}
+
+@keyframes page-enter {
+  from {
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes parallax-cover {
+  from {
+    transform: translate3d(0, -4%, 0) scale(1.1);
+  }
+  to {
+    transform: translate3d(0, 4%, 0) scale(1.1);
+  }
+}
+
+@keyframes rule-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.hero-lift {
+  animation: hero-lift 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--motion-delay, 0ms);
+}
+
+.hero-rise {
+  animation: hero-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--motion-delay, 0ms);
+}
+
+.hero-frame-in {
+  animation: hero-frame-in 1.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--motion-delay, 120ms);
+}
+
+.float-soft {
+  animation: float-soft 6.5s ease-in-out infinite;
+}
+
+.orbit-ring {
+  animation: spin-slow 28s linear infinite;
+}
+
+.orb-a {
+  animation: orb-drift-a 16s ease-in-out infinite alternate;
+}
+
+.orb-b {
+  animation: orb-drift-b 19s ease-in-out infinite alternate;
+}
+
+.pulse-dot {
+  animation: pulse-ring 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.page-enter {
+  animation: page-enter 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.card-enter {
+  animation: card-enter 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--enter-delay, 0ms);
+}
+
+.marquee-track {
+  animation: marquee-scroll 32s linear infinite;
+}
+
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+.hero-spotlight {
+  background: radial-gradient(
+    640px circle at var(--mx, 72%) var(--my, 26%),
+    color-mix(in oklab, var(--accent) 20%, transparent),
+    transparent 68%
+  );
+  transition: opacity 0.4s ease;
+}
+
+.hero-orb {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at center,
+    color-mix(in oklab, var(--accent) 34%, transparent) 0%,
+    color-mix(in oklab, var(--accent) 10%, transparent) 40%,
+    transparent 68%
+  );
+  opacity: 0.55;
+}
+
+.hero-underline {
+  transform-origin: left;
+  animation: rule-grow 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 0.55s;
+}
+
+/* Pointer lift + spotlight (driven by MotionController on fine pointers) */
+[data-tilt] {
+  --rx: 0deg;
+  --ry: 0deg;
+  --lift: 0px;
+  transform: perspective(1200px) rotateX(var(--rx)) rotateY(var(--ry))
+    translate3d(0, var(--lift), 0);
+  transform-style: preserve-3d;
+  transition:
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s ease,
+    box-shadow 0.4s ease;
+  will-change: transform;
+}
+
+[data-tilt].is-tilting {
+  transition:
+    transform 0.1s ease-out,
+    border-color 0.3s ease,
+    box-shadow 0.4s ease;
+}
+
+[data-tilt]:hover {
+  border-color: color-mix(in oklab, var(--accent) 45%, var(--border));
+  box-shadow: 0 34px 70px -40px color-mix(in oklab, var(--fg) 36%, transparent);
+}
+
+[data-tilt]::after,
+[data-spotlight]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    460px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in oklab, var(--accent) 16%, transparent),
+    transparent 62%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+[data-tilt]:hover::after,
+[data-spotlight]:hover::after {
+  opacity: 1;
+}
+
+/* Magnetic buttons (driven by MotionController on fine pointers) */
+[data-magnetic] {
+  transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+[data-magnetic].is-magnet {
+  transition: transform 0.08s linear;
+}
+
+/* Image sheen sweep on hover */
+.sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.sheen::after {
+  content: "";
+  position: absolute;
+  inset-block: -20%;
+  left: 0;
+  z-index: 4;
+  width: 42%;
+  pointer-events: none;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.32) 50%,
+    transparent 100%
+  );
+  opacity: 0;
+  transform: translateX(-160%) skewX(-18deg);
+}
+
+.group:hover .sheen::after,
+.group:focus-within .sheen::after {
+  opacity: 1;
+  animation: sheen-sweep 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Native scroll-driven pacing where supported; static fallback otherwise */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-parallax {
+      animation: parallax-cover linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+
+    .rule-grow {
+      transform-origin: left;
+      animation: rule-grow linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 50%;
+    }
+  }
+}
+
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--vt-x, 50%) var(--vt-y, 50%));
+  }
+  to {
+    clip-path: circle(150vmax at var(--vt-x, 50%) var(--vt-y, 50%));
+  }
+}
+
+/* Circular theme wipe via the View Transitions API (theme toggle only) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: theme-reveal 0.62s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}
+
+.rule-grow {
+  transform-origin: left;
+}
+
+/* Slim reading-progress indicator at the top of the viewport */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 60;
+  height: 3px;
+  pointer-events: none;
+  transform-origin: 0 50%;
+  transform: scaleX(var(--scroll-progress, 0));
+  background: linear-gradient(
+    90deg,
+    var(--accent-strong),
+    var(--accent),
+    color-mix(in oklab, var(--accent) 35%, transparent)
+  );
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-lift,
+  .hero-rise,
+  .hero-frame-in,
+  .float-soft,
+  .orbit-ring,
+  .hero-underline,
+  .orb-a,
+  .orb-b,
+  .pulse-dot,
+  .page-enter,
+  .card-enter,
+  .marquee-track,
+  .sheen::after {
+    animation: none !important;
+  }
+
+  [data-tilt],
+  [data-magnetic] {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .rule-grow,
+  .scroll-parallax {
+    animation: none !important;
+    transform: none !important;
   }
 }

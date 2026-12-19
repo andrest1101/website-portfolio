@@ -1,4 +1,5 @@
 import { GraduationCap, MapPin, Target } from "lucide-react";
+import Image from "next/image";
 
 import { education } from "@content/education";
 import { profile } from "@content/profile";
@@ -9,10 +10,16 @@ import { SectionHeading } from "@/components/ui/section-heading";
 
 const focusItems = profile.currentFocus;
 const personalFacts = profile.personalFacts ?? [];
+const bioParagraphs = profile.extendedBio ?? profile.bio;
 
 export function AboutSection() {
   return (
-    <Section id="about" titleId="about-title">
+    <Section id="about" titleId="about-title" className="relative overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 -left-32 size-[22rem] rounded-full bg-[radial-gradient(circle_at_center,color-mix(in_oklab,var(--accent)_16%,transparent),transparent_68%)]"
+      />
+
       <Reveal>
         <SectionHeading
           index="01"
@@ -23,115 +30,149 @@ export function AboutSection() {
       </Reveal>
 
       <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-12">
-        <Reveal className="lg:col-span-7">
-          <div className="space-y-4">
-            {profile.bio.map((paragraph, index) => (
-              <p
-                key={paragraph}
-                className={index === 0 ? "type-body text-fg" : "type-body text-fg-muted"}
-              >
-                {paragraph}
-              </p>
-            ))}
-          </div>
+        <div className="space-y-10 lg:col-span-7">
+          <Reveal variant="left">
+            <div className="space-y-4">
+              {bioParagraphs.map((paragraph, index) => (
+                <p
+                  key={paragraph}
+                  className={index === 0 ? "type-body text-fg" : "type-body text-fg-muted"}
+                >
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+          </Reveal>
 
           {personalFacts.length > 0 ? (
-            <div className="mt-8">
-              <p className="eyebrow">Beyond the code</p>
-              <ul className="mt-3 space-y-2 text-base text-fg-muted">
-                {personalFacts.map((fact) => (
-                  <li key={fact} className="flex gap-3">
-                    <span aria-hidden="true" className="mt-2.5 h-px w-3 shrink-0 bg-accent" />
-                    {fact}
+            <Reveal variant="left" delay={80}>
+              <div>
+                <p className="eyebrow">Beyond the code</p>
+                <ul className="mt-4 grid gap-2.5 text-base text-fg-muted sm:grid-cols-2">
+                  {personalFacts.map((fact) => (
+                    <li key={fact} className="flex gap-3">
+                      <span aria-hidden="true" className="mt-2.5 h-px w-4 shrink-0 bg-accent" />
+                      {fact}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
+          ) : null}
+
+          <Reveal variant="left" delay={140}>
+            <div>
+              <p className="eyebrow">Interests</p>
+              <ul className="mt-3 flex flex-wrap gap-2" aria-label="Personal interests">
+                {profile.interests.map((interest) => (
+                  <li key={interest}>
+                    <Badge
+                      variant="outline"
+                      className="px-3 py-1.5 text-xs tracking-[0.01em] normal-case transition-colors duration-300 hover:border-accent/40 hover:text-fg"
+                    >
+                      {interest}
+                    </Badge>
                   </li>
                 ))}
               </ul>
             </div>
-          ) : null}
+          </Reveal>
+        </div>
 
-          <div className="mt-8">
-            <p className="eyebrow">Interests</p>
-            <ul className="mt-3 flex flex-wrap gap-2" aria-label="Personal interests">
-              {profile.interests.map((interest) => (
-                <li key={interest}>
-                  <Badge
-                    variant="outline"
-                    className="px-3 py-1.5 text-xs tracking-[0.01em] normal-case"
-                  >
-                    {interest}
-                  </Badge>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </Reveal>
-
-        <Reveal delay={120} className="lg:col-span-5">
-          <div className="h-full rounded-2xl border border-border bg-surface p-6 sm:p-7">
-            <p className="eyebrow">At a glance</p>
-
-            <dl className="mt-6 space-y-6">
-              <div>
-                <dt className="flex items-center gap-3">
-                  <span
-                    aria-hidden="true"
-                    className="grid size-10 shrink-0 place-items-center rounded-xl border border-border bg-surface-2 text-fg-muted"
-                  >
-                    <MapPin className="size-[18px]" strokeWidth={1.9} />
+        <Reveal variant="right" delay={140} className="lg:col-span-5">
+          <div
+            data-tilt=""
+            data-tilt-strength="2.5"
+            className="group relative h-full overflow-hidden rounded-3xl border border-border bg-surface"
+          >
+            {profile.photo ? (
+              <div className="relative aspect-[16/10] overflow-hidden border-b border-border bg-surface-2">
+                <Image
+                  src={profile.photo.src}
+                  alt={profile.photo.alt}
+                  fill
+                  sizes="(min-width: 1024px) 40vw, 100vw"
+                  className="object-cover object-[center_24%] transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent"
+                />
+                {profile.availability ? (
+                  <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full border border-border bg-bg/90 px-3 py-1.5 font-mono text-[0.5625rem] leading-none tracking-[0.1em] text-fg uppercase backdrop-blur">
+                    <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
+                    Open to opportunities
                   </span>
-                  <span className="eyebrow">Location</span>
-                </dt>
-                <dd className="mt-3 pl-[3.25rem] text-[0.9375rem] leading-relaxed text-fg">
-                  {profile.location}
-                </dd>
+                ) : null}
               </div>
+            ) : null}
 
-              {education.map((entry) => (
-                <div key={`${entry.institution}-${entry.program}`}>
+            <div className="relative p-6 sm:p-7">
+              <p className="eyebrow">At a glance</p>
+
+              <dl className="mt-6 space-y-6">
+                <div>
                   <dt className="flex items-center gap-3">
                     <span
                       aria-hidden="true"
-                      className="grid size-10 shrink-0 place-items-center rounded-xl border border-border bg-surface-2 text-fg-muted"
+                      className="grid size-10 shrink-0 place-items-center rounded-xl border border-border bg-surface-2 text-fg-muted transition-colors duration-300 group-hover:border-accent/30 group-hover:text-accent-strong"
                     >
-                      <GraduationCap className="size-[18px]" strokeWidth={1.9} />
+                      <MapPin className="size-[18px]" strokeWidth={1.9} />
                     </span>
-                    <span className="eyebrow">Education</span>
+                    <span className="eyebrow">Location</span>
                   </dt>
                   <dd className="mt-3 pl-[3.25rem] text-[0.9375rem] leading-relaxed text-fg">
-                    <span className="block font-medium">{entry.program}</span>
-                    <span className="mt-0.5 block text-fg-muted">
-                      {entry.institution}
-                      {entry.period ? ` · ${entry.period}` : ""}
-                    </span>
+                    {profile.location}
                   </dd>
                 </div>
-              ))}
 
-              <div>
-                <dt className="flex items-center gap-3">
-                  <span
-                    aria-hidden="true"
-                    className="grid size-10 shrink-0 place-items-center rounded-xl border border-border bg-surface-2 text-fg-muted"
-                  >
-                    <Target className="size-[18px]" strokeWidth={1.9} />
-                  </span>
-                  <span className="eyebrow">Current focus</span>
-                </dt>
-                <dd className="mt-3 pl-[3.25rem]">
-                  <ul className="space-y-1.5 text-[0.9375rem] leading-relaxed text-fg">
-                    {focusItems.map((focus) => (
-                      <li key={focus} className="flex gap-2.5">
-                        <span
-                          aria-hidden="true"
-                          className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-accent"
-                        />
-                        {focus}
-                      </li>
-                    ))}
-                  </ul>
-                </dd>
-              </div>
-            </dl>
+                {education.map((entry) => (
+                  <div key={`${entry.institution}-${entry.program}`}>
+                    <dt className="flex items-center gap-3">
+                      <span
+                        aria-hidden="true"
+                        className="grid size-10 shrink-0 place-items-center rounded-xl border border-border bg-surface-2 text-fg-muted transition-colors duration-300 group-hover:border-accent/30 group-hover:text-accent-strong"
+                      >
+                        <GraduationCap className="size-[18px]" strokeWidth={1.9} />
+                      </span>
+                      <span className="eyebrow">Education</span>
+                    </dt>
+                    <dd className="mt-3 pl-[3.25rem] text-[0.9375rem] leading-relaxed text-fg">
+                      <span className="block font-medium">{entry.program}</span>
+                      <span className="mt-0.5 block text-fg-muted">
+                        {entry.institution}
+                        {entry.period ? ` · ${entry.period}` : ""}
+                      </span>
+                    </dd>
+                  </div>
+                ))}
+
+                <div>
+                  <dt className="flex items-center gap-3">
+                    <span
+                      aria-hidden="true"
+                      className="grid size-10 shrink-0 place-items-center rounded-xl border border-border bg-surface-2 text-fg-muted transition-colors duration-300 group-hover:border-accent/30 group-hover:text-accent-strong"
+                    >
+                      <Target className="size-[18px]" strokeWidth={1.9} />
+                    </span>
+                    <span className="eyebrow">Current focus</span>
+                  </dt>
+                  <dd className="mt-3 pl-[3.25rem]">
+                    <ul className="space-y-1.5 text-[0.9375rem] leading-relaxed text-fg">
+                      {focusItems.map((focus) => (
+                        <li key={focus} className="flex gap-2.5">
+                          <span
+                            aria-hidden="true"
+                            className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-accent"
+                          />
+                          {focus}
+                        </li>
+                      ))}
+                    </ul>
+                  </dd>
+                </div>
+              </dl>
+            </div>
           </div>
         </Reveal>
       </div>

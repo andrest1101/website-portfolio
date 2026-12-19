@@ -43,9 +43,10 @@ export function ProjectCard({
   return (
     <article
       aria-labelledby={titleId}
+      data-tilt=""
+      data-tilt-strength={isFlagship ? "1.1" : "2.6"}
       className={cn(
-        "group relative flex h-full overflow-hidden rounded-2xl border border-border bg-surface transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-fg/20 hover:shadow-[0_24px_48px_-32px_rgba(0,0,0,0.35)]",
-        isFlagship ? "flex-col md:grid md:grid-cols-[1.05fr_1fr]" : "flex-col",
+        "group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface",
         className,
       )}
     >
@@ -54,14 +55,10 @@ export function ProjectCard({
         index={index}
         sizes={
           isFlagship
-            ? "(min-width: 768px) 55vw, 100vw"
+            ? "(min-width: 1024px) 70vw, 100vw"
             : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
         }
-        className={
-          isFlagship
-            ? "aspect-[16/10] border-b border-border md:aspect-auto md:h-full md:min-h-[24rem] md:border-r md:border-b-0"
-            : "aspect-[16/10] border-b border-border"
-        }
+        className="aspect-[16/9] border-b border-border"
       />
 
       <div className={cn("flex flex-1 flex-col", isFlagship ? "p-6 sm:p-8" : "p-5 sm:p-6")}>

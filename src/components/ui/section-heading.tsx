@@ -22,17 +22,25 @@ function SectionHeading({
   titleId,
 }: SectionHeadingProps) {
   return (
-    <div className={cn("max-w-3xl", align === "center" && "mx-auto text-center", className)}>
-      <div className="flex items-center gap-3">
+    <div
+      className={cn("relative max-w-3xl", align === "center" && "mx-auto text-center", className)}
+    >
+      <span
+        aria-hidden="true"
+        className="ghost-index absolute -top-11 -right-2 hidden text-[7.5rem] sm:block lg:-right-20 lg:text-[9.5rem]"
+      >
+        {index}
+      </span>
+      <div className="relative flex items-center gap-3">
         <span className="eyebrow text-accent-strong">{index}</span>
-        <span aria-hidden="true" className="h-px w-6 bg-border" />
-        <span className="eyebrow">{eyebrow}</span>
-        <span aria-hidden="true" className="h-px flex-1 bg-border" />
+        <span aria-hidden="true" className="h-px w-8 bg-accent" />
+        <span className="eyebrow shrink-0">{eyebrow}</span>
+        <span aria-hidden="true" className="rule-grow h-px min-w-4 flex-1 bg-border" />
       </div>
-      <h2 id={titleId} className="type-h2 mt-5">
+      <h2 id={titleId} className="type-h2 relative mt-5">
         {title}
       </h2>
-      {description ? <p className="type-lead measure mt-4">{description}</p> : null}
+      {description ? <p className="type-lead measure relative mt-4">{description}</p> : null}
     </div>
   );
 }

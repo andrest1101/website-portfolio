@@ -75,12 +75,16 @@ export function CertificateGallery({ certificates, limit, className }: Certifica
 
           return (
             <li key={certificate.id} className="h-full">
-              <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-fg/20 hover:shadow-[0_24px_48px_-32px_rgba(0,0,0,0.35)]">
+              <article
+                data-tilt=""
+                data-tilt-strength="2.4"
+                className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface"
+              >
                 <button
                   type="button"
                   onClick={() => openAt(index)}
                   aria-label={`Open preview of ${certificate.title}`}
-                  className="relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden border-b border-border bg-surface-2 text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus"
+                  className="sheen relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden border-b border-border bg-surface-2 text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus"
                 >
                   {certificate.image ? (
                     <Image
@@ -88,7 +92,7 @@ export function CertificateGallery({ certificates, limit, className }: Certifica
                       alt={certificate.image.alt}
                       fill
                       sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                      className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.05]"
                     />
                   ) : (
                     <span

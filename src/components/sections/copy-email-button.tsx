@@ -32,6 +32,8 @@ export function CopyEmailButton({ email }: { email: string }) {
         size="sm"
         onClick={handleCopy}
         className="rounded-full"
+        data-magnetic=""
+        data-magnetic-strength="0.16"
       >
         {state === "copied" ? (
           <Check aria-hidden="true" strokeWidth={1.9} />

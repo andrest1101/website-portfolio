@@ -37,7 +37,10 @@ export function ContactSection({ index }: ContactSectionProps) {
       </Reveal>
 
       <Reveal delay={100} className="mt-10">
-        <div className="relative overflow-hidden rounded-3xl border border-border bg-surface">
+        <div
+          data-spotlight=""
+          className="group relative overflow-hidden rounded-3xl border border-border bg-surface"
+        >
           <div
             aria-hidden="true"
             className="technical-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_65%)] opacity-60"

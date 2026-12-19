@@ -82,7 +82,13 @@ export function SiteHeader({ items }: SiteHeaderProps) {
 
         <div className="hidden items-center gap-2 lg:flex">
           <ThemeToggle />
-          <Button asChild size="sm" className="rounded-full px-4">
+          <Button
+            asChild
+            size="sm"
+            className="rounded-full px-4"
+            data-magnetic=""
+            data-magnetic-strength="0.16"
+          >
             <Link href="/#contact">
               Let&apos;s talk
               <ArrowUpRight aria-hidden="true" strokeWidth={1.9} />

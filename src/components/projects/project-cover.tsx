@@ -28,7 +28,7 @@ export function ProjectCover({
   const number = String(index + 1).padStart(2, "0");
 
   return (
-    <div className={cn("@container relative overflow-hidden bg-surface-2", className)}>
+    <div className={cn("sheen @container relative overflow-hidden bg-surface-2", className)}>
       {cover ? (
         <Image
           src={cover.src}
@@ -38,7 +38,7 @@ export function ProjectCover({
           priority={priority}
           width={cover.width}
           height={cover.height}
-          className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
         />
       ) : (
         <div

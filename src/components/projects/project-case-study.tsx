@@ -392,7 +392,7 @@ export function ProjectCaseStudy({ project, relatedProjects }: ProjectCaseStudyP
               index={index}
               priority
               sizes="(min-width: 1024px) 46vw, 100vw"
-              className="aspect-[16/10] rounded-2xl border border-border"
+              className="aspect-[16/9] rounded-2xl border border-border"
             />
           </div>
 

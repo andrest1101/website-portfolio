@@ -7,6 +7,7 @@ import { ExperienceSection } from "@/components/sections/experience";
 import { FeaturedProjects } from "@/components/sections/featured-projects";
 import { Hero } from "@/components/sections/hero";
 import { SkillsSection } from "@/components/sections/skills";
+import { TechMarquee } from "@/components/ui/tech-marquee";
 import { getVerifiedCertificates } from "@/lib/content";
 import { createPageMetadata } from "@/lib/metadata";
 import { siteConfig } from "@/lib/site";
@@ -25,6 +26,7 @@ export default function HomePage() {
   return (
     <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
       <Hero />
+      <TechMarquee />
       <AboutSection />
       <FeaturedProjects />
       <ExperienceSection />

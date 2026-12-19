@@ -3,13 +3,17 @@ import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
 
 import { profile } from "@content/profile";
 import { Footer } from "@/components/layout/footer";
+import { MotionController } from "@/components/layout/motion-controller";
 import { Navbar } from "@/components/layout/navbar";
 import { PortfolioAnalytics } from "@/components/layout/portfolio-analytics";
 import { ThemeProvider } from "@/components/layout/theme-provider";
-import { siteConfig } from "@/lib/site";
+import { getVerifiedSocialLinks } from "@/lib/content";
+import { absoluteUrl, siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 import "./globals.css";
+
+const verifiedSocialLinks = getVerifiedSocialLinks();
 
 const personJsonLd = JSON.stringify({
   "@context": "https://schema.org",
@@ -18,6 +22,8 @@ const personJsonLd = JSON.stringify({
   url: siteConfig.url,
   jobTitle: profile.professionalTitle,
   description: profile.bio[0] ?? siteConfig.description,
+  email: profile.email ? `mailto:${profile.email}` : undefined,
+  image: profile.photo ? absoluteUrl(profile.photo.src) : undefined,
   address: {
     "@type": "PostalAddress",
     addressLocality: "Batam",
@@ -28,6 +34,7 @@ const personJsonLd = JSON.stringify({
     name: profile.institution,
   },
   knowsAbout: profile.currentFocus,
+  sameAs: verifiedSocialLinks.map((link) => link.href),
 }).replace(/</g, "\\u003c");
 
 const geistSans = Geist({
@@ -90,6 +97,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-svh flex-col bg-bg text-fg antialiased">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: personJsonLd }} />
         <ThemeProvider>
+          <MotionController />
           <a href="#main-content" className="skip-link">
             Skip to main content
           </a>

@@ -38,10 +38,20 @@ export function CertificatesSection({ certificates }: CertificatesSectionProps) 
       </Reveal>
 
       <Reveal className="mt-8">
-        <Button asChild variant="secondary" className="rounded-full">
+        <Button
+          asChild
+          variant="secondary"
+          className="group rounded-full"
+          data-magnetic=""
+          data-magnetic-strength="0.18"
+        >
           <Link href="/certificates">
             View all certificates
-            <ArrowRight aria-hidden="true" strokeWidth={1.9} />
+            <ArrowRight
+              aria-hidden="true"
+              strokeWidth={1.9}
+              className="transition-transform duration-300 group-hover:translate-x-1"
+            />
           </Link>
         </Button>
       </Reveal>
