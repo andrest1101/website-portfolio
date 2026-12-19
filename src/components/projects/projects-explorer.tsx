@@ -40,10 +40,7 @@ export function ProjectsExplorer({ projects, categories }: ProjectsExplorerProps
           className="rounded-full"
         >
           All
-          <span
-            aria-hidden="true"
-            className="font-mono text-[0.6875rem] tracking-[0.06em] opacity-75"
-          >
+          <span aria-hidden="true" className="font-mono text-[0.6875rem] tracking-[0.06em]">
             {projects.length}
           </span>
         </Button>
@@ -63,10 +60,7 @@ export function ProjectsExplorer({ projects, categories }: ProjectsExplorerProps
               className="rounded-full"
             >
               {category}
-              <span
-                aria-hidden="true"
-                className="font-mono text-[0.6875rem] tracking-[0.06em] opacity-75"
-              >
+              <span aria-hidden="true" className="font-mono text-[0.6875rem] tracking-[0.06em]">
                 {count}
               </span>
             </Button>
