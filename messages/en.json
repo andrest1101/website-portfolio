@@ -76,7 +76,6 @@
     ]
   },
   "Portrait": {
-    "openToWork": "Open to work",
     "play": "Play {title}",
     "pause": "Pause {title}",
     "next": "Next track"
