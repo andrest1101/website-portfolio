@@ -111,7 +111,7 @@ export async function AboutSection() {
                   loading="lazy"
                   sizes="(min-width: 1024px) 40vw, 100vw"
                   quality={90}
-                  className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  className="object-cover object-[center_40%] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 />
                 {profile.availability ? (
                   <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full border border-border bg-bg/90 px-3 py-1.5 font-mono text-[0.5625rem] leading-none tracking-[0.1em] text-fg uppercase backdrop-blur">
