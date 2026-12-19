@@ -29,6 +29,12 @@ export const profile: Profile = {
     width: 1400,
     height: 1869,
   },
+  photoAbout: {
+    src: "/images/profile/andre-about.jpg",
+    alt: "Andre Robert Silitonga in a white shirt looking to the side on a beach",
+    width: 1920,
+    height: 2560,
+  },
   bio: [
     "I am a Mechatronics Engineering student at Politeknik Negeri Batam with a strong interest in software development, artificial intelligence, and digital products.",
     "I enjoy exploring how technology can solve practical problems through thoughtful engineering and software implementation.",

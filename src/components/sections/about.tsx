@@ -16,6 +16,7 @@ export async function AboutSection() {
   const focusItems = profile.currentFocus;
   const personalFacts = profile.personalFacts ?? [];
   const bioParagraphs = profile.extendedBio ?? profile.bio;
+  const aboutPhoto = profile.photoAbout ?? profile.photo;
 
   return (
     <Section id="about" titleId="about-title" className="relative overflow-hidden">
@@ -89,24 +90,28 @@ export async function AboutSection() {
             data-tilt-strength="2.5"
             className="group relative h-full overflow-hidden rounded-3xl border border-border bg-surface"
           >
-            {profile.photo ? (
-              <div className="sheen portrait-stage relative aspect-[16/10] overflow-hidden border-b border-border">
-                <div
-                  aria-hidden="true"
-                  className="technical-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black,transparent_78%)] opacity-25"
-                />
-                <div
-                  aria-hidden="true"
-                  className="portrait-glow absolute top-[38%] left-1/2 size-[72%] -translate-x-1/2 -translate-y-1/2 rounded-full"
-                />
+            {aboutPhoto ? (
+              <div className="sheen portrait-stage relative aspect-[4/5] overflow-hidden border-b border-border">
+                {profile.photoAbout ? null : (
+                  <>
+                    <div
+                      aria-hidden="true"
+                      className="technical-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black,transparent_78%)] opacity-25"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="portrait-glow absolute top-[38%] left-1/2 size-[72%] -translate-x-1/2 -translate-y-1/2 rounded-full"
+                    />
+                  </>
+                )}
                 <Image
-                  src={profile.photo.src}
-                  alt={profile.photo.alt}
+                  src={aboutPhoto.src}
+                  alt={aboutPhoto.alt}
                   fill
                   loading="lazy"
                   sizes="(min-width: 1024px) 40vw, 100vw"
                   quality={90}
-                  className="object-cover object-[center_12%] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  className="object-cover object-[center_35%] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 />
                 {profile.availability ? (
                   <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full border border-border bg-bg/90 px-3 py-1.5 font-mono text-[0.5625rem] leading-none tracking-[0.1em] text-fg uppercase backdrop-blur">

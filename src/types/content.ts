@@ -97,6 +97,8 @@ export type Profile = {
   photo?: ProfileImage;
   /** Decorative second layer revealed by the hero portrait lens. */
   photoOverlay?: ProfileImage;
+  /** Alternate portrait used in the About card. */
+  photoAbout?: ProfileImage;
   bio: string[];
   extendedBio?: string[];
   currentFocus: string[];
