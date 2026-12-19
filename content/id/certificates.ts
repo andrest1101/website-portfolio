@@ -67,6 +67,21 @@ export const certificates: Certificate[] = [
     },
   },
   {
+    id: "udemy-python-from-zero-to-hero",
+    title: "Python: From Zero to Hero - Code Your Way to the Top",
+    issuer: "Udemy",
+    issueDate: "2024-06-21",
+    credentialUrl: "https://ude.my/UC-1a06e5e7-9415-4a97-b8a3-f7da08d2058e",
+    credentialId: "UC-1a06e5e7-9415-4a97-b8a3-f7da08d2058e",
+    category: "Python / Pemrograman",
+    image: {
+      src: "/images/certificates/udemy-python-from-zero-to-hero.png",
+      alt: "Sertifikat Udemy untuk Python: From Zero to Hero - Code Your Way to the Top yang diberikan kepada Andre Silitonga pada 21 Juni 2024",
+      width: 2492,
+      height: 1854,
+    },
+  },
+  {
     id: "dicoding-belajar-dasar-pemrograman-web",
     title: "Belajar Dasar Pemrograman Web",
     issuer: "Dicoding Indonesia",

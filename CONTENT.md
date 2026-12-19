@@ -643,6 +643,16 @@
     - **Category:** Finance / Financial Literacy
     - **Image:** `public/images/certificates/dicoding-introduction-to-financial-literacy.png`
 
+    ### Certificate 6
+
+    - **Title:** Python: From Zero to Hero - Code Your Way to the Top
+    - **Issuer:** Udemy
+    - **Issue date:** 21 June 2024
+    - **Credential URL:** https://ude.my/UC-1a06e5e7-9415-4a97-b8a3-f7da08d2058e
+    - **Credential ID:** UC-1a06e5e7-9415-4a97-b8a3-f7da08d2058e
+    - **Category:** Python / Programming
+    - **Image:** `public/images/certificates/udemy-python-from-zero-to-hero.png`
+
 ---
 
 ## 7. Achievements
