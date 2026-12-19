@@ -95,7 +95,7 @@ export function TechMarquee({ skills }: { skills: readonly SkillGroup[] }) {
     };
 
     const render = () => {
-      track.style.transform = `translate3d(${-offset.toFixed(2)}px, 0, 0)`;
+      document.documentElement.style.setProperty("--marquee-x", `${-offset.toFixed(2)}px`);
     };
 
     const start = () => {
@@ -165,7 +165,7 @@ export function TechMarquee({ skills }: { skills: readonly SkillGroup[] }) {
       lastX = event.clientX;
       lastTime = performance.now();
       viewport.setPointerCapture(event.pointerId);
-      viewport.classList.add("is-dragging");
+      document.documentElement.classList.add("is-dragging");
     };
 
     const handlePointerMove = (event: PointerEvent) => {
@@ -191,7 +191,7 @@ export function TechMarquee({ skills }: { skills: readonly SkillGroup[] }) {
 
       dragging = false;
       pointerId = null;
-      viewport.classList.remove("is-dragging");
+      document.documentElement.classList.remove("is-dragging");
       start();
     };
 
@@ -257,6 +257,8 @@ export function TechMarquee({ skills }: { skills: readonly SkillGroup[] }) {
       stop();
       resizeObserver.disconnect();
       visibilityObserver.disconnect();
+      document.documentElement.classList.remove("is-dragging");
+      document.documentElement.style.removeProperty("--marquee-x");
       viewport.removeEventListener("pointerdown", handlePointerDown);
       viewport.removeEventListener("pointermove", handlePointerMove);
       viewport.removeEventListener("pointerup", endDrag);

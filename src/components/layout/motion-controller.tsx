@@ -11,9 +11,11 @@ import {
   syncMotionPreference,
 } from "@/lib/motion";
 
-const TILT_PROPS = ["--rx", "--ry", "--lift"] as const;
-const SPOT_PROPS = ["--mx", "--my", "--px", "--py"] as const;
-const MAG_PROPS = ["--tx", "--ty"] as const;
+// Dynamic values live on <html> (which suppresses hydration warnings) so
+// React never finds attributes it did not render on its own elements.
+const HERO_PROPS = ["--hero-mx", "--hero-my", "--hero-px", "--hero-py"] as const;
+const TILT_PROPS = ["--tilt-rx", "--tilt-ry", "--tilt-lift", "--tilt-mx", "--tilt-my"] as const;
+const MAG_PROPS = ["--mag-x", "--mag-y"] as const;
 
 const REVEAL_KEYFRAMES: Record<RevealVariant, Keyframe[]> = {
   up: [
@@ -81,7 +83,7 @@ export function MotionController() {
 
   useEffect(() => {
     const reduceMotion = getReducedMotionQuery();
-    const progress = document.querySelector<HTMLElement>("[data-scroll-progress]");
+    const root = document.documentElement;
 
     let progressFrame = 0;
     let activeTilt: HTMLElement | null = null;
@@ -89,10 +91,9 @@ export function MotionController() {
 
     const updateProgress = () => {
       progressFrame = 0;
-      const root = document.documentElement;
       const max = root.scrollHeight - window.innerHeight;
       const value = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-      progress?.style.setProperty("--scroll-progress", value.toFixed(4));
+      root.style.setProperty("--scroll-progress", value.toFixed(4));
     };
 
     const requestProgress = () => {
@@ -102,30 +103,25 @@ export function MotionController() {
       progressFrame = window.requestAnimationFrame(updateProgress);
     };
 
-    const resetTilt = (element: HTMLElement) => {
-      for (const prop of TILT_PROPS) {
-        element.style.removeProperty(prop);
+    const resetTilt = (isHero: boolean) => {
+      for (const prop of isHero ? HERO_PROPS : TILT_PROPS) {
+        root.style.removeProperty(prop);
       }
-      for (const prop of SPOT_PROPS) {
-        element.style.removeProperty(prop);
-      }
-      element.classList.remove("is-tilting");
     };
 
-    const resetMagnetic = (element: HTMLElement) => {
+    const resetMagnetic = () => {
       for (const prop of MAG_PROPS) {
-        element.style.removeProperty(prop);
+        root.style.removeProperty(prop);
       }
-      element.classList.remove("is-magnet");
     };
 
     const clearAll = () => {
       if (activeTilt) {
-        resetTilt(activeTilt);
+        resetTilt(activeTilt.hasAttribute("data-hero-spotlight"));
         activeTilt = null;
       }
       if (activeMagnetic) {
-        resetMagnetic(activeMagnetic);
+        resetMagnetic();
         activeMagnetic = null;
       }
     };
@@ -148,12 +144,12 @@ export function MotionController() {
       const magneticCandidate = target?.closest<HTMLElement>("[data-magnetic]");
 
       if (activeTilt && activeTilt !== tiltCandidate) {
-        resetTilt(activeTilt);
+        resetTilt(activeTilt.hasAttribute("data-hero-spotlight"));
         activeTilt = null;
       }
 
       if (activeMagnetic && activeMagnetic !== magneticCandidate) {
-        resetMagnetic(activeMagnetic);
+        resetMagnetic();
         activeMagnetic = null;
       }
 
@@ -165,17 +161,21 @@ export function MotionController() {
           const px = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
           const py = Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height));
 
-          tiltCandidate.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
-          tiltCandidate.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
-          tiltCandidate.style.setProperty("--px", px.toFixed(3));
-          tiltCandidate.style.setProperty("--py", py.toFixed(3));
+          if (tiltCandidate.hasAttribute("data-hero-spotlight")) {
+            root.style.setProperty("--hero-mx", `${(px * 100).toFixed(1)}%`);
+            root.style.setProperty("--hero-my", `${(py * 100).toFixed(1)}%`);
+            root.style.setProperty("--hero-px", px.toFixed(3));
+            root.style.setProperty("--hero-py", py.toFixed(3));
+          } else {
+            root.style.setProperty("--tilt-mx", `${(px * 100).toFixed(1)}%`);
+            root.style.setProperty("--tilt-my", `${(py * 100).toFixed(1)}%`);
+          }
 
           if (tiltCandidate.hasAttribute("data-tilt")) {
             const strength = Number(tiltCandidate.dataset.tiltStrength ?? "6");
-            tiltCandidate.classList.add("is-tilting");
-            tiltCandidate.style.setProperty("--ry", `${((px - 0.5) * strength * 2).toFixed(2)}deg`);
-            tiltCandidate.style.setProperty("--rx", `${((0.5 - py) * strength * 2).toFixed(2)}deg`);
-            tiltCandidate.style.setProperty("--lift", "-9px");
+            root.style.setProperty("--tilt-ry", `${((px - 0.5) * strength * 2).toFixed(2)}deg`);
+            root.style.setProperty("--tilt-rx", `${((0.5 - py) * strength * 2).toFixed(2)}deg`);
+            root.style.setProperty("--tilt-lift", "-9px");
           }
         }
       }
@@ -187,9 +187,8 @@ export function MotionController() {
         const offsetX = (event.clientX - (rect.left + rect.width / 2)) * strength;
         const offsetY = (event.clientY - (rect.top + rect.height / 2)) * strength;
 
-        magneticCandidate.classList.add("is-magnet");
-        magneticCandidate.style.setProperty("--tx", `${clamp(offsetX, 8).toFixed(1)}px`);
-        magneticCandidate.style.setProperty("--ty", `${clamp(offsetY, 6).toFixed(1)}px`);
+        root.style.setProperty("--mag-x", `${clamp(offsetX, 8).toFixed(1)}px`);
+        root.style.setProperty("--mag-y", `${clamp(offsetY, 6).toFixed(1)}px`);
       }
     };
 
@@ -216,6 +215,7 @@ export function MotionController() {
         window.cancelAnimationFrame(progressFrame);
       }
       clearAll();
+      root.style.removeProperty("--scroll-progress");
       window.removeEventListener("scroll", requestProgress);
       window.removeEventListener("resize", requestProgress);
       document.removeEventListener("pointermove", handlePointerMove);

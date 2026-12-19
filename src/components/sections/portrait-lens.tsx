@@ -72,7 +72,6 @@ function dragonTransform(): CSSProperties {
  */
 export function PortraitLens({ base, overlay, sizes, labels, className }: PortraitLensProps) {
   const frameRef = useRef<HTMLDivElement>(null);
-  const lensRef = useRef<HTMLDivElement>(null);
   const state = useRef({ x: 50, y: 38, r: 0, targetX: 50, targetY: 38, targetR: 0, frame: 0 });
   const [showDragon, setShowDragon] = useState(false);
   const [overlayRequested, setOverlayRequested] = useState(false);
@@ -82,16 +81,22 @@ export function PortraitLens({ base, overlay, sizes, labels, className }: Portra
   const debugDragonOnly = debugParam === "dragon";
 
   const applyLens = useCallback(() => {
-    const lens = lensRef.current;
-
-    if (!lens) {
-      return;
-    }
-
     const current = state.current;
-    lens.style.setProperty("--x", `${current.x.toFixed(2)}%`);
-    lens.style.setProperty("--y", `${current.y.toFixed(2)}%`);
-    lens.style.setProperty("--r", `${current.r.toFixed(1)}px`);
+    const root = document.documentElement;
+
+    // Kept on <html> so React never sees attributes it did not render.
+    root.style.setProperty("--lens-x", `${current.x.toFixed(2)}%`);
+    root.style.setProperty("--lens-y", `${current.y.toFixed(2)}%`);
+    root.style.setProperty("--lens-r", `${current.r.toFixed(1)}px`);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      const root = document.documentElement;
+      root.style.removeProperty("--lens-x");
+      root.style.removeProperty("--lens-y");
+      root.style.removeProperty("--lens-r");
+    };
   }, []);
 
   // Keep the heavy dragon derivative off the critical path: it loads only
@@ -237,7 +242,6 @@ export function PortraitLens({ base, overlay, sizes, labels, className }: Portra
 
         {overlay && (overlayRequested || debug) ? (
           <div
-            ref={lensRef}
             aria-hidden="true"
             className={cn(
               "portrait-lens pointer-events-none absolute inset-0",

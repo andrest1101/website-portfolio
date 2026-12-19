@@ -533,16 +533,16 @@
 }
 
 .marquee-track {
-  transform: translate3d(0, 0, 0);
+  transform: translate3d(var(--marquee-x, 0px), 0, 0);
 }
 
-.marquee.is-dragging {
+html.is-dragging .marquee {
   cursor: grabbing;
 }
 
 .hero-spotlight {
   background: radial-gradient(
-    640px circle at var(--mx, 72%) var(--my, 26%),
+    640px circle at var(--hero-mx, 72%) var(--hero-my, 26%),
     color-mix(in oklab, var(--accent) 20%, transparent),
     transparent 68%
   );
@@ -552,8 +552,8 @@
 /* Pointer-driven depth for the hero portrait layers */
 .hero-depth {
   transform: translate3d(
-      calc((var(--px, 0.5) - 0.5) * var(--depth-x, 12px)),
-      calc((var(--py, 0.5) - 0.5) * var(--depth-y, 8px)),
+      calc((var(--hero-px, 0.5) - 0.5) * var(--depth-x, 12px)),
+      calc((var(--hero-py, 0.5) - 0.5) * var(--depth-y, 8px)),
       0
     )
     scale(var(--depth-scale, 1));
@@ -583,9 +583,9 @@
 
 /* Feathered radial lens over the dragon cutout */
 .portrait-lens {
-  --x: 50%;
-  --y: 38%;
-  --r: 0px;
+  --x: var(--lens-x, 50%);
+  --y: var(--lens-y, 38%);
+  --r: var(--lens-r, 0px);
   -webkit-mask-image: radial-gradient(
     circle var(--r) at var(--x) var(--y),
     #000 65%,
@@ -682,11 +682,7 @@
 
 /* Pointer lift + spotlight (driven by MotionController on fine pointers) */
 [data-tilt] {
-  --rx: 0deg;
-  --ry: 0deg;
-  --lift: 0px;
-  transform: perspective(1200px) rotateX(var(--rx)) rotateY(var(--ry))
-    translate3d(0, var(--lift), 0);
+  transform: perspective(1200px) rotateX(0deg) rotateY(0deg) translate3d(0, 0, 0);
   transform-style: preserve-3d;
   transition:
     transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
@@ -695,14 +691,13 @@
   will-change: transform;
 }
 
-[data-tilt].is-tilting {
+[data-tilt]:hover {
+  transform: perspective(1200px) rotateX(var(--tilt-rx, 0deg)) rotateY(var(--tilt-ry, 0deg))
+    translate3d(0, var(--tilt-lift, 0px), 0);
   transition:
     transform 0.1s ease-out,
     border-color 0.3s ease,
     box-shadow 0.4s ease;
-}
-
-[data-tilt]:hover {
   border-color: color-mix(in oklab, var(--accent) 45%, var(--border));
   box-shadow: 0 34px 70px -40px color-mix(in oklab, var(--fg) 36%, transparent);
 }
@@ -716,7 +711,7 @@
   border-radius: inherit;
   pointer-events: none;
   background: radial-gradient(
-    460px circle at var(--mx, 50%) var(--my, 50%),
+    460px circle at var(--tilt-mx, 50%) var(--tilt-my, 50%),
     color-mix(in oklab, var(--accent) 16%, transparent),
     transparent 62%
   );
@@ -731,13 +726,14 @@
 
 /* Magnetic buttons (driven by MotionController on fine pointers) */
 [data-magnetic] {
-  transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0);
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
 }
 
-[data-magnetic].is-magnet {
-  transition: transform 0.08s linear;
+[data-magnetic]:hover {
+  transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0);
+  transition-duration: 0.08s;
+  transition-timing-function: linear;
 }
 
 /* Image sheen sweep on hover */
