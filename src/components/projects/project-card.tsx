@@ -126,7 +126,7 @@ export function ProjectCard({
             <Button asChild className="rounded-full">
               <Link
                 href={`/projects/${project.slug}`}
-                aria-label={`View ${project.title} case study`}
+                aria-label={`View case study: ${project.title}`}
               >
                 View case study
                 <ArrowRight aria-hidden="true" strokeWidth={1.9} />
@@ -135,7 +135,7 @@ export function ProjectCard({
           ) : (
             <Link
               href={`/projects/${project.slug}`}
-              aria-label={`View ${project.title} case study`}
+              aria-label={`Case study: ${project.title}`}
               className="inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm font-medium text-fg transition-colors duration-200 hover:text-accent-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
             >
               Case study

@@ -11,7 +11,6 @@ export function Brand({ className }: BrandProps) {
   return (
     <Link
       href="/#top"
-      aria-label="Andre Robert Silitonga — back to top"
       className={cn(
         "group inline-flex items-center gap-2.5 rounded-xl py-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus",
         className,
