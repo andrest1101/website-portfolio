@@ -133,9 +133,19 @@ export function formatCertificateDate(value: string, locale: Locale): string {
   }).format(date);
 }
 
-/** Verified certificates only. */
+/** Verified certificates only, grouped by issuer (Dicoding first, then Udemy, ...). */
 export function getVerifiedCertificates(locale: Locale): Certificate[] {
-  return getContent(locale).certificates;
+  const groups = new Map<string, Certificate[]>();
+
+  // Group by issuer in first-appearance order so each institution's
+  // certificates stay together while the order inside a group is preserved.
+  for (const certificate of getContent(locale).certificates) {
+    const group = groups.get(certificate.issuer) ?? [];
+    group.push(certificate);
+    groups.set(certificate.issuer, group);
+  }
+
+  return [...groups.values()].flat();
 }
 
 export function hasVerifiedCertificates(locale: Locale): boolean {

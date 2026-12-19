@@ -1,8 +1,9 @@
 import type { Certificate } from "@/types/content";
 
 /**
- * Verified certificates from CONTENT.md. Every entry is issued by Dicoding
- * Indonesia and links to its public credential page.
+ * Verified certificates from CONTENT.md. Every entry is linked to its public
+ * credential page. Issuers are grouped at render time, so keep each issuer's
+ * entries in the order they should appear.
  */
 export const certificates: Certificate[] = [
   {
