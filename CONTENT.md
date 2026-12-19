@@ -5,6 +5,8 @@
     **Purpose:** Single source of truth for personal website content.
 
     > Important: This document contains known information and clearly marked missing information. Never invent details to fill incomplete fields. The owner must verify all content before publication.
+>
+> Indonesian translations are drafted in `content/id/` and await owner review. This file remains the English source of truth.
 
     ---
 

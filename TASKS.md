@@ -54,6 +54,15 @@ These items stay unchecked below and are never fabricated in the UI:
 - Second motion pass (owner request, 2026-12-19): portrait metadata updated to 842×1070; letter-flip section headings and a hero typewriter; draggable toolkit marquee with auto-scroll, momentum, keyboard support and a reduced-motion fallback; sliding theme pill plus a longer circular View Transition with a non-View-Transitions overlay fallback; parallax project covers, timeline draw, stronger hover/underline/sheen states; and an explicit Motion toggle that can override reduced motion while the default still follows the OS.
 - Remaining gaps stay omitted rather than invented: no CekGizi contributions/cover, no Sign Language details/cover, no CV PDF, no achievements, no X/domain link.
 
+### Bilingual update (2026-12-19)
+
+- next-intl locale routing: English at `/`, Indonesian at `/id`, all pages under `src/app/[locale]`, and `src/proxy.ts` combining locale negotiation with the unknown-project 404 guard.
+- UI messages live in `messages/{en,id}.json`; owner content lives in parallel `content/{en,id}` bundles behind `getContent(locale)`.
+- Language switcher in the header, mobile menu, and footer preserves the current path and hash. Internal links use `LocalizedLink` so Indonesian pages never point back to English routes.
+- Metadata is localized per page: canonical per locale, `hreflang` en/id/x-default, two-language sitemap, localized JSON-LD and certificate dates.
+- Indonesian translations were drafted by the agent and **await owner review** for technical terminology and nuance.
+- Verified in both locales: all routes, axe (0 violations), keyboard, no-JS visibility, overflow 360–1440, hydration stress test, and Lighthouse (desktop 100, mobile 94–96).
+
 ### Verification commands run
 
 - `pnpm lint`, `pnpm typecheck`, `pnpm format:check`, `pnpm build`
@@ -686,8 +695,8 @@ Prepare the website for public release.
 - [ ] Contact form.
 - [ ] Resend email integration.
 - [ ] Spam protection.
-- [ ] Indonesian translation.
-- [ ] next-intl integration.
+- [x] Indonesian translation.
+- [x] next-intl integration.
 - [ ] Blog using MDX.
 - [ ] Technical articles.
 - [ ] Testimonials.

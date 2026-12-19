@@ -2,7 +2,7 @@
 
 Personal portfolio website for Andre Robert Silitonga, a Mechatronics Engineering student and software developer based in Batam, Indonesia.
 
-The project is a statically rendered Next.js App Router site with typed TypeScript content, a custom editorial design system, light/dark themes, and no CMS or database in v1.
+The project is a statically rendered Next.js App Router site with typed TypeScript content, a custom editorial design system, light/dark themes, English/Indonesian content, and no CMS or database in v1.
 
 ## Tech Stack
 
@@ -10,7 +10,7 @@ The project is a statically rendered Next.js App Router site with typed TypeScri
 - React 19 + TypeScript (strict)
 - Tailwind CSS v4 (CSS-first configuration, Turbopack loader)
 - shadcn/ui (Radix base) for accessible primitives
-- Motion for React for subtle interactions
+- next-intl for English/Indonesian locale routing and messages
 - A small custom theme provider for light, dark, and system themes
 - lucide-react for icons
 - pnpm 12
@@ -59,13 +59,19 @@ Copy `.env.example` to `.env.local` for local overrides. Never commit `.env.loca
 ## Project Structure
 
 ```text
-content/                  Typed content modules (imported via @content/*)
-src/app/                  Routes, layouts, metadata, sitemap, robots
+content/                  Typed content modules per locale (en/, id/, imported via @content/*)
+messages/                 UI translations (en.json, id.json)
+src/app/[locale]/         Localized routes, layouts, metadata
+src/i18n/                 Locale routing, request config, navigation, client messages
 src/components/           Layout, section, project, certificate, and UI components
 src/lib/                  Site configuration and shared utilities
 src/types/                Content and domain types
 public/                   Images, certificates, and CV assets (added when supplied)
 ```
+
+## Languages
+
+English is served at `/` and Indonesian at `/id`. The switcher in the header, mobile menu, and footer keeps the current page and hash. Owner content lives in parallel `content/en` and `content/id` bundles; UI strings live in `messages/`.
 
 Planning and specification documents live at the repository root:
 

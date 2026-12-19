@@ -221,6 +221,7 @@ Desktop:
 
 - Name or minimal monogram on the left.
 - Navigation links.
+- Language switcher.
 - Theme toggle.
 - Contact CTA.
 
@@ -676,3 +677,20 @@ Before approval, verify:
 - No generic template appearance.
 
 When a visual issue exists, refine the implementation before proceeding.
+
+---
+
+## 16. Internationalization (EN / ID)
+
+English is the default language at `/`; Indonesian is served from `/id`. The language switcher appears in the desktop header, the mobile menu, and the footer, and it preserves the current path and hash.
+
+Rules:
+
+- All UI text comes from `messages/en.json` and `messages/id.json`.
+- All owner content comes from `content/en` or `content/id` through `getContent(locale)`.
+- Do not translate proper names, project titles, official certificate titles, issuer names, technology names, credential IDs, URLs, or slugs.
+- Format dates with the active locale (`Intl.DateTimeFormat`).
+- Indonesian copy often runs longer than English. Layouts must not truncate essential text, overlap controls, or overflow horizontally at 360–1440px.
+- Every page keeps a canonical URL plus `hreflang` alternates for `en`, `id`, and `x-default`.
+- The language switcher is a labeled control with visible pressed state and a 44px touch target.
+- Translations are drafted by the agent and reviewed by the owner; do not add a machine-translation disclaimer to the interface.

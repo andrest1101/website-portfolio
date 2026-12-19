@@ -21,6 +21,7 @@ Use the latest stable compatible package versions at installation time. Do not r
 | Icons           | lucide-react            | Consistent iconography                         |
 | UI Primitives   | shadcn/ui               | Accessible Dialog, Sheet, and other primitives |
 | Theme           | Custom ThemeProvider    | Light, dark, and system theme with a no-flash init script |
+| Internationalization | next-intl          | English/Indonesian locale routing, messages, and metadata |
 | Fonts           | next/font               | Optimized font loading                         |
 | Package Manager | pnpm                    | Dependency management                          |
 | Hosting         | Vercel                  | Deployment and preview environments            |
@@ -72,6 +73,18 @@ Prefer CSS animations and transitions. Use the Web Animations API for JavaScript
 - Keep components server-rendered where possible.
 - Isolate interactive animation into small client components.
 - Respect reduced-motion preferences, with an explicit opt-in when provided.
+
+### Internationalization
+
+Use `next-intl`.
+
+- English is the default locale at `/`; Indonesian is served from `/id`.
+- Every page lives under `src/app/[locale]`.
+- UI text lives in `messages/en.json` and `messages/id.json`.
+- Owner content lives in parallel `content/en` and `content/id` bundles behind `getContent(locale)`.
+- Internal links use `LocalizedLink` so the locale prefix is preserved.
+- Metadata includes a canonical URL and `hreflang` alternates for both locales.
+- Never translate proper names, official certificate titles, technology names, credential IDs, URLs, or slugs.
 
 ### shadcn/ui
 
@@ -440,7 +453,7 @@ pnpm dlx shadcn@latest add dialog sheet
 # 6. Add remaining approved dependencies
 #    Check package.json first: shadcn init already installs lucide-react,
 #    radix-ui, class-variance-authority, cn, tw-animate-css, and the shadcn CLI.
-pnpm add motion
+pnpm add next-intl
 pnpm add -D prettier prettier-plugin-tailwindcss
 ```
 
@@ -455,7 +468,7 @@ Notes:
 Before installation:
 
 1. Verify current Node.js LTS compatibility (verified on Node 24.19.0).
-2. Verify package versions (verified latest compatible versions: Next.js 16.5.3, React 19.3.1, Tailwind CSS 4.3.5, shadcn CLI 4.24.1, pnpm 12.30.1 as of 2026-12-18).
+2. Verify package versions (verified latest compatible versions: Next.js 16.5.3, React 19.3.1, Tailwind CSS 4.3.5, next-intl 4.17.4, shadcn CLI 4.24.1, pnpm 12.30.1 as of 2026-12-19).
 3. Verify the current shadcn initialization workflow.
 4. Confirm Tailwind CSS v4 is installed.
 5. Avoid mixing old and new configuration patterns.
