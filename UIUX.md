@@ -36,6 +36,7 @@ The website should communicate engineering discipline and creative software deve
 6. Every section has its own visual purpose.
 7. Mobile layouts are intentionally composed.
 8. Project imagery must communicate real work.
+9. Say each thing once per viewport: repeated location, availability, or identity labels compete for attention.
 
 ### Avoid
 
@@ -254,6 +255,7 @@ Link behavior:
 - Dedicated pages (`/projects`, `/certificates`, `/cv`, project case studies) are reached through section CTAs, cards, and the footer.
 - Navbar items without an available target section are hidden. For example, the Certificates item is hidden while no verified certificates exist.
 - On subpages, the same anchor links navigate back to the homepage section.
+- Clicking a section anchor on the same page scrolls smoothly instead of jumping; cross-page anchors navigate first and scroll after the page transition. Reduced motion switches this to an instant jump.
 
 ### 6.2 Hero
 
@@ -288,7 +290,8 @@ Visual treatment (expressive direction approved by owner):
 - Clear typography as the primary focus, with the brand name underlined by an animated accent rule.
 - One technical grid motif plus two soft, slow-drifting brand-tinted aura orbs and a pointer-reactive spotlight within the green/neutral palette.
 - Staggered entrance choreography: eyebrow, headline, positioning, tagline, a typewriter focus line, CTAs, social links, and stats rise in sequence; the portrait frame reveals with a compact clip-path/scale settle.
-- A circular rotating text badge overlapping the portrait frame plus floating location and focus chips.
+- A circular rotating text badge overlapping the portrait frame plus a floating focus chip.
+- The portrait caption carries only the full name; location is not repeated there because it already appears in the eyebrow, About facts, and footer.
 - No generic multi-color gradient blobs; the palette remains green/neutral.
 
 ### 6.3 About
@@ -526,7 +529,7 @@ Motion must express hierarchy, respond to intent, and make the interface feel al
 
 ### Motion preference
 
-The site follows `prefers-reduced-motion` by default. A compact Motion toggle (footer and mobile menu) lets a visitor explicitly opt into full motion when their operating system requests reduced motion; this choice is stored in `localStorage` and applied before paint through `data-motion="full"`.
+The site is motion-forward: animations are on by default unless the operating system requests reduced motion. A compact Motion toggle (footer and mobile menu) lets each visitor explicitly reduce motion or re-enable it; the choice is stored in `localStorage`, applied before paint through `data-motion`, and survives language switches.
 
 ### Accessibility & Performance
 
