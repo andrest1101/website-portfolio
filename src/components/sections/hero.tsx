@@ -278,8 +278,6 @@ export async function Hero() {
                   {t("mechatronicsSoftware")}
                 </span>
               </div>
-
-              </div>
             </figure>
           ) : (
             <IdentityPlate
