@@ -28,6 +28,14 @@ function motionDelay(delay: number): CSSProperties {
   return { animationDelay: `${delay}ms` };
 }
 
+function depth(x: number, y: number, scale = 1): CSSProperties {
+  return {
+    "--depth-x": `${x}px`,
+    "--depth-y": `${y}px`,
+    "--depth-scale": scale,
+  } as CSSProperties;
+}
+
 /**
  * Typographic identity plate used only when no professional portrait is
  * configured. It is intentionally not a substitute portrait or stock photo.
@@ -85,7 +93,8 @@ function OrbitBadge() {
   return (
     <div
       aria-hidden="true"
-      className="absolute -bottom-7 -left-4 z-20 grid size-24 place-items-center rounded-full border border-border bg-bg/90 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.5)] backdrop-blur sm:-left-7 sm:size-28"
+      style={depth(14, 10)}
+      className="hero-depth absolute -bottom-7 -left-4 z-20 grid size-24 place-items-center rounded-full border border-border bg-bg/90 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.5)] backdrop-blur sm:-left-7 sm:size-28"
     >
       <svg viewBox="0 0 100 100" className="orbit-ring size-full">
         <defs>
@@ -141,7 +150,7 @@ export function Hero() {
               {profile.location}
             </p>
             {availability ? (
-              <span className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-3 py-1 font-mono text-[0.625rem] leading-none tracking-[0.08em] text-accent-strong uppercase sm:text-[0.6875rem]">
+              <span className="pill-shimmer inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-3 py-1 font-mono text-[0.625rem] leading-[1.15] tracking-[0.08em] text-accent-strong uppercase sm:text-[0.6875rem]">
                 <span aria-hidden="true" className="relative flex size-2">
                   <span className="pulse-dot absolute inline-flex size-2 rounded-full bg-accent" />
                   <span className="relative inline-flex size-2 rounded-full bg-accent" />
@@ -240,11 +249,11 @@ export function Hero() {
             style={motionDelay(620)}
           >
             {heroStats.map((stat) => (
-              <div key={stat.label} className="flex flex-col">
-                <dt className="order-2 mt-1 font-mono text-[0.625rem] tracking-[0.12em] text-fg-muted uppercase">
+              <div key={stat.label} className="group/stat flex flex-col">
+                <dt className="order-2 mt-1 font-mono text-[0.625rem] tracking-[0.12em] text-fg-muted uppercase transition-colors duration-300 group-hover/stat:text-fg">
                   {stat.label}
                 </dt>
-                <dd className="order-1 font-heading text-2xl font-semibold tracking-[-0.03em] text-fg tabular-nums sm:text-3xl">
+                <dd className="order-1 font-heading text-2xl font-semibold tracking-[-0.03em] text-fg tabular-nums transition-transform duration-300 ease-out group-hover/stat:-translate-y-0.5 sm:text-3xl">
                   {stat.value}
                 </dd>
               </div>
@@ -278,7 +287,8 @@ export function Hero() {
                   fill
                   priority
                   sizes="(min-width: 1024px) 28rem, (min-width: 640px) 26rem, 88vw"
-                  className="object-cover object-[center_28%]"
+                  style={depth(6, 4, 1.04)}
+                  className="hero-depth object-cover object-[center_28%]"
                 />
                 <div
                   aria-hidden="true"

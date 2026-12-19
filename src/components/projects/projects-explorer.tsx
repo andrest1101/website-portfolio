@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 
 import { ProjectCard } from "@/components/projects/project-card";
 import { Button } from "@/components/ui/button";
@@ -80,15 +80,19 @@ export function ProjectsExplorer({ projects, categories }: ProjectsExplorerProps
       </div>
 
       {filtered.length > 0 ? (
-        <ul className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {filtered.map((project) => (
-            <li key={project.slug} className="h-full">
+        <ul key={activeFilter} className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          {filtered.map((project, index) => (
+            <li
+              key={project.slug}
+              className="card-enter h-full"
+              style={{ "--enter-delay": `${index * 55}ms` } as CSSProperties}
+            >
               <ProjectCard project={project} variant="default" showFeaturedBadge showCategories />
             </li>
           ))}
         </ul>
       ) : (
-        <div className="mt-8 rounded-2xl border border-dashed border-border bg-surface p-8 text-center sm:p-10">
+        <div className="card-enter mt-8 rounded-2xl border border-dashed border-border bg-surface p-8 text-center sm:p-10">
           <h2 className="type-h3 text-fg">No projects in {activeLabel} yet.</h2>
           <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-fg-muted">
             This filter does not have any verified projects right now. Choose another category or

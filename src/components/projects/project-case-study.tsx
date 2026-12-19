@@ -6,6 +6,8 @@ import type { ReactNode } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
+import { FlipText } from "@/components/ui/flip-text";
+import { Reveal } from "@/components/ui/reveal";
 import { getProjectIndex, getProjectLinks } from "@/lib/content";
 import type { Project, ProjectStage } from "@/types/content";
 
@@ -51,16 +53,20 @@ function StorySection({ index, section }: { index: string; section: StorySection
     >
       <div className="grid gap-5 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-4">
-          <div className="flex items-center gap-3">
-            <span className="eyebrow text-accent-strong">{index}</span>
-            <span aria-hidden="true" className="h-px w-6 bg-border" />
-            <span className="eyebrow">{section.eyebrow}</span>
-          </div>
-          <h2 id={headingId} className="type-h3 mt-4 text-fg">
-            {section.title}
-          </h2>
+          <Reveal>
+            <div className="flex items-center gap-3">
+              <span className="eyebrow text-accent-strong">{index}</span>
+              <span aria-hidden="true" className="h-px w-6 bg-border" />
+              <span className="eyebrow">{section.eyebrow}</span>
+            </div>
+            <h2 id={headingId} className="type-h3 mt-4 text-fg">
+              <FlipText text={section.title} stagger={18} />
+            </h2>
+          </Reveal>
         </div>
-        <div className="min-w-0 lg:col-span-8">{section.content}</div>
+        <Reveal delay={90} className="min-w-0 lg:col-span-8">
+          <div>{section.content}</div>
+        </Reveal>
       </div>
     </section>
   );
@@ -361,7 +367,11 @@ export function ProjectCaseStudy({ project, relatedProjects }: ProjectCaseStudyP
           <div className="mt-6 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)] lg:items-center lg:gap-14">
             <div className="min-w-0">
               {project.categories.length > 0 ? (
-                <ul aria-label="Project categories" className="flex flex-wrap gap-2">
+                <ul
+                  aria-label="Project categories"
+                  className="hero-lift flex flex-wrap gap-2"
+                  style={{ animationDelay: "60ms" }}
+                >
                   {project.categories.map((category) => (
                     <li key={category}>
                       <Badge variant="outline" className="tracking-[0.02em] normal-case">
@@ -374,14 +384,17 @@ export function ProjectCaseStudy({ project, relatedProjects }: ProjectCaseStudyP
 
               <h1
                 id="project-title"
-                className="type-hero mt-5 break-words sm:text-[clamp(2.75rem,6vw,4.5rem)]"
+                className="type-hero hero-lift mt-5 break-words sm:text-[clamp(2.75rem,6vw,4.5rem)]"
+                style={{ animationDelay: "140ms" }}
               >
                 {project.title}
               </h1>
-              <p className="type-lead measure mt-5">{project.summary}</p>
+              <p className="type-lead measure hero-lift mt-5" style={{ animationDelay: "220ms" }}>
+                {project.summary}
+              </p>
 
               {status ? (
-                <div className="mt-6">
+                <div className="hero-lift mt-6" style={{ animationDelay: "300ms" }}>
                   <ProjectStatusLabel status={status} />
                 </div>
               ) : null}
@@ -392,12 +405,15 @@ export function ProjectCaseStudy({ project, relatedProjects }: ProjectCaseStudyP
               index={index}
               priority
               sizes="(min-width: 1024px) 46vw, 100vw"
-              className="aspect-[16/9] rounded-2xl border border-border"
+              className="group aspect-[16/9] rounded-2xl border border-border"
             />
           </div>
 
           {metaItems.length > 0 ? (
-            <dl className="mt-10 flex flex-wrap gap-4">
+            <dl
+              className="hero-lift mt-10 flex flex-wrap gap-4"
+              style={{ animationDelay: "380ms" }}
+            >
               {metaItems.map((item) => (
                 <div
                   key={item.label}
@@ -441,7 +457,7 @@ export function ProjectCaseStudy({ project, relatedProjects }: ProjectCaseStudyP
                   id="related-projects-title"
                   className="type-h2 mt-3 text-[clamp(1.75rem,3vw,2.25rem)]"
                 >
-                  Related projects
+                  <FlipText text="Related projects" stagger={20} />
                 </h2>
               </div>
               <Button asChild variant="secondary" className="rounded-full">
@@ -452,19 +468,21 @@ export function ProjectCaseStudy({ project, relatedProjects }: ProjectCaseStudyP
               </Button>
             </div>
 
-            <ul className="mt-8 grid gap-6 md:grid-cols-2">
-              {relatedProjects.map((related) => (
-                <li key={related.slug} className="h-full">
-                  <ProjectCard
-                    project={related}
-                    variant="default"
-                    showFeaturedBadge
-                    showCategories
-                    headingLevel="h3"
-                  />
-                </li>
-              ))}
-            </ul>
+            <Reveal className="mt-8">
+              <ul className="grid gap-6 md:grid-cols-2">
+                {relatedProjects.map((related) => (
+                  <li key={related.slug} className="h-full">
+                    <ProjectCard
+                      project={related}
+                      variant="default"
+                      showFeaturedBadge
+                      showCategories
+                      headingLevel="h3"
+                    />
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
           </Container>
         </section>
       ) : null}

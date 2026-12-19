@@ -59,6 +59,7 @@ export function ProjectCard({
             : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
         }
         className="aspect-[16/9] border-b border-border"
+        actionLabel="Open case study"
       />
 
       <div className={cn("flex flex-1 flex-col", isFlagship ? "p-6 sm:p-8" : "p-5 sm:p-6")}>

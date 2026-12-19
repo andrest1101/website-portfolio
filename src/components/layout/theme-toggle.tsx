@@ -73,8 +73,12 @@ export function ThemeToggle({ className }: { className?: string }) {
     const doc = document as ViewTransitionDocument;
 
     if (doc.startViewTransition) {
-      document.documentElement.style.setProperty("--vt-x", `${x}px`);
-      document.documentElement.style.setProperty("--vt-y", `${y}px`);
+      const root = document.documentElement;
+
+      root.style.setProperty("--vt-x", `${x}px`);
+      root.style.setProperty("--vt-y", `${y}px`);
+      root.style.setProperty("--theme-vt-old", "theme-settle");
+      root.style.setProperty("--theme-vt-new", "theme-reveal");
 
       busy.current = true;
       const transition = doc.startViewTransition(() => {
@@ -82,6 +86,8 @@ export function ThemeToggle({ className }: { className?: string }) {
       });
       void transition.finished.finally(() => {
         busy.current = false;
+        root.style.removeProperty("--theme-vt-old");
+        root.style.removeProperty("--theme-vt-new");
       });
       return;
     }

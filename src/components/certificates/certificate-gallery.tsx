@@ -92,7 +92,7 @@ export function CertificateGallery({ certificates, limit, className }: Certifica
                       alt={certificate.image.alt}
                       fill
                       sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                      className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+                      className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                     />
                   ) : (
                     <span
@@ -110,6 +110,12 @@ export function CertificateGallery({ certificates, limit, className }: Certifica
                     className="absolute right-3 bottom-3 grid size-9 place-items-center rounded-full border border-border bg-surface/90 text-fg transition-transform duration-300 group-hover:scale-110"
                   >
                     <ZoomIn className="size-4" strokeWidth={1.9} />
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute bottom-3 left-3 inline-flex translate-y-2 items-center gap-1.5 rounded-full border border-border bg-bg/90 px-3 py-1.5 font-mono text-[0.625rem] tracking-[0.08em] text-fg uppercase opacity-0 backdrop-blur transition-[opacity,transform] duration-300 group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:translate-y-0 group-hover:opacity-100"
+                  >
+                    Open preview
                   </span>
                 </button>
 
@@ -163,7 +169,10 @@ export function CertificateGallery({ certificates, limit, className }: Certifica
           className="max-h-[92svh] w-full max-w-[calc(100%-2rem)] gap-0 overflow-y-auto p-0 sm:max-w-4xl"
         >
           <div className="border-b border-border bg-surface-2 p-4 sm:p-6">
-            <div className="relative mx-auto aspect-[4/3] w-full max-w-3xl overflow-hidden rounded-xl border border-border bg-bg">
+            <div
+              key={active.id}
+              className="certificate-image-in relative mx-auto aspect-[4/3] w-full max-w-3xl overflow-hidden rounded-xl border border-border bg-bg"
+            >
               {active.image ? (
                 <Image
                   src={active.image.src}

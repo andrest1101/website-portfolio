@@ -7,38 +7,35 @@ import type { RevealVariant } from "@/components/ui/reveal";
 import { getReducedMotionQuery, MOTION_EVENT, prefersReducedMotion } from "@/lib/motion";
 
 const TILT_PROPS = ["--rx", "--ry", "--lift"] as const;
-const SPOT_PROPS = ["--mx", "--my"] as const;
+const SPOT_PROPS = ["--mx", "--my", "--px", "--py"] as const;
 const MAG_PROPS = ["--tx", "--ty"] as const;
 
-const REVEAL_STYLES: Record<RevealVariant, { opacity: string; transform: string }> = {
-  up: { opacity: "0", transform: "translate3d(0, 34px, 0)" },
-  left: { opacity: "0", transform: "translate3d(-34px, 0, 0)" },
-  right: { opacity: "0", transform: "translate3d(34px, 0, 0)" },
-  zoom: { opacity: "0", transform: "translate3d(0, 26px, 0) scale(0.95)" },
-  fade: { opacity: "0", transform: "none" },
+const REVEAL_KEYFRAMES: Record<RevealVariant, Keyframe[]> = {
+  up: [
+    { opacity: 0, transform: "translate3d(0, 34px, 0)" },
+    { opacity: 1, transform: "translate3d(0, 0, 0)" },
+  ],
+  left: [
+    { opacity: 0, transform: "translate3d(-34px, 0, 0)" },
+    { opacity: 1, transform: "translate3d(0, 0, 0)" },
+  ],
+  right: [
+    { opacity: 0, transform: "translate3d(34px, 0, 0)" },
+    { opacity: 1, transform: "translate3d(0, 0, 0)" },
+  ],
+  zoom: [
+    { opacity: 0, transform: "translate3d(0, 26px, 0) scale(0.95)" },
+    { opacity: 1, transform: "translate3d(0, 0, 0) scale(1)" },
+  ],
+  fade: [{ opacity: 0 }, { opacity: 1 }],
 };
 
-const REVEAL_ANIMATIONS: Record<RevealVariant, { opacity: number[]; transform?: string[] }> = {
-  up: {
-    opacity: [0, 1],
-    transform: ["translate3d(0, 34px, 0)", "translate3d(0, 0, 0)"],
-  },
-  left: {
-    opacity: [0, 1],
-    transform: ["translate3d(-34px, 0, 0)", "translate3d(0, 0, 0)"],
-  },
-  right: {
-    opacity: [0, 1],
-    transform: ["translate3d(34px, 0, 0)", "translate3d(0, 0, 0)"],
-  },
-  zoom: {
-    opacity: [0, 1],
-    transform: ["translate3d(0, 26px, 0) scale(0.95)", "translate3d(0, 0, 0) scale(1)"],
-  },
-  fade: {
-    opacity: [0, 1],
-  },
-};
+const FLIP_KEYFRAMES: Keyframe[] = [
+  { opacity: 0, transform: "translate3d(0, 0.28em, 0) rotateX(-88deg)" },
+  { opacity: 1, transform: "translate3d(0, 0, 0) rotateX(0deg)" },
+];
+
+const ENTRANCE_EASING = "cubic-bezier(0.16, 1, 0.3, 1)";
 
 function clamp(value: number, max: number): number {
   return Math.max(-max, Math.min(max, value));
@@ -55,10 +52,10 @@ function revealVariant(value: string | undefined): RevealVariant {
  * - reading-progress indicator
  * - pointer-driven tilt and spotlight for cards (fine pointers only)
  * - magnetic buttons
- * - lazy, progressive-enhancement scroll reveals for `[data-reveal]`
+ * - WAAPI-driven, progressive-enhancement scroll reveals and letter flips
  *
  * Continuous animations are pure CSS. Everything is disabled when the
- * visitor prefers reduced motion.
+ * visitor prefers reduced motion, unless they explicitly enable full motion.
  */
 export function MotionController() {
   const pathname = usePathname();
@@ -66,9 +63,15 @@ export function MotionController() {
 
   useEffect(() => {
     const handleMotionChange = () => setMotionVersion((version) => version + 1);
-    window.addEventListener(MOTION_EVENT, handleMotionChange);
+    const media = getReducedMotionQuery();
 
-    return () => window.removeEventListener(MOTION_EVENT, handleMotionChange);
+    window.addEventListener(MOTION_EVENT, handleMotionChange);
+    media?.addEventListener("change", handleMotionChange);
+
+    return () => {
+      window.removeEventListener(MOTION_EVENT, handleMotionChange);
+      media?.removeEventListener("change", handleMotionChange);
+    };
   }, []);
 
   useEffect(() => {
@@ -159,6 +162,8 @@ export function MotionController() {
 
           tiltCandidate.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
           tiltCandidate.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
+          tiltCandidate.style.setProperty("--px", px.toFixed(3));
+          tiltCandidate.style.setProperty("--py", py.toFixed(3));
 
           if (tiltCandidate.hasAttribute("data-tilt")) {
             const strength = Number(tiltCandidate.dataset.tiltStrength ?? "6");
@@ -223,14 +228,10 @@ export function MotionController() {
       return;
     }
 
-    const elements = document.querySelectorAll<HTMLElement>("[data-reveal]");
     const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
-    const staged = new Map<
-      HTMLElement,
-      { variant: RevealVariant; delay: number; disposed: boolean; controls?: { stop: () => void } }
-    >();
+    const staged = new Map<HTMLElement, Animation>();
 
-    for (const element of elements) {
+    for (const element of document.querySelectorAll<HTMLElement>("[data-reveal]")) {
       const rect = element.getBoundingClientRect();
 
       // Content already in (or above) the viewport stays visible immediately.
@@ -239,17 +240,82 @@ export function MotionController() {
       }
 
       const variant = revealVariant(element.dataset.revealVariant);
-      const initial = REVEAL_STYLES[variant];
-      element.style.opacity = initial.opacity;
-      element.style.transform = initial.transform;
-      staged.set(element, {
-        variant,
+      const animation = element.animate(REVEAL_KEYFRAMES[variant], {
+        duration: 800,
         delay: Number(element.dataset.revealDelay ?? "0"),
-        disposed: false,
+        easing: ENTRANCE_EASING,
+        fill: "both",
       });
+      animation.pause();
+      staged.set(element, animation);
     }
 
-    let observer: IntersectionObserver | undefined;
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) {
+            continue;
+          }
+
+          const element = entry.target as HTMLElement;
+          const animation = staged.get(element);
+
+          if (!animation) {
+            continue;
+          }
+
+          revealObserver.unobserve(element);
+
+          if (prefersReducedMotion()) {
+            animation.cancel();
+            continue;
+          }
+
+          animation.play();
+          void animation.finished
+            .then(() => animation.cancel())
+            .catch(() => {
+              // Cancelled during cleanup.
+            });
+        }
+      },
+      { rootMargin: "0px 0px -7% 0px", threshold: 0.06 },
+    );
+
+    for (const element of staged.keys()) {
+      revealObserver.observe(element);
+    }
+
+    const flipStaged = new Map<HTMLElement, Animation[]>();
+
+    for (const heading of document.querySelectorAll<HTMLElement>("[data-flip-text]")) {
+      const rect = heading.getBoundingClientRect();
+
+      if (rect.top < viewportHeight * 0.92) {
+        continue;
+      }
+
+      const computed = getComputedStyle(heading);
+      const baseDelay = Number.parseFloat(computed.getPropertyValue("--flip-delay")) || 0;
+      const stagger = Number.parseFloat(computed.getPropertyValue("--flip-stagger")) || 26;
+      const animations = [...heading.querySelectorAll<HTMLElement>(".flip-char")].map(
+        (character, index) => {
+          const animation = character.animate(FLIP_KEYFRAMES, {
+            duration: 700,
+            delay: baseDelay + index * stagger,
+            easing: ENTRANCE_EASING,
+            fill: "both",
+          });
+          animation.pause();
+          return animation;
+        },
+      );
+
+      if (animations.length > 0) {
+        flipStaged.set(heading, animations);
+      }
+    }
+
     const flipObserver = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -257,91 +323,51 @@ export function MotionController() {
             continue;
           }
 
-          entry.target.classList.add("is-flipped");
-          flipObserver.unobserve(entry.target);
+          const heading = entry.target as HTMLElement;
+          const animations = flipStaged.get(heading);
+
+          if (!animations) {
+            continue;
+          }
+
+          flipObserver.unobserve(heading);
+
+          if (prefersReducedMotion()) {
+            for (const animation of animations) {
+              animation.cancel();
+            }
+            continue;
+          }
+
+          for (const animation of animations) {
+            animation.play();
+            void animation.finished
+              .then(() => animation.cancel())
+              .catch(() => {
+                // Cancelled during cleanup.
+              });
+          }
         }
       },
       { rootMargin: "0px 0px -8% 0px", threshold: 0.15 },
     );
 
-    for (const element of document.querySelectorAll<HTMLElement>("[data-flip-text]")) {
-      const rect = element.getBoundingClientRect();
-
-      if (rect.top < viewportHeight * 0.92) {
-        element.classList.add("is-flipped");
-        continue;
-      }
-
-      element.setAttribute("data-flip-armed", "");
-      flipObserver.observe(element);
-    }
-
-    if (staged.size > 0) {
-      observer = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (!entry.isIntersecting) {
-              continue;
-            }
-
-            const element = entry.target as HTMLElement;
-            const config = staged.get(element);
-
-            if (!config) {
-              continue;
-            }
-
-            observer?.unobserve(element);
-
-            const restore = () => {
-              element.style.opacity = "";
-              element.style.transform = "";
-            };
-
-            if (prefersReducedMotion()) {
-              restore();
-              continue;
-            }
-
-            void import("motion/react").then(({ animate }) => {
-              if (config.disposed) {
-                restore();
-                return;
-              }
-
-              const animation = animate(element, REVEAL_ANIMATIONS[config.variant], {
-                duration: 0.8,
-                delay: config.delay / 1000,
-                ease: [0.16, 1, 0.3, 1],
-              });
-
-              config.controls = animation;
-              void animation.finished.then(restore).catch(restore);
-            });
-          }
-        },
-        { rootMargin: "0px 0px -7% 0px", threshold: 0.06 },
-      );
-
-      for (const element of staged.keys()) {
-        observer.observe(element);
-      }
+    for (const heading of flipStaged.keys()) {
+      flipObserver.observe(heading);
     }
 
     return () => {
-      observer?.disconnect();
+      revealObserver.disconnect();
       flipObserver.disconnect();
 
-      for (const [element, config] of staged) {
-        config.disposed = true;
-        config.controls?.stop();
-        element.style.opacity = "";
-        element.style.transform = "";
+      for (const animation of staged.values()) {
+        animation.cancel();
       }
 
-      for (const element of document.querySelectorAll<HTMLElement>("[data-flip-text]")) {
-        element.removeAttribute("data-flip-armed");
-        element.classList.remove("is-flipped");
+      for (const animations of flipStaged.values()) {
+        for (const animation of animations) {
+          animation.cancel();
+        }
       }
     };
   }, [motionVersion, pathname]);
