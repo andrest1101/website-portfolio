@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
-import { CertificateGallery } from "@/components/certificates/certificate-gallery";
+import { LazyCertificateGallery } from "@/components/certificates/lazy-certificate-gallery";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import { Section } from "@/components/ui/section";
@@ -34,7 +34,7 @@ export function CertificatesSection({ certificates }: CertificatesSectionProps) 
       </Reveal>
 
       <Reveal className="mt-10">
-        <CertificateGallery certificates={certificates} limit={6} />
+        <LazyCertificateGallery certificates={certificates} limit={6} />
       </Reveal>
 
       <Reveal className="mt-8">

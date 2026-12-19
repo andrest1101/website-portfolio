@@ -2,7 +2,7 @@ import { ArrowRight, Award } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { CertificateGallery } from "@/components/certificates/certificate-gallery";
+import { LazyCertificateGallery } from "@/components/certificates/lazy-certificate-gallery";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
@@ -81,7 +81,7 @@ export default function CertificatesPage() {
               ) : null}
 
               <Reveal className="mt-8">
-                <CertificateGallery certificates={certificates} />
+                <LazyCertificateGallery certificates={certificates} />
               </Reveal>
             </>
           ) : (
