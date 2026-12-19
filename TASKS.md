@@ -42,7 +42,7 @@ A successful build alone does not mean a phase is complete.
 These items stay unchecked below and are never fabricated in the UI:
 
 - Remaining owner content: achievements, CekGizi personal contributions (`[NEEDS INPUT]`), Sign Language Learning Website role/period/technology/features/contributions/results/links (`[NEEDS INPUT]`), education period/GPA/coursework, and X/domain links (not provided).
-- Remaining assets: CV PDF (`public/cv/andre-cv.pdf`) — CV CTAs stay hidden and `/cv` returns an honest 404; CekGizi and Sign Language Learning Website screenshots — typographic cover fallbacks remain.
+- Remaining assets: CV PDF (`public/cv/andre-cv.pdf`) — CV CTAs stay hidden and `/cv` returns an honest 404; Sign Language Learning Website screenshot — typographic cover fallback remains.
 - Deployment tasks were **not** performed: no push, Vercel setup, production environment variables, analytics activation, custom domain, HTTPS verification, production route checks, or production Lighthouse run. `git push` has not been run.
 
 ### Content & motion update (2026-12-19)
@@ -652,7 +652,7 @@ Prepare the website for public release.
 #### Assets
 
 - [x] Add real profile photograph.
-- [ ] Add project screenshots. (Covers added for Sigap Netra, LiterasiAI, and Dompetku; CekGizi and Sign Language Learning Website still pending.)
+- [ ] Add project screenshots. (Covers added for CekGizi, Sigap Netra, LiterasiAI, and Dompetku; Sign Language Learning Website still pending.)
 - [x] Add certificate images.
 - [ ] Add CV PDF.
 - [x] Check image quality.

@@ -69,6 +69,12 @@ export const projects: Project[] = [
       "Grafik pertumbuhan dan z-score terverifikasi terhadap tabel resmi Permenkes.",
       "Perilaku offline-first untuk tabel referensi dan resep.",
     ],
+    cover: {
+      src: "/images/projects/cek-gizi/cover.jpg",
+      alt: "Aplikasi CekGizi pada tiga layar ponsel: beranda dengan profil anak dan progres piring harian, pencatatan makan dengan foto makanan, dan chat asisten gizi AI",
+      width: 2000,
+      height: 1125,
+    },
     links: {
       repository: "https://github.com/andrest1101/cek-gizi",
     },

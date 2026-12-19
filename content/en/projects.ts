@@ -68,6 +68,12 @@ export const projects: Project[] = [
       "Growth chart and z-score verified against official Permenkes tables.",
       "Offline-first behavior for reference tables and recipes.",
     ],
+    cover: {
+      src: "/images/projects/cek-gizi/cover.jpg",
+      alt: "CekGizi app shown on three phone screens: the home dashboard with a child profile and daily plate progress, meal logging with food photo capture, and the AI nutrition assistant chat",
+      width: 2000,
+      height: 1125,
+    },
     links: {
       repository: "https://github.com/andrest1101/cek-gizi",
     },

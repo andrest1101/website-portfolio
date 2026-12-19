@@ -166,7 +166,7 @@
 
     ```text
     public/images/projects/cek-gizi/
-    └── (no screenshots yet - the site uses the typographic fallback)
+    └── cover.jpg (2000×1125, derived from the 6000×3375 original)
     ```
 
     ---
@@ -706,7 +706,7 @@ Before publishing:
 - Verify personal contributions.
 - Verify certificate credentials and URLs.
 - Verify repository and live links.
-- Add real screenshots (cover, 01, 02, 03) per project. Published covers use `public/images/projects/<slug>/cover.jpg` (resized to 2000px wide from the original 6000×3375 posters kept in gitignored `source-assets/projects/`). CekGizi and Sign Language Learning Website still use the typographic fallback until screenshots are provided.
+- Add real screenshots (cover, 01, 02, 03) per project. Published covers use `public/images/projects/<slug>/cover.jpg` (resized to 2000px wide from the original 6000×3375 posters kept in gitignored `source-assets/projects/`). Sign Language Learning Website still uses the typographic fallback until screenshots are provided.
 - Add the actual profile photograph at `public/images/profile/andre-portrait.webp` with the `andre-dragon.webp` overlay (done; 1400×1869 each, originals kept in gitignored `source-assets/profile/`).
 - Add the CV at `public/cv/andre-cv.pdf`.
 - Remove any claims that cannot be supported.
