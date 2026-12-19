@@ -32,7 +32,7 @@ The website should communicate engineering discipline and creative software deve
 2. Typography establishes hierarchy.
 3. Whitespace creates visual breathing room.
 4. Color is used intentionally.
-5. Motion provides feedback, not noise.
+5. Motion creates energy, hierarchy, and feedback — not noise.
 6. Every section has its own visual purpose.
 7. Mobile layouts are intentionally composed.
 8. Project imagery must communicate real work.
@@ -45,10 +45,10 @@ The website should communicate engineering discipline and creative software deve
 - Overly rounded containers everywhere.
 - Stock illustrations.
 - Fake dashboard metrics.
-- Excessive floating decorations.
-- Heavy parallax.
-- Continuous background animation.
-- Unnecessary 3D effects.
+- Decorative clutter that does not respond to the pointer or aid hierarchy.
+- Unbounded parallax or continuous motion that ignores `prefers-reduced-motion`.
+- 3D effects without an interaction purpose.
+- Motion that hides content when JavaScript is unavailable.
 
 ---
 
@@ -282,12 +282,13 @@ Portrait:
 - Use a restrained crop.
 - Avoid generic AI-generated human portraits as the final profile photo.
 
-Visual treatment:
+Visual treatment (expressive direction approved by owner):
 
-- Clear typography.
-- One subtle technical decorative element.
-- No large generic gradient blob.
-- Avoid excessive animations.
+- Clear typography as the primary focus, with the brand name underlined by an animated accent rule.
+- One technical grid motif plus two soft, slow-drifting brand-tinted aura orbs and a pointer-reactive spotlight within the green/neutral palette.
+- Staggered entrance choreography: eyebrow, headline, positioning, tagline, CTAs, social links, and stats rise in sequence; the portrait frame reveals with a compact clip-path/scale settle.
+- A circular rotating text badge overlapping the portrait frame plus floating location and focus chips.
+- No generic multi-color gradient blobs; the palette remains green/neutral.
 
 ### 6.3 About
 
@@ -446,7 +447,7 @@ Requirements:
 
 ### Project Card
 
-- Image ratio: 16:10.
+- Image ratio: 16:9 (matches owner-provided 16:9 project posters; avoids cropping logos or device edges).
 - Title.
 - Summary.
 - Technology chips.
@@ -488,38 +489,46 @@ Requirements:
 
 ## 9. Motion System
 
-Use `motion/react`.
+Motion direction revised with owner approval (2026-12-19): the site moves beyond the original restrained defaults toward a bolder, more alive experience while remaining professional, accessible, and performant. `motion/react` is used for scroll reveals only and stays behind a lazy import; all other effects are CSS and a small global controller.
 
 ### Principles
 
-Motion must explain hierarchy and provide interaction feedback.
+Motion must express hierarchy, respond to intent, and make the interface feel alive. It must never block reading, hide content, or run when the visitor prefers reduced motion.
 
 ### Defaults
 
-- Duration: 0.4–0.65 seconds.
-- Ease: `[0.22, 1, 0.36, 1]`.
-- Small stagger: 0.06–0.1 seconds.
+- Entrance durations: 0.55–1.15 seconds.
+- Ease: `cubic-bezier(0.16, 1, 0.3, 1)` for entrances; `cubic-bezier(0.22, 1, 0.36, 1)` for pointer feedback.
+- Stagger: 60–120 ms between related elements.
 
-### Reveal
+### Choreography
 
-- Opacity from 0 to 1.
-- TranslateY from 12–16px to 0.
-- Once per viewport entry.
+- **Hero:** CSS-keyframed entrance for eyebrow, headline, positioning, tagline, CTAs, social links, and stats; a clip-path/scale frame reveal for the portrait; slow-drifting aura orbs; rotating circular text badge; pulse dot on the availability pill; pointer-tracked spotlight (`--mx`/`--my`).
+- **Page enter:** `src/app/template.tsx` applies a short transform-only rise on route change so every page enters without hiding content.
+- **Toolkit marquee:** a continuous CSS strip under the hero listing verified tools, duplicated for seamless looping, masked at the edges, paused on hover/focus, with a static screen-reader list.
+- **Scroll reveals:** progressive-enhancement `Reveal` wrapper with `up`, `left`, `right`, `zoom`, and `fade` variants. Hidden only after hydration for below-fold elements; content stays visible in server HTML and for no-JS/reduced-motion visitors.
 
-### Hover
+### Scroll-driven effects
 
-- Small card lift.
-- Subtle image scale.
-- Link underline animation.
+- Native CSS `animation-timeline: view()` where supported (`@supports`) for slow image parallax and growing rules; static fallback otherwise.
+- Top reading-progress bar driven by scroll position (`transform: scaleX`).
+- Section heading oversized ghost indices with a growing hairline rule.
 
-### Accessibility
+### Interactive effects
 
-- Respect reduced motion.
-- Avoid large translations.
-- Do not animate layout-heavy properties.
+- Pointer-driven 3D tilt + spotlight on project, certificate, experience, skill, and about cards (fine pointers only; subtle strength caps).
+- Magnetic primary CTAs with capped translation.
+- Image hover zoom and a sheen sweep on project covers and certificate previews.
+- Circular theme wipe using the View Transitions API when available; instant switch otherwise.
+
+### Accessibility & Performance
+
+- Respect `prefers-reduced-motion`: every keyframe, scroll-driven effect, tilt, magnetic transform, and view transition is disabled; content renders in its final visible state.
+- All motion uses transform, opacity, clip-path, or filter — never layout-triggering properties.
 - Never hide essential content behind animation. Reveal wrappers must be progressive enhancement: content renders visible in HTML/CSS without JavaScript, and no-JS or reduced-motion users see the full content immediately. Do not rely on client-side animation state to make content visible.
-
-Use MotionConfig with user reduced-motion preference.
+- Lighthouse LCP element (hero heading/portrait) never starts at `opacity: 0`.
+- Continuous CSS animations stay decorative, use `pointer-events: none`, and pause on hover/focus where they carry text.
+- `MotionConfig` / media-query checks keep `motion/react` aligned with the user's reduced-motion preference.
 
 ---
 
@@ -541,25 +550,26 @@ Every icon-only button must have an accessible label.
 
 ### Profile
 
-- Real professional photograph.
-- Square or portrait crop.
-- WebP or AVIF.
+- Real professional photograph: `public/images/profile/andre.jpeg` (1086×1448 JPEG, served through `next/image`).
+- Portrait crop; upper-center `object-position` in the hero and a 16:10 crop in the About card.
+- Optimized formats (AVIF/WebP) delivered by Next.js image optimization.
 - Natural appearance.
 - Appropriate alt text.
 
 ### Projects
 
 - Real screenshots or product imagery.
-- Consistent presentation.
-- 16:10 ratio where appropriate.
-- Device mockups only when they improve understanding.
+- Published covers live at `public/images/projects/<slug>/cover.jpg` (2000×1125 JPEG resized from the original 6000×3375 posters, which are kept in gitignored `source-assets/projects/`).
+- Verified project posters are 16:9 (2000×1125); cards, the flagship, and case-study heroes use a 16:9 frame so the full composition stays visible.
+- Device mockups only when they improve understanding (the owner-provided posters include three phone mockups each).
+- CekGizi and Sign Language Learning Website keep the honest typographic fallback until real screenshots are supplied.
 
 ### Certificates
 
-- Preserve original certificate readability.
-- Avoid destructive cropping.
-- Use optimized previews.
-- Link to the original credential when available.
+- Preserve original certificate readability: PNG screenshots are published under `public/images/certificates/` with clean slug filenames matching the credential IDs.
+- Avoid destructive cropping; previews use `object-top` in the card and `object-contain` in the lightbox.
+- Use optimized previews via `next/image`.
+- Link to the original credential on dicoding.com.
 
 Never invent screenshots or imply an illustration is a real product screenshot.
 

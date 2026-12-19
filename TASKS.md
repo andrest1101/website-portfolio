@@ -41,9 +41,16 @@ A successful build alone does not mean a phase is complete.
 
 These items stay unchecked below and are never fabricated in the UI:
 
-- Unconfirmed content in `CONTENT.md`: professional email, GitHub/LinkedIn/social URLs, availability, project roles, periods, contributions, challenges, results, project links, additional verified skills beyond Flutter/Dart, certificates, and achievements.
-- Missing assets: profile photograph, project screenshots, certificate images, and CV PDF (`public/cv/andre-cv.pdf`). The UI uses a typographic identity plate, honest project cover fallbacks, a hidden certificates section with an honest `/certificates` empty state, and CV CTAs hidden while `/cv` returns an honest 404.
+- Remaining owner content: achievements, CekGizi personal contributions (`[NEEDS INPUT]`), Sign Language Learning Website role/period/technology/features/contributions/results/links (`[NEEDS INPUT]`), education period/GPA/coursework, and X/domain links (not provided).
+- Remaining assets: CV PDF (`public/cv/andre-cv.pdf`) — CV CTAs stay hidden and `/cv` returns an honest 404; CekGizi and Sign Language Learning Website screenshots — typographic cover fallbacks remain.
 - Deployment tasks were **not** performed: no push, Vercel setup, production environment variables, analytics activation, custom domain, HTTPS verification, production route checks, or production Lighthouse run. `git push` has not been run.
+
+### Content & motion update (2026-12-19)
+
+- Filled `CONTENT.md` content integrated into `content/{profile,socials,projects,experience,skills,certificates}.ts`: production email, GitHub/LinkedIn/Instagram, five projects (CekGizi, Sigap Netra, LiterasiAI, Dompetku, Sign Language Learning Website), PKM-KC collaborative experience and other activities, full verified skill groups, and five Dicoding certificates with credential links.
+- Owner assets organized and wired: portrait at `public/images/profile/andre.jpeg`; optimized 2000×1125 project covers for Sigap Netra, LiterasiAI, and Dompetku derived from the 6000×3375 originals (originals kept in gitignored `source-assets/projects/`); certificate PNGs renamed by credential slug under `public/images/certificates/`.
+- Expressive motion direction implemented with owner approval and documented in `UIUX.md` §6.2, §9, and §11: hero entrance choreography, aura orbs, pointer spotlight, rotating badge, toolkit marquee, stronger staged reveals, scroll-driven parallax/rules, pointer tilt + spotlight, magnetic CTAs, image sheen/zoom, reading-progress bar, page-enter template, and View Transitions circular theme wipe — all transform/opacity/clip-path based, lazy `motion/react`, and fully disabled under `prefers-reduced-motion`.
+- Remaining gaps stay omitted rather than invented: no CekGizi contributions/cover, no Sign Language details/cover, no CV PDF, no achievements, no X/domain link.
 
 ### Verification commands run
 
@@ -607,7 +614,7 @@ Prepare the website for discovery and sharing.
 
 Prepare the website for public release.
 
-> **Status note (2026-12-19):** Implementation, technical audit, and local production verification are complete. Unchecked items require owner-supplied content/assets or deployment authorization and are intentionally not mocked. Analytics gating is implemented and tested, but activation stays deferred until the first successful deployment.
+> **Status note (2026-12-19):** Implementation, technical audit, content integration, and local production verification are complete. Unchecked items require owner-supplied content/assets or deployment authorization and are intentionally not mocked. Analytics gating is implemented and tested, but activation stays deferred until the first successful deployment.
 
 ### Tasks
 
@@ -618,20 +625,20 @@ Prepare the website for public release.
 - [x] Confirm tagline.
 - [x] Confirm biography.
 - [x] Confirm education.
-- [ ] Confirm project roles.
-- [ ] Confirm project dates.
-- [ ] Confirm certificates.
+- [x] Confirm project roles.
+- [x] Confirm project dates.
+- [x] Confirm certificates.
 - [ ] Confirm achievements.
-- [ ] Confirm social links.
-- [ ] Confirm contact email.
+- [x] Confirm social links.
+- [x] Confirm contact email.
 
 #### Assets
 
-- [ ] Add real profile photograph.
-- [ ] Add project screenshots.
-- [ ] Add certificate images.
+- [x] Add real profile photograph.
+- [ ] Add project screenshots. (Covers added for Sigap Netra, LiterasiAI, and Dompetku; CekGizi and Sign Language Learning Website still pending.)
+- [x] Add certificate images.
 - [ ] Add CV PDF.
-- [ ] Check image quality.
+- [x] Check image quality.
 - [ ] Check image licenses and permissions.
 
 #### Technical
