@@ -4,12 +4,14 @@ import { ProjectsExplorer } from "@/components/projects/projects-explorer";
 import { Container } from "@/components/ui/container";
 import { Reveal } from "@/components/ui/reveal";
 import { getAllProjects, getProjectCategories } from "@/lib/content";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Projects",
   description:
     "Explore the complete collection of software, AI, mobile, and engineering projects by Andre Robert Silitonga.",
-};
+  path: "/projects",
+});
 
 export default function ProjectsPage() {
   const projects = getAllProjects();

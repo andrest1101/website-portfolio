@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 import { AboutSection } from "@/components/sections/about";
 import { CertificatesSection } from "@/components/sections/certificates";
 import { ContactSection } from "@/components/sections/contact";
@@ -6,6 +8,15 @@ import { FeaturedProjects } from "@/components/sections/featured-projects";
 import { Hero } from "@/components/sections/hero";
 import { SkillsSection } from "@/components/sections/skills";
 import { getVerifiedCertificates } from "@/lib/content";
+import { createPageMetadata } from "@/lib/metadata";
+import { siteConfig } from "@/lib/site";
+
+export const metadata: Metadata = createPageMetadata({
+  title: siteConfig.title,
+  description: siteConfig.description,
+  path: "/",
+  absoluteTitle: true,
+});
 
 export default function HomePage() {
   const certificates = getVerifiedCertificates();

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
 
+import { profile } from "@content/profile";
 import { Footer } from "@/components/layout/footer";
 import { MotionProvider } from "@/components/layout/motion-provider";
 import { Navbar } from "@/components/layout/navbar";
@@ -9,6 +10,25 @@ import { siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 import "./globals.css";
+
+const personJsonLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.fullName,
+  url: siteConfig.url,
+  jobTitle: profile.professionalTitle,
+  description: profile.bio[0] ?? siteConfig.description,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Batam",
+    addressCountry: "ID",
+  },
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: profile.institution,
+  },
+  knowsAbout: profile.currentFocus,
+}).replace(/</g, "\\u003c");
 
 const geistSans = Geist({
   subsets: ["latin"],
@@ -51,10 +71,6 @@ export const metadata: Metadata = {
     title: siteConfig.title,
     description: siteConfig.description,
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
 };
 
 export const viewport: Viewport = {
@@ -72,6 +88,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={cn("font-sans", geistSans.variable, geistMono.variable, spaceGrotesk.variable)}
     >
       <body className="flex min-h-svh flex-col bg-bg text-fg antialiased">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: personJsonLd }} />
         <ThemeProvider>
           <MotionProvider>
             <a href="#main-content" className="skip-link">

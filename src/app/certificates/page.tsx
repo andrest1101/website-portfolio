@@ -8,12 +8,14 @@ import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Reveal } from "@/components/ui/reveal";
 import { getVerifiedCertificates } from "@/lib/content";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Certificates",
   description:
     "Browse verified certificates and credentials earned by Andre Robert Silitonga. Only confirmed certificates with real sources are published.",
-};
+  path: "/certificates",
+});
 
 export default function CertificatesPage() {
   const certificates = getVerifiedCertificates();
