@@ -3,6 +3,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import type { CSSProperties } from "react";
 
 import { getContent } from "@content/index";
+import { audioTracks } from "@content/audio";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { SocialLinks } from "@/components/ui/social-links";
@@ -11,18 +12,11 @@ import { Typewriter } from "@/components/ui/typewriter";
 import { toLocale } from "@/i18n/routing";
 import { getAllProjects, getVerifiedCertificates, getVerifiedSocialLinks } from "@/lib/content";
 
+import { PortraitAudioBadge } from "./portrait-audio-badge";
 import { PortraitLens } from "./portrait-lens";
 
 function motionDelay(delay: number): CSSProperties {
   return { animationDelay: `${delay}ms` };
-}
-
-function depth(x: number, y: number, scale = 1): CSSProperties {
-  return {
-    "--depth-x": `${x}px`,
-    "--depth-y": `${y}px`,
-    "--depth-scale": scale,
-  } as CSSProperties;
 }
 
 /**
@@ -86,30 +80,6 @@ function IdentityPlate({
           </dl>
         </div>
       </div>
-    </div>
-  );
-}
-
-function OrbitBadge({ label }: { label: string }) {
-  return (
-    <div
-      aria-hidden="true"
-      style={depth(14, 10)}
-      className="hero-depth absolute -bottom-7 -left-4 z-20 grid size-24 place-items-center rounded-full border border-border bg-bg/90 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.5)] backdrop-blur sm:-left-7 sm:size-28"
-    >
-      <svg viewBox="0 0 100 100" className="orbit-ring size-full">
-        <defs>
-          <path id="hero-orbit-path" d="M 50,50 m -36,0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" />
-        </defs>
-        <text className="fill-fg-muted font-mono text-[7.4px] tracking-[0.16em] uppercase">
-          <textPath href="#hero-orbit-path" startOffset="0">
-            {label}
-          </textPath>
-        </text>
-      </svg>
-      <span className="absolute grid size-9 place-items-center rounded-full bg-accent text-accent-fg">
-        <Sparkles className="size-4" strokeWidth={2} />
-      </span>
     </div>
   );
 }
@@ -292,12 +262,11 @@ export async function Hero() {
                   sizes="(min-width: 1024px) 28rem, (min-width: 640px) 26rem, 88vw"
                   labels={{ showDragon: t("showDragon"), showPortrait: t("showPortrait") }}
                 />
+                <PortraitAudioBadge availability={availability} tracks={audioTracks} />
               </div>
 
-              <OrbitBadge label={t("orbit")} />
-
               <div
-                className="float-soft absolute -right-2 bottom-20 z-20 hidden items-center gap-2 rounded-full border border-border bg-bg/90 px-3.5 py-2 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.5)] backdrop-blur sm:flex lg:-right-5"
+                className="float-soft absolute top-6 -right-2 z-20 hidden items-center gap-2 rounded-full border border-border bg-bg/90 px-3.5 py-2 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.5)] backdrop-blur sm:flex lg:-right-5"
                 style={{ animationDelay: "-3.2s" }}
               >
                 <Sparkles

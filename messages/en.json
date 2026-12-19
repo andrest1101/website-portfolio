@@ -61,7 +61,6 @@
     "projects": "Projects",
     "certificates": "Certificates",
     "mechatronics": "Mechatronics",
-    "orbit": "OPEN TO INTERNSHIP • FREELANCE • FULL-TIME •",
     "mechatronicsSoftware": "Mechatronics × Software",
     "identity": "Identity / Portfolio",
     "location": "Location",
@@ -75,6 +74,12 @@
       "AI integration",
       "Digital product development"
     ]
+  },
+  "Portrait": {
+    "openToWork": "Open to work",
+    "play": "Play {title}",
+    "pause": "Pause {title}",
+    "next": "Next track"
   },
   "About": {
     "eyebrow": "About",

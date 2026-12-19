@@ -61,7 +61,6 @@
     "projects": "Proyek",
     "certificates": "Sertifikat",
     "mechatronics": "Mekatronika",
-    "orbit": "TERBUKA UNTUK MAGANG • FREELANCE • FULL-TIME •",
     "mechatronicsSoftware": "Mekatronika × Software",
     "identity": "Identitas / Portofolio",
     "location": "Lokasi",
@@ -75,6 +74,12 @@
       "Integrasi AI",
       "Pengembangan produk digital"
     ]
+  },
+  "Portrait": {
+    "openToWork": "Terbuka untuk peluang",
+    "play": "Putar {title}",
+    "pause": "Jeda {title}",
+    "next": "Lagu berikutnya"
   },
   "About": {
     "eyebrow": "Tentang",

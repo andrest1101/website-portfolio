@@ -460,8 +460,8 @@
   animation: float-soft 6.5s ease-in-out infinite;
 }
 
-.orbit-ring {
-  animation: spin-slow 28s linear infinite;
+.vinyl-spin {
+  animation: spin-slow 9s linear infinite;
 }
 
 .orb-a {
@@ -913,7 +913,7 @@ html::view-transition-new(root) {
   html:not([data-motion]) .hero-rise,
   html:not([data-motion]) .hero-frame-in,
   html:not([data-motion]) .float-soft,
-  html:not([data-motion]) .orbit-ring,
+  html:not([data-motion]) .vinyl-spin,
   html:not([data-motion]) .hero-underline,
   html:not([data-motion]) .orb-a,
   html:not([data-motion]) .orb-b,
@@ -980,7 +980,7 @@ html[data-motion="reduced"] .hero-lift,
 html[data-motion="reduced"] .hero-rise,
 html[data-motion="reduced"] .hero-frame-in,
 html[data-motion="reduced"] .float-soft,
-html[data-motion="reduced"] .orbit-ring,
+html[data-motion="reduced"] .vinyl-spin,
 html[data-motion="reduced"] .hero-underline,
 html[data-motion="reduced"] .orb-a,
 html[data-motion="reduced"] .orb-b,

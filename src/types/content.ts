@@ -172,6 +172,13 @@ export type SocialLink = {
   handle?: string;
 };
 
+/** A track available to the hero vinyl player. */
+export type AudioTrack = {
+  src: string;
+  title: string;
+  artist?: string;
+};
+
 /** Everything that changes when the visitor switches language. */
 export type SiteContent = {
   profile: Profile;

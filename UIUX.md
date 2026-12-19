@@ -290,7 +290,7 @@ Visual treatment (expressive direction approved by owner):
 - Clear typography as the primary focus, with the brand name underlined by an animated accent rule.
 - One technical grid motif plus two soft, slow-drifting brand-tinted aura orbs and a pointer-reactive spotlight within the green/neutral palette.
 - Staggered entrance choreography: eyebrow, headline, positioning, tagline, a typewriter focus line, CTAs, social links, and stats rise in sequence; the portrait frame reveals with a compact clip-path/scale settle.
-- A circular rotating text badge overlapping the portrait frame plus a floating focus chip.
+- A vinyl play/pause badge and a compact availability pill at the bottom-left of the portrait, plus a floating focus chip at the top-right.
 - The portrait caption carries only the full name; location is not repeated there because it already appears in the eyebrow, About facts, and footer.
 - No generic multi-color gradient blobs; the palette remains green/neutral.
 
@@ -583,6 +583,13 @@ Every icon-only button must have an accessible label.
 - Avoid destructive cropping; previews use `object-top` in the card and `object-contain` in the lightbox.
 - Use optimized previews via `next/image`.
 - Link to the original credential on dicoding.com.
+
+### Audio
+
+- Owner-provided tracks live in `public/audio/`; only audio with distribution rights may be committed.
+- The hero vinyl button never autoplays, starts at a modest volume, and exposes play/pause with an accessible label.
+- The disc spins only while playing and stops under reduced motion; audio remains available.
+- The vinyl image is a cropped, optimized WebP under `public/images/music/`.
 
 Never invent screenshots or imply an illustration is a real product screenshot.
 
