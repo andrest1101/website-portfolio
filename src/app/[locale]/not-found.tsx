@@ -1,17 +1,24 @@
 import { ArrowRight, Compass } from "lucide-react";
 import type { Metadata } from "next";
-import Link from "next/link";
+import { getTranslations } from "next-intl/server";
 
 import { PageTransition } from "@/components/layout/page-transition";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
+import { LocalizedLink } from "@/components/ui/localized-link";
 
-export const metadata: Metadata = {
-  title: "Page not found",
-  description: "The page you are looking for could not be found.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("NotFound");
 
-export default function NotFound() {
+  return {
+    title: t("metaTitle"),
+    description: t("metaDescription"),
+  };
+}
+
+export default async function NotFound() {
+  const t = await getTranslations("NotFound");
+
   return (
     <PageTransition>
       <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
@@ -21,7 +28,7 @@ export default function NotFound() {
             className="technical-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)] opacity-50"
           />
           <Container className="relative flex min-h-[60svh] flex-col items-start justify-center py-20 md:py-28">
-            <p className="eyebrow">404 / Not Found</p>
+            <p className="eyebrow">{t("eyebrow")}</p>
             <div className="mt-5 flex items-start gap-4">
               <span
                 aria-hidden="true"
@@ -29,23 +36,18 @@ export default function NotFound() {
               >
                 <Compass className="size-5" strokeWidth={1.8} />
               </span>
-              <h1 className="type-hero max-w-3xl text-[clamp(2.25rem,7vw,4.5rem)]">
-                This page could not be found.
-              </h1>
+              <h1 className="type-hero max-w-3xl text-[clamp(2.25rem,7vw,4.5rem)]">{t("title")}</h1>
             </div>
-            <p className="type-lead measure mt-5">
-              The address may be incorrect, or the page may not be published yet. You can return to
-              the homepage or browse the available project case studies instead.
-            </p>
+            <p className="type-lead measure mt-5">{t("description")}</p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Button asChild size="lg" className="rounded-full">
-                <Link href="/">
-                  Back to home
+                <LocalizedLink href="/">
+                  {t("backHome")}
                   <ArrowRight aria-hidden="true" strokeWidth={1.9} />
-                </Link>
+                </LocalizedLink>
               </Button>
               <Button asChild variant="secondary" size="lg" className="rounded-full">
-                <Link href="/projects">View projects</Link>
+                <LocalizedLink href="/projects">{t("viewProjects")}</LocalizedLink>
               </Button>
             </div>
           </Container>

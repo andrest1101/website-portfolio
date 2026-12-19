@@ -1,5 +1,4 @@
-import Link from "next/link";
-
+import { LocalizedLink } from "@/components/ui/localized-link";
 import { cn } from "@/lib/utils";
 
 type BrandProps = {
@@ -9,7 +8,7 @@ type BrandProps = {
 /** Header/footer brand link with a monogram that never depends on an image. */
 export function Brand({ className }: BrandProps) {
   return (
-    <Link
+    <LocalizedLink
       href="/#top"
       className={cn(
         "group inline-flex items-center gap-2.5 rounded-xl py-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus",
@@ -25,6 +24,6 @@ export function Brand({ className }: BrandProps) {
       <span className="font-heading text-[0.9375rem] font-semibold tracking-tight text-fg sm:text-base">
         Andre Silitonga
       </span>
-    </Link>
+    </LocalizedLink>
   );
 }

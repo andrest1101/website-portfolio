@@ -1,0 +1,321 @@
+{
+  "Metadata": {
+    "title": "Andre Robert Silitonga — Mechatronics Engineering Student & Software Developer",
+    "description": "Portfolio of Andre Robert Silitonga, a Mechatronics Engineering student at Politeknik Negeri Batam focused on software development, artificial intelligence, and digital products."
+  },
+  "Layout": {
+    "skipToContent": "Skip to main content"
+  },
+  "Common": {
+    "close": "Close"
+  },
+  "Navigation": {
+    "home": "Home",
+    "about": "About",
+    "projects": "Projects",
+    "experience": "Experience",
+    "certificates": "Certificates",
+    "contact": "Contact",
+    "letsTalk": "Let's talk",
+    "openMenu": "Open navigation menu",
+    "mobilePrimary": "Mobile primary navigation"
+  },
+  "MobileMenu": {
+    "title": "Menu",
+    "description": "Jump to a section or adjust the language, theme, and motion.",
+    "language": "Language",
+    "theme": "Theme",
+    "motion": "Motion"
+  },
+  "Language": {
+    "label": "Language",
+    "switchTo": "Switch language to {language}",
+    "en": "English",
+    "id": "Indonesian"
+  },
+  "Theme": {
+    "group": "Color theme",
+    "light": "Use light theme",
+    "dark": "Use dark theme",
+    "system": "Use system theme"
+  },
+  "Motion": {
+    "label": "Motion",
+    "enableFull": "Enable full motion",
+    "useSystem": "Use system motion settings"
+  },
+  "Footer": {
+    "intro": "{title}. Based in {location}.",
+    "sections": "Sections",
+    "pages": "Pages",
+    "allProjects": "All projects",
+    "downloadCv": "Download CV",
+    "rights": "© {year} {name}. All rights reserved.",
+    "backToTop": "Back to top"
+  },
+  "Hero": {
+    "greeting": "Hi, I'm",
+    "focus": "Focus /",
+    "viewProjects": "View Projects",
+    "contactMe": "Contact Me",
+    "projects": "Projects",
+    "certificates": "Certificates",
+    "mechatronics": "Mechatronics",
+    "orbit": "OPEN TO INTERNSHIP • FREELANCE • FULL-TIME •",
+    "basedIn": "Based in {city}",
+    "mechatronicsSoftware": "Mechatronics × Software",
+    "identity": "Identity / Portfolio",
+    "location": "Location",
+    "institution": "Institution",
+    "program": "Program",
+    "focusPhrases": [
+      "Software development",
+      "Mobile & web applications",
+      "AI integration",
+      "Digital product development"
+    ]
+  },
+  "About": {
+    "eyebrow": "About",
+    "title": "Engineering discipline, product curiosity.",
+    "beyondCode": "Beyond the code",
+    "interests": "Interests",
+    "interestsLabel": "Personal interests",
+    "atAGlance": "At a glance",
+    "location": "Location",
+    "education": "Education",
+    "currentFocus": "Current focus",
+    "openToOpportunities": "Open to opportunities"
+  },
+  "Experience": {
+    "eyebrow": "Experience",
+    "title": "Learning through collaborative work.",
+    "description": "Academic projects and team-based engineering work, presented with only the details that are confirmed.",
+    "empty": "Experience details are being verified and will be added here once confirmed.",
+    "contributions": "Contributions",
+    "technologiesUsed": "Technologies used",
+    "types": {
+      "academic": "Academic",
+      "organization": "Organization",
+      "internship": "Internship",
+      "competition": "Competition",
+      "research": "Research",
+      "freelance": "Freelance",
+      "collaborative-project": "Collaborative student project",
+      "other": "Activity"
+    }
+  },
+  "Skills": {
+    "eyebrow": "Skills",
+    "title": "Tools I use and keep learning.",
+    "description": "Only skills I can explain and demonstrate are listed here.",
+    "groupsLabel": "Skill groups",
+    "groupLabel": "Skills",
+    "itemsLabel": "Skills in {category}",
+    "growing": "This list grows as I verify each skill.",
+    "empty": "Skills are being verified and will be listed here once confirmed."
+  },
+  "FeaturedProjects": {
+    "eyebrow": "Selected Work",
+    "title": "Projects built to explore practical problems.",
+    "description": "A closer look at projects across mobile development, AI, and assistive technology.",
+    "empty": "Project case studies are being verified and will appear here once ready.",
+    "showing": "Showing {count, plural, one {# featured project} other {# featured projects}} from a collection of {total}.",
+    "browseAll": "Browse the full collection of {total} projects.",
+    "viewAll": "View all projects"
+  },
+  "CertificatesSection": {
+    "eyebrow": "Certificates",
+    "title": "Verified learning, documented.",
+    "description": "A selection of completed certificates and credentials. Open any preview to inspect it in detail.",
+    "viewAll": "View all certificates"
+  },
+  "Contact": {
+    "eyebrow": "Contact",
+    "title": "Let's build something thoughtful together.",
+    "description": "Have a project, a collaboration idea, or a question about my work? I would be glad to hear from you.",
+    "email": "Email",
+    "profiles": "Profiles",
+    "cv": "CV",
+    "cvAvailable": "Prefer a concise summary of my background, projects, and education?",
+    "cvPending": "The CV will be available for download here once the final PDF is verified.",
+    "unavailableTitle": "Direct contact details are not published yet.",
+    "unavailableDescription": "The professional email address, social profiles, and CV will appear here once they have been verified for publication. In the meantime, you can explore the project case studies.",
+    "browseProjects": "Browse projects"
+  },
+  "CopyEmail": {
+    "copy": "Copy email",
+    "copied": "Copied",
+    "copiedStatus": "Email address copied to clipboard.",
+    "errorStatus": "Could not copy automatically. Please select the address instead."
+  },
+  "ProjectCard": {
+    "featured": "Featured",
+    "categories": "Categories:",
+    "viewCaseStudy": "View case study",
+    "caseStudy": "Case study",
+    "openCaseStudy": "Open case study",
+    "viewCaseStudyLabel": "View case study: {title}",
+    "caseStudyLabel": "Case study: {title}"
+  },
+  "ProjectCover": {
+    "project": "Project / {index}",
+    "pending": "Screenshot pending"
+  },
+  "ProjectLinks": {
+    "repository": "Repository",
+    "live": "Live demo",
+    "demo": "Demo video"
+  },
+  "Categories": {
+    "mobile": "Mobile",
+    "ai": "AI",
+    "health": "Health",
+    "education": "Education",
+    "assistiveTechnology": "Assistive Technology",
+    "iot": "IoT",
+    "web": "Web",
+    "finance": "Finance",
+    "accessibility": "Accessibility"
+  },
+  "ProjectsPage": {
+    "metaTitle": "Projects",
+    "metaDescription": "Explore the complete collection of software, AI, mobile, and engineering projects by Andre Robert Silitonga.",
+    "eyebrow": "Project Collection",
+    "title": "Projects built to explore practical problems.",
+    "description": "A complete view of the software, AI, mobile, and engineering projects I have been developing. Filter by category to see how the work overlaps.",
+    "browse": "Browse",
+    "allProjects": "All projects",
+    "collectionNote": "Only verified project details are published. Case studies expand as the remaining details are confirmed.",
+    "filterLabel": "Filter projects by category",
+    "all": "All",
+    "showingAll": "Showing all {count, plural, one {# project} other {# projects}}.",
+    "showingFiltered": "Showing {count, plural, one {# project} other {# projects}} in {category}.",
+    "total": "{count, plural, one {# project} other {# projects}} total",
+    "emptyTitle": "No projects in {category} yet.",
+    "emptyDescription": "This filter does not have any verified projects right now. Choose another category or return to the complete collection.",
+    "showAll": "Show all projects"
+  },
+  "CertificatesPage": {
+    "metaTitle": "Certificates",
+    "metaDescription": "Browse verified certificates and credentials earned by Andre Robert Silitonga. Only confirmed certificates with real sources are published.",
+    "eyebrow": "Certificates",
+    "title": "Verified learning, documented here.",
+    "description": "A gallery of confirmed certificates and credentials, with issuer details, dates, and verification links where available.",
+    "gallery": "Gallery",
+    "published": "Published certificates",
+    "verifiedCount": "{count} verified {count, plural, one {certificate} other {certificates}}",
+    "none": "No verified certificates published yet.",
+    "categories": "Categories",
+    "categoriesLabel": "Certificate categories",
+    "emptyTitle": "No verified certificates published yet.",
+    "emptyDescription": "Certificates are published only after they are confirmed and linked to a verifiable source. Nothing is listed here until that information is available.",
+    "exploreProjects": "Explore projects",
+    "viewExperience": "View experience"
+  },
+  "CertificateGallery": {
+    "openPreviewLabel": "Open preview of {title}",
+    "previewUnavailable": "Preview unavailable",
+    "openPreview": "Open preview",
+    "viewCertificate": "View certificate",
+    "verifyCredential": "Verify credential",
+    "previous": "Previous certificate",
+    "next": "Next certificate",
+    "issued": "Issued {date}",
+    "credentialId": "Credential ID"
+  },
+  "CaseStudy": {
+    "notFoundTitle": "Project not found",
+    "notFoundDescription": "The requested project could not be found.",
+    "allProjects": "All projects",
+    "continueExploring": "Continue exploring",
+    "relatedProjects": "Related projects",
+    "meta": {
+      "role": "Role",
+      "period": "Period",
+      "status": "Status",
+      "categories": "Categories"
+    },
+    "stackLabel": "{title} technology stack",
+    "challengeLabel": "Challenge {index}",
+    "approach": "Approach",
+    "currentStatus": "Current status",
+    "plannedNote": "These capabilities are recorded as potential or planned features. They are not yet verified as implemented, tested, or deployed.",
+    "stages": {
+      "planned": "Planned",
+      "in-development": "In development",
+      "completed": "Completed"
+    },
+    "sections": {
+      "overview": {
+        "eyebrow": "Project Overview",
+        "title": "What the project is"
+      },
+      "problem": {
+        "eyebrow": "Problem",
+        "title": "The problem it addresses"
+      },
+      "motivation": {
+        "eyebrow": "Motivation",
+        "title": "Motivation and objectives"
+      },
+      "solution": {
+        "eyebrow": "Proposed Solution",
+        "title": "The proposed solution"
+      },
+      "features": {
+        "eyebrow": "Key Features",
+        "title": "Verified capabilities"
+      },
+      "plannedFeatures": {
+        "eyebrow": "Potential Features",
+        "title": "Planned and potential capabilities"
+      },
+      "contributions": {
+        "eyebrow": "Personal Role",
+        "title": "My contribution"
+      },
+      "stack": {
+        "eyebrow": "Technology Stack",
+        "title": "Tools and technologies"
+      },
+      "architecture": {
+        "eyebrow": "Technical Implementation",
+        "title": "Architecture and implementation"
+      },
+      "challenges": {
+        "eyebrow": "Challenges",
+        "title": "Challenges and decisions"
+      },
+      "development": {
+        "eyebrow": "Development Process",
+        "title": "How it was developed"
+      },
+      "results": {
+        "eyebrow": "Results & Status",
+        "title": "Where the project stands"
+      },
+      "gallery": {
+        "eyebrow": "Visual Documentation",
+        "title": "Screenshots and visuals"
+      },
+      "links": {
+        "eyebrow": "Project Links",
+        "title": "Explore the work"
+      }
+    }
+  },
+  "NotFound": {
+    "metaTitle": "Page not found",
+    "metaDescription": "The page you are looking for could not be found.",
+    "eyebrow": "404 / Not Found",
+    "title": "This page could not be found.",
+    "description": "The address may be incorrect, or the page may not be published yet. You can return to the homepage or browse the available project case studies instead.",
+    "backHome": "Back to home",
+    "viewProjects": "View projects"
+  },
+  "Toolkit": {
+    "title": "Technology toolkit",
+    "hint": "Drag horizontally, or use the left and right arrow keys, to browse the toolkit."
+  }
+}

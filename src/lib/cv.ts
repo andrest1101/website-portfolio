@@ -1,7 +1,7 @@
 import { statSync } from "node:fs";
 import path from "node:path";
 
-import { profile } from "@content/profile";
+import { profile } from "@content/en/profile";
 
 const SAFE_PDF_FILE_NAME = /^[a-z0-9][a-z0-9._-]*\.pdf$/i;
 

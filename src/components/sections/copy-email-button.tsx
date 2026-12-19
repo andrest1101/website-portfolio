@@ -1,6 +1,7 @@
 "use client";
 
 import { Check, Copy } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -8,6 +9,7 @@ import { Button } from "@/components/ui/button";
 type CopyState = "idle" | "copied" | "error";
 
 export function CopyEmailButton({ email }: { email: string }) {
+  const t = useTranslations("CopyEmail");
   const [state, setState] = useState<CopyState>("idle");
 
   async function handleCopy() {
@@ -40,14 +42,10 @@ export function CopyEmailButton({ email }: { email: string }) {
         ) : (
           <Copy aria-hidden="true" strokeWidth={1.9} />
         )}
-        {state === "copied" ? "Copied" : "Copy email"}
+        {state === "copied" ? t("copied") : t("copy")}
       </Button>
       <span role="status" aria-live="polite" className="text-xs text-fg-muted">
-        {state === "copied"
-          ? "Email address copied to clipboard."
-          : state === "error"
-            ? "Could not copy automatically. Please select the address instead."
-            : ""}
+        {state === "copied" ? t("copiedStatus") : state === "error" ? t("errorStatus") : ""}
       </span>
     </div>
   );

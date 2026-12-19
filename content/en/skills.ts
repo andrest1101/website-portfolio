@@ -6,10 +6,12 @@ import type { SkillGroup } from "@/types/content";
  */
 export const skillGroups: SkillGroup[] = [
   {
+    id: "languages",
     category: "Programming Languages",
     items: ["Dart", "C (basic, coursework)", "C# (basic, coursework)", "TypeScript / JavaScript"],
   },
   {
+    id: "mobile",
     category: "Mobile Development",
     items: [
       "Flutter",
@@ -19,6 +21,7 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
+    id: "frontend",
     category: "Frontend Development",
     items: [
       "React",
@@ -30,6 +33,7 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
+    id: "backend",
     category: "Backend Development",
     items: [
       "Supabase",
@@ -40,10 +44,12 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
+    id: "database",
     category: "Database and Cloud",
     items: ["PostgreSQL", "Supabase", "Firebase Firestore", "SQL migrations and schema design"],
   },
   {
+    id: "ai",
     category: "AI and Machine Learning",
     items: [
       "AI API integration (vision input)",
@@ -53,6 +59,7 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
+    id: "tools",
     category: "Tools and Workflow",
     items: [
       "Git",
@@ -68,6 +75,7 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
+    id: "engineering",
     category: "Engineering Tools",
     items: ["LabVIEW", "SolidWorks", "Electronics and embedded development tools"],
   },

@@ -1,37 +1,32 @@
+import { getLocale, getTranslations } from "next-intl/server";
+
+import { getContent } from "@content/index";
+import { toLocale } from "@/i18n/routing";
 import { Badge } from "@/components/ui/badge";
 import { Reveal } from "@/components/ui/reveal";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { experience } from "@content/experience";
-import type { ExperienceType } from "@/types/content";
 
-const experienceTypeLabels: Record<ExperienceType, string> = {
-  academic: "Academic",
-  organization: "Organization",
-  internship: "Internship",
-  competition: "Competition",
-  research: "Research",
-  freelance: "Freelance",
-  "collaborative-project": "Collaborative student project",
-  other: "Activity",
-};
+export async function ExperienceSection() {
+  const locale = toLocale(await getLocale());
+  const t = await getTranslations("Experience");
+  const { experience } = getContent(locale);
 
-export function ExperienceSection() {
   return (
     <Section id="experience" titleId="experience-title" className="relative overflow-hidden">
       <Reveal>
         <SectionHeading
           index="03"
-          eyebrow="Experience"
+          eyebrow={t("eyebrow")}
           titleId="experience-title"
-          title="Learning through collaborative work."
-          description="Academic projects and team-based engineering work, presented with only the details that are confirmed."
+          title={t("title")}
+          description={t("description")}
         />
       </Reveal>
 
       {experience.length === 0 ? (
         <p className="mt-10 max-w-3xl rounded-2xl border border-dashed border-border bg-surface p-8 text-center text-sm text-fg-muted">
-          Experience details are being verified and will be added here once confirmed.
+          {t("empty")}
         </p>
       ) : (
         <ol className="relative mt-10 space-y-7">
@@ -67,7 +62,7 @@ export function ExperienceSection() {
                         variant={isCollaborative ? "accent" : "outline"}
                         className="tracking-[0.02em] normal-case"
                       >
-                        {experienceTypeLabels[entry.type]}
+                        {t(`types.${entry.type}`)}
                       </Badge>
                       {entry.period ? (
                         <span className="font-mono text-[0.6875rem] tracking-[0.1em] text-fg-muted uppercase">
@@ -88,7 +83,7 @@ export function ExperienceSection() {
 
                     {entry.contributions && entry.contributions.length > 0 ? (
                       <div className="mt-5">
-                        <p className="eyebrow">Contributions</p>
+                        <p className="eyebrow">{t("contributions")}</p>
                         <ul className="mt-2.5 grid gap-2 text-[0.9375rem] leading-relaxed text-fg sm:grid-cols-2">
                           {entry.contributions.map((contribution) => (
                             <li key={contribution} className="flex gap-2.5">
@@ -104,7 +99,10 @@ export function ExperienceSection() {
                     ) : null}
 
                     {entry.technologies && entry.technologies.length > 0 ? (
-                      <ul aria-label="Technologies used" className="mt-5 flex flex-wrap gap-1.5">
+                      <ul
+                        aria-label={t("technologiesUsed")}
+                        className="mt-5 flex flex-wrap gap-1.5"
+                      >
                         {entry.technologies.map((technology) => (
                           <li key={technology}>
                             <Badge

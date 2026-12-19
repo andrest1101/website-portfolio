@@ -1,4 +1,5 @@
 import { ArrowUpRight, CodeXml, ExternalLink } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { getProjectLinks, type ProjectLinkItem } from "@/lib/content";
 import { cn } from "@/lib/utils";
@@ -17,7 +18,12 @@ type ProjectLinksProps = {
 
 /** External project links; renders nothing when no verified URL exists. */
 export function ProjectLinks({ project, className }: ProjectLinksProps) {
-  const links = getProjectLinks(project);
+  const t = useTranslations("ProjectLinks");
+  const links = getProjectLinks(project, {
+    repository: t("repository"),
+    live: t("live"),
+    demo: t("demo"),
+  });
 
   if (links.length === 0) {
     return null;

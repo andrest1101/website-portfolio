@@ -1,6 +1,7 @@
 "use client";
 
 import { Monitor, Moon, Sun } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useRef, useSyncExternalStore, type MouseEvent } from "react";
 import { flushSync } from "react-dom";
 
@@ -27,9 +28,9 @@ function useHydrated() {
 }
 
 const options = [
-  { value: "light", label: "Use light theme", icon: Sun },
-  { value: "dark", label: "Use dark theme", icon: Moon },
-  { value: "system", label: "Use system theme", icon: Monitor },
+  { value: "light", icon: Sun },
+  { value: "dark", icon: Moon },
+  { value: "system", icon: Monitor },
 ] as const;
 
 function resolvedTheme(theme: Theme): "light" | "dark" {
@@ -52,6 +53,7 @@ function themeBackground(theme: "light" | "dark"): string {
 }
 
 export function ThemeToggle({ className }: { className?: string }) {
+  const t = useTranslations("Theme");
   const { theme, setTheme } = useTheme();
   const mounted = useHydrated();
   const busy = useRef(false);
@@ -123,7 +125,7 @@ export function ThemeToggle({ className }: { className?: string }) {
   return (
     <div
       role="group"
-      aria-label="Color theme"
+      aria-label={t("group")}
       className={cn(
         "relative inline-flex items-center rounded-full border border-border bg-surface p-1",
         className,
@@ -140,14 +142,15 @@ export function ThemeToggle({ className }: { className?: string }) {
       {options.map((option) => {
         const Icon = option.icon;
         const isActive = mounted && theme === option.value;
+        const label = t(option.value);
 
         return (
           <button
             key={option.value}
             type="button"
-            aria-label={option.label}
+            aria-label={label}
             aria-pressed={isActive}
-            title={option.label}
+            title={label}
             onClick={(event) => handleThemeChange(option.value, event)}
             className={cn(
               "relative z-10 grid size-11 place-items-center rounded-full transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",

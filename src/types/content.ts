@@ -136,6 +136,8 @@ export type Education = {
 };
 
 export type SkillGroup = {
+  /** Stable identifier, independent of the displayed (localized) category. */
+  id: string;
   category: string;
   description?: string;
   items: string[];
@@ -164,4 +166,15 @@ export type SocialLink = {
   label: string;
   href: string;
   handle?: string;
+};
+
+/** Everything that changes when the visitor switches language. */
+export type SiteContent = {
+  profile: Profile;
+  projects: Project[];
+  experience: Experience[];
+  skills: SkillGroup[];
+  certificates: Certificate[];
+  education: Education[];
+  socials: SocialLink[];
 };

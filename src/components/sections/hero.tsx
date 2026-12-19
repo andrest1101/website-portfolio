@@ -1,28 +1,16 @@
 import { ArrowRight, ArrowUpRight, MapPin, Plus, Sparkles } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
+import { getLocale, getTranslations } from "next-intl/server";
 import type { CSSProperties } from "react";
 
-import { profile } from "@content/profile";
+import { getContent } from "@content/index";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { SocialLinks } from "@/components/ui/social-links";
 import { Typewriter } from "@/components/ui/typewriter";
+import { LocalizedLink } from "@/components/ui/localized-link";
+import { toLocale } from "@/i18n/routing";
 import { getAllProjects, getVerifiedCertificates, getVerifiedSocialLinks } from "@/lib/content";
-
-const identityRows = [
-  { label: "Location", value: profile.location },
-  { label: "Institution", value: profile.institution },
-  { label: "Program", value: profile.program },
-] as const;
-
-/** Short, verified focus phrases drawn from profile.currentFocus. */
-const focusPhrases = [
-  "Software development",
-  "Mobile & web applications",
-  "AI integration",
-  "Digital product development",
-] as const;
 
 function motionDelay(delay: number): CSSProperties {
   return { animationDelay: `${delay}ms` };
@@ -40,7 +28,19 @@ function depth(x: number, y: number, scale = 1): CSSProperties {
  * Typographic identity plate used only when no professional portrait is
  * configured. It is intentionally not a substitute portrait or stock photo.
  */
-function IdentityPlate() {
+function IdentityPlate({
+  profile,
+  labels,
+}: {
+  profile: ReturnType<typeof getContent>["profile"];
+  labels: { identity: string; location: string; institution: string; program: string };
+}) {
+  const rows = [
+    { label: labels.location, value: profile.location },
+    { label: labels.institution, value: profile.institution },
+    { label: labels.program, value: profile.program },
+  ];
+
   return (
     <div className="relative">
       <div aria-hidden="true" className="absolute -inset-3 rounded-[32px] border border-border" />
@@ -51,7 +51,7 @@ function IdentityPlate() {
         />
         <div className="relative flex min-h-[24rem] flex-col justify-between gap-10 p-6 sm:min-h-[27rem] sm:p-8">
           <div className="flex items-start justify-between gap-4">
-            <span className="eyebrow">Identity / Portfolio</span>
+            <span className="eyebrow">{labels.identity}</span>
             <span
               aria-hidden="true"
               className="grid size-9 place-items-center rounded-full border border-border bg-bg/70 text-fg-muted"
@@ -71,7 +71,7 @@ function IdentityPlate() {
           </div>
 
           <dl className="grid gap-px overflow-hidden rounded-xl border border-border bg-border">
-            {identityRows.map((row) => (
+            {rows.map((row) => (
               <div
                 key={row.label}
                 className="flex items-center justify-between gap-4 bg-surface px-4 py-2.5"
@@ -89,7 +89,7 @@ function IdentityPlate() {
   );
 }
 
-function OrbitBadge() {
+function OrbitBadge({ label }: { label: string }) {
   return (
     <div
       aria-hidden="true"
@@ -102,7 +102,7 @@ function OrbitBadge() {
         </defs>
         <text className="fill-fg-muted font-mono text-[7.4px] tracking-[0.16em] uppercase">
           <textPath href="#hero-orbit-path" startOffset="0">
-            OPEN TO INTERNSHIP • FREELANCE • FULL-TIME •
+            {label}
           </textPath>
         </text>
       </svg>
@@ -113,16 +113,21 @@ function OrbitBadge() {
   );
 }
 
-export function Hero() {
-  const socialLinks = getVerifiedSocialLinks();
+export async function Hero() {
+  const locale = toLocale(await getLocale());
+  const t = await getTranslations("Hero");
+  const { profile } = getContent(locale);
+  const socialLinks = getVerifiedSocialLinks(locale);
   const photo = profile.photo;
-  const availability = profile.availability?.replace(" and ", " & ");
-  const projectCount = getAllProjects().length;
-  const certificateCount = getVerifiedCertificates().length;
+  const availability = profile.availability;
+  const projectCount = getAllProjects(locale).length;
+  const certificateCount = getVerifiedCertificates(locale).length;
+  const focusPhrases = t.raw("focusPhrases") as string[];
+  const [city, country] = profile.location.split(",").map((part) => part.trim());
   const heroStats = [
-    { value: String(projectCount).padStart(2, "0"), label: "Projects" },
-    { value: String(certificateCount).padStart(2, "0"), label: "Certificates" },
-    { value: "D4", label: "Mechatronics" },
+    { value: String(projectCount).padStart(2, "0"), label: t("projects") },
+    { value: String(certificateCount).padStart(2, "0"), label: t("certificates") },
+    { value: "D4", label: t("mechatronics") },
   ] as const;
 
   return (
@@ -161,9 +166,9 @@ export function Hero() {
           </div>
 
           <h1 id="hero-title" className="type-hero hero-lift mt-5" style={motionDelay(140)}>
-            Hi, I&apos;m{" "}
+            {t("greeting")}{" "}
             <span className="relative inline-block">
-              Andre
+              {profile.displayName}
               <span aria-hidden="true" className="text-accent-strong">
                 .
               </span>
@@ -195,7 +200,7 @@ export function Hero() {
             className="hero-lift mt-4 flex min-h-5 items-baseline gap-2 font-mono text-[0.625rem] tracking-[0.12em] text-fg-muted uppercase sm:text-[0.6875rem]"
             style={motionDelay(430)}
           >
-            <span className="shrink-0 text-accent-strong">Focus /</span>
+            <span className="shrink-0 text-accent-strong">{t("focus")}</span>
             <Typewriter phrases={focusPhrases} />
           </p>
 
@@ -210,14 +215,14 @@ export function Hero() {
               data-magnetic=""
               data-magnetic-strength="0.24"
             >
-              <Link href="/#projects">
-                View Projects
+              <LocalizedLink href="/#projects">
+                {t("viewProjects")}
                 <ArrowRight
                   aria-hidden="true"
                   strokeWidth={1.9}
                   className="transition-transform duration-300 group-hover:translate-x-1"
                 />
-              </Link>
+              </LocalizedLink>
             </Button>
             <Button
               asChild
@@ -227,14 +232,14 @@ export function Hero() {
               data-magnetic=""
               data-magnetic-strength="0.18"
             >
-              <Link href="/#contact">
-                Contact Me
+              <LocalizedLink href="/#contact">
+                {t("contactMe")}
                 <ArrowUpRight
                   aria-hidden="true"
                   strokeWidth={1.9}
                   className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 />
-              </Link>
+              </LocalizedLink>
             </Button>
           </div>
 
@@ -296,7 +301,7 @@ export function Hero() {
                 />
               </div>
 
-              <OrbitBadge />
+              <OrbitBadge label={t("orbit")} />
 
               <div className="float-soft absolute top-6 -right-2 z-20 hidden items-center gap-2.5 rounded-2xl border border-border bg-bg/90 px-3.5 py-2.5 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.5)] backdrop-blur sm:flex lg:-right-5">
                 <span aria-hidden="true" className="relative flex size-2.5 shrink-0">
@@ -305,10 +310,10 @@ export function Hero() {
                 </span>
                 <span>
                   <span className="block font-heading text-sm leading-none font-semibold tracking-tight text-fg">
-                    Based in Batam
+                    {t("basedIn", { city: city ?? profile.location })}
                   </span>
                   <span className="mt-1 block font-mono text-[0.5625rem] tracking-[0.12em] text-fg-muted uppercase">
-                    Indonesia
+                    {country ?? ""}
                   </span>
                 </span>
               </div>
@@ -323,7 +328,7 @@ export function Hero() {
                   strokeWidth={2}
                 />
                 <span className="font-mono text-[0.625rem] tracking-[0.08em] text-fg uppercase">
-                  Mechatronics × Software
+                  {t("mechatronicsSoftware")}
                 </span>
               </div>
 
@@ -333,7 +338,15 @@ export function Hero() {
               </figcaption>
             </figure>
           ) : (
-            <IdentityPlate />
+            <IdentityPlate
+              profile={profile}
+              labels={{
+                identity: t("identity"),
+                location: t("location"),
+                institution: t("institution"),
+                program: t("program"),
+              }}
+            />
           )}
         </div>
       </Container>

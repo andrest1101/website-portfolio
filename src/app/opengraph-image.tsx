@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-import { profile } from "@content/profile";
+import { profile } from "@content/en/profile";
 
 export const alt =
   "Andre Robert Silitonga — Mechatronics Engineering Student and Software Developer";

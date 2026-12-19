@@ -1,18 +1,22 @@
 import { GraduationCap, MapPin, Target } from "lucide-react";
 import Image from "next/image";
+import { getLocale, getTranslations } from "next-intl/server";
 
-import { education } from "@content/education";
-import { profile } from "@content/profile";
+import { getContent } from "@content/index";
+import { toLocale } from "@/i18n/routing";
 import { Badge } from "@/components/ui/badge";
 import { Reveal } from "@/components/ui/reveal";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 
-const focusItems = profile.currentFocus;
-const personalFacts = profile.personalFacts ?? [];
-const bioParagraphs = profile.extendedBio ?? profile.bio;
+export async function AboutSection() {
+  const locale = toLocale(await getLocale());
+  const t = await getTranslations("About");
+  const { profile, education } = getContent(locale);
+  const focusItems = profile.currentFocus;
+  const personalFacts = profile.personalFacts ?? [];
+  const bioParagraphs = profile.extendedBio ?? profile.bio;
 
-export function AboutSection() {
   return (
     <Section id="about" titleId="about-title" className="relative overflow-hidden">
       <div
@@ -23,9 +27,9 @@ export function AboutSection() {
       <Reveal>
         <SectionHeading
           index="01"
-          eyebrow="About"
+          eyebrow={t("eyebrow")}
           titleId="about-title"
-          title="Engineering discipline, product curiosity."
+          title={t("title")}
         />
       </Reveal>
 
@@ -47,7 +51,7 @@ export function AboutSection() {
           {personalFacts.length > 0 ? (
             <Reveal variant="left" delay={80}>
               <div>
-                <p className="eyebrow">Beyond the code</p>
+                <p className="eyebrow">{t("beyondCode")}</p>
                 <ul className="mt-4 grid gap-2.5 text-base text-fg-muted sm:grid-cols-2">
                   {personalFacts.map((fact) => (
                     <li key={fact} className="flex gap-3">
@@ -62,8 +66,8 @@ export function AboutSection() {
 
           <Reveal variant="left" delay={140}>
             <div>
-              <p className="eyebrow">Interests</p>
-              <ul className="mt-3 flex flex-wrap gap-2" aria-label="Personal interests">
+              <p className="eyebrow">{t("interests")}</p>
+              <ul className="mt-3 flex flex-wrap gap-2" aria-label={t("interestsLabel")}>
                 {profile.interests.map((interest) => (
                   <li key={interest}>
                     <Badge
@@ -106,14 +110,14 @@ export function AboutSection() {
                       <span className="pulse-dot absolute inline-flex size-1.5 rounded-full bg-accent" />
                       <span className="relative inline-flex size-1.5 rounded-full bg-accent" />
                     </span>
-                    Open to opportunities
+                    {t("openToOpportunities")}
                   </span>
                 ) : null}
               </div>
             ) : null}
 
             <div className="relative p-6 sm:p-7">
-              <p className="eyebrow">At a glance</p>
+              <p className="eyebrow">{t("atAGlance")}</p>
 
               <dl className="mt-6 space-y-6">
                 <div>
@@ -124,7 +128,7 @@ export function AboutSection() {
                     >
                       <MapPin className="size-[18px]" strokeWidth={1.9} />
                     </span>
-                    <span className="eyebrow">Location</span>
+                    <span className="eyebrow">{t("location")}</span>
                   </dt>
                   <dd className="mt-3 pl-[3.25rem] text-[0.9375rem] leading-relaxed text-fg">
                     {profile.location}
@@ -140,7 +144,7 @@ export function AboutSection() {
                       >
                         <GraduationCap className="size-[18px]" strokeWidth={1.9} />
                       </span>
-                      <span className="eyebrow">Education</span>
+                      <span className="eyebrow">{t("education")}</span>
                     </dt>
                     <dd className="mt-3 pl-[3.25rem] text-[0.9375rem] leading-relaxed text-fg">
                       <span className="block font-medium">{entry.program}</span>
@@ -160,7 +164,7 @@ export function AboutSection() {
                     >
                       <Target className="size-[18px]" strokeWidth={1.9} />
                     </span>
-                    <span className="eyebrow">Current focus</span>
+                    <span className="eyebrow">{t("currentFocus")}</span>
                   </dt>
                   <dd className="mt-3 pl-[3.25rem]">
                     <ul className="space-y-1.5 text-[0.9375rem] leading-relaxed text-fg">

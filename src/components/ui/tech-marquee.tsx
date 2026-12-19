@@ -1,17 +1,18 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
 
-import { skillGroups } from "@content/skills";
 import { MOTION_EVENT, prefersReducedMotion } from "@/lib/motion";
+import type { SkillGroup } from "@/types/content";
 
-const MARQUEE_CATEGORIES = [
-  "Programming Languages",
-  "Mobile Development",
-  "Frontend Development",
-  "Backend Development",
-  "Database and Cloud",
-  "Tools and Workflow",
+const MARQUEE_CATEGORY_IDS = [
+  "languages",
+  "mobile",
+  "frontend",
+  "backend",
+  "database",
+  "tools",
 ] as const;
 
 const AUTO_SPEED = 0.45;
@@ -19,11 +20,11 @@ const FRICTION = 0.945;
 const MIN_VELOCITY = 0.04;
 const MAX_VELOCITY = 45;
 
-function getToolkitItems(): string[] {
+function getToolkitItems(skillGroups: readonly SkillGroup[]): string[] {
   const items: string[] = [];
 
   for (const group of skillGroups) {
-    if (!(MARQUEE_CATEGORIES as readonly string[]).includes(group.category)) {
+    if (!(MARQUEE_CATEGORY_IDS as readonly string[]).includes(group.id)) {
       continue;
     }
 
@@ -52,8 +53,9 @@ function getToolkitItems(): string[] {
  * duplicate for the seamless loop. Under reduced motion the automatic scroll
  * stops, but manual dragging still works.
  */
-export function TechMarquee() {
-  const items = getToolkitItems();
+export function TechMarquee({ skills }: { skills: readonly SkillGroup[] }) {
+  const t = useTranslations("Toolkit");
+  const items = getToolkitItems(skills);
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
 
@@ -295,10 +297,10 @@ export function TechMarquee() {
       className="relative overflow-hidden border-y border-border bg-surface/70"
     >
       <h2 id="toolkit-title" className="sr-only">
-        Technology toolkit
+        {t("title")}
       </h2>
       <p id="toolkit-hint" className="sr-only">
-        Drag horizontally, or use the left and right arrow keys, to browse the toolkit.
+        {t("hint")}
       </p>
       <div
         ref={viewportRef}

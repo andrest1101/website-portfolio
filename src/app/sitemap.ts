@@ -1,31 +1,38 @@
 import type { MetadataRoute } from "next";
 
+import { localizedPath, routing } from "@/i18n/routing";
 import { getAllProjects } from "@/lib/content";
 import { absoluteUrl } from "@/lib/site";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const projects = getAllProjects();
+type SitemapRoute = {
+  path: string;
+  changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
+  priority: number;
+};
 
-  return [
-    {
-      url: absoluteUrl("/"),
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-    {
-      url: absoluteUrl("/projects"),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    ...projects.map((project) => ({
-      url: absoluteUrl(`/projects/${project.slug}`),
+export default function sitemap(): MetadataRoute.Sitemap {
+  const routes: SitemapRoute[] = [
+    { path: "/", changeFrequency: "monthly", priority: 1 },
+    { path: "/projects", changeFrequency: "weekly", priority: 0.8 },
+    ...getAllProjects("en").map((project) => ({
+      path: `/projects/${project.slug}`,
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
-    {
-      url: absoluteUrl("/certificates"),
-      changeFrequency: "monthly",
-      priority: 0.5,
-    },
+    { path: "/certificates", changeFrequency: "monthly", priority: 0.5 },
   ];
+
+  return routing.locales.flatMap((locale) =>
+    routes.map((route) => ({
+      url: absoluteUrl(localizedPath(locale, route.path)),
+      changeFrequency: route.changeFrequency,
+      priority: route.priority,
+      alternates: {
+        languages: {
+          en: absoluteUrl(route.path),
+          id: absoluteUrl(localizedPath("id", route.path)),
+        },
+      },
+    })),
+  );
 }

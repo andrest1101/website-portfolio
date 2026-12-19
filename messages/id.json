@@ -1,0 +1,321 @@
+{
+  "Metadata": {
+    "title": "Andre Robert Silitonga — Mahasiswa Teknik Mekatronika & Pengembang Perangkat Lunak",
+    "description": "Portofolio Andre Robert Silitonga, mahasiswa Teknik Mekatronika di Politeknik Negeri Batam yang berfokus pada pengembangan perangkat lunak, kecerdasan buatan, dan produk digital."
+  },
+  "Layout": {
+    "skipToContent": "Lewati ke konten utama"
+  },
+  "Common": {
+    "close": "Tutup"
+  },
+  "Navigation": {
+    "home": "Beranda",
+    "about": "Tentang",
+    "projects": "Proyek",
+    "experience": "Pengalaman",
+    "certificates": "Sertifikat",
+    "contact": "Kontak",
+    "letsTalk": "Ayo bicara",
+    "openMenu": "Buka menu navigasi",
+    "mobilePrimary": "Navigasi utama mobile"
+  },
+  "MobileMenu": {
+    "title": "Menu",
+    "description": "Lompat ke bagian tertentu atau atur bahasa, tema, dan animasi.",
+    "language": "Bahasa",
+    "theme": "Tema",
+    "motion": "Animasi"
+  },
+  "Language": {
+    "label": "Bahasa",
+    "switchTo": "Ganti bahasa ke {language}",
+    "en": "Inggris",
+    "id": "Indonesia"
+  },
+  "Theme": {
+    "group": "Tema warna",
+    "light": "Gunakan tema terang",
+    "dark": "Gunakan tema gelap",
+    "system": "Gunakan tema sistem"
+  },
+  "Motion": {
+    "label": "Animasi",
+    "enableFull": "Aktifkan animasi penuh",
+    "useSystem": "Gunakan pengaturan animasi sistem"
+  },
+  "Footer": {
+    "intro": "{title}. Berbasis di {location}.",
+    "sections": "Bagian",
+    "pages": "Halaman",
+    "allProjects": "Semua proyek",
+    "downloadCv": "Unduh CV",
+    "rights": "© {year} {name}. Hak cipta dilindungi.",
+    "backToTop": "Kembali ke atas"
+  },
+  "Hero": {
+    "greeting": "Hai, aku",
+    "focus": "Fokus /",
+    "viewProjects": "Lihat Proyek",
+    "contactMe": "Hubungi Saya",
+    "projects": "Proyek",
+    "certificates": "Sertifikat",
+    "mechatronics": "Mekatronika",
+    "orbit": "TERBUKA UNTUK MAGANG • FREELANCE • FULL-TIME •",
+    "basedIn": "Berbasis di {city}",
+    "mechatronicsSoftware": "Mekatronika × Software",
+    "identity": "Identitas / Portofolio",
+    "location": "Lokasi",
+    "institution": "Institusi",
+    "program": "Program",
+    "focusPhrases": [
+      "Pengembangan perangkat lunak",
+      "Aplikasi mobile & web",
+      "Integrasi AI",
+      "Pengembangan produk digital"
+    ]
+  },
+  "About": {
+    "eyebrow": "Tentang",
+    "title": "Disiplin rekayasa, rasa ingin tahu soal produk.",
+    "beyondCode": "Di luar kode",
+    "interests": "Minat",
+    "interestsLabel": "Minat pribadi",
+    "atAGlance": "Sekilas",
+    "location": "Lokasi",
+    "education": "Pendidikan",
+    "currentFocus": "Fokus saat ini",
+    "openToOpportunities": "Terbuka untuk peluang"
+  },
+  "Experience": {
+    "eyebrow": "Pengalaman",
+    "title": "Belajar melalui kerja kolaboratif.",
+    "description": "Proyek akademik dan kerja tim rekayasa, disajikan hanya dengan detail yang sudah dikonfirmasi.",
+    "empty": "Detail pengalaman sedang diverifikasi dan akan ditambahkan setelah dikonfirmasi.",
+    "contributions": "Kontribusi",
+    "technologiesUsed": "Teknologi yang digunakan",
+    "types": {
+      "academic": "Akademik",
+      "organization": "Organisasi",
+      "internship": "Magang",
+      "competition": "Kompetisi",
+      "research": "Riset",
+      "freelance": "Freelance",
+      "collaborative-project": "Proyek mahasiswa kolaboratif",
+      "other": "Aktivitas"
+    }
+  },
+  "Skills": {
+    "eyebrow": "Keahlian",
+    "title": "Alat yang saya pakai dan terus pelajari.",
+    "description": "Hanya keterampilan yang bisa saya jelaskan dan tunjukkan yang dicantumkan di sini.",
+    "groupsLabel": "Grup keterampilan",
+    "groupLabel": "Keahlian",
+    "itemsLabel": "Keterampilan di {category}",
+    "growing": "Daftar ini bertambah seiring saya memverifikasi setiap keterampilan.",
+    "empty": "Keterampilan sedang diverifikasi dan akan dicantumkan setelah dikonfirmasi."
+  },
+  "FeaturedProjects": {
+    "eyebrow": "Karya Pilihan",
+    "title": "Proyek yang dibangun untuk mengeksplorasi masalah nyata.",
+    "description": "Tinjauan lebih dekat proyek di bidang pengembangan mobile, AI, dan teknologi asistif.",
+    "empty": "Studi kasus proyek sedang diverifikasi dan akan muncul di sini setelah siap.",
+    "showing": "Menampilkan {count} proyek unggulan dari total {total} proyek.",
+    "browseAll": "Jelajahi seluruh koleksi {total} proyek.",
+    "viewAll": "Lihat semua proyek"
+  },
+  "CertificatesSection": {
+    "eyebrow": "Sertifikat",
+    "title": "Pembelajaran terverifikasi, terdokumentasi.",
+    "description": "Pilihan sertifikat dan kredensial yang telah selesai. Buka pratinjau untuk melihatnya lebih detail.",
+    "viewAll": "Lihat semua sertifikat"
+  },
+  "Contact": {
+    "eyebrow": "Kontak",
+    "title": "Mari membangun sesuatu yang matang bersama.",
+    "description": "Punya proyek, ide kolaborasi, atau pertanyaan tentang pekerjaan saya? Saya akan senang mendengarnya.",
+    "email": "Email",
+    "profiles": "Profil",
+    "cv": "CV",
+    "cvAvailable": "Lebih suka ringkasan singkat tentang latar belakang, proyek, dan pendidikan saya?",
+    "cvPending": "CV akan tersedia untuk diunduh di sini setelah PDF final diverifikasi.",
+    "unavailableTitle": "Detail kontak langsung belum dipublikasikan.",
+    "unavailableDescription": "Alamat email profesional, profil sosial, dan CV akan muncul di sini setelah terverifikasi untuk dipublikasikan. Sementara itu, kamu bisa menjelajahi studi kasus proyek.",
+    "browseProjects": "Jelajahi proyek"
+  },
+  "CopyEmail": {
+    "copy": "Salin email",
+    "copied": "Tersalin",
+    "copiedStatus": "Alamat email tersalin ke clipboard.",
+    "errorStatus": "Tidak bisa menyalin otomatis. Silakan pilih alamatnya secara manual."
+  },
+  "ProjectCard": {
+    "featured": "Unggulan",
+    "categories": "Kategori:",
+    "viewCaseStudy": "Lihat studi kasus",
+    "caseStudy": "Studi kasus",
+    "openCaseStudy": "Buka studi kasus",
+    "viewCaseStudyLabel": "Lihat studi kasus: {title}",
+    "caseStudyLabel": "Studi kasus: {title}"
+  },
+  "ProjectCover": {
+    "project": "Proyek / {index}",
+    "pending": "Screenshot menyusul"
+  },
+  "ProjectLinks": {
+    "repository": "Repositori",
+    "live": "Demo langsung",
+    "demo": "Video demo"
+  },
+  "Categories": {
+    "mobile": "Mobile",
+    "ai": "AI",
+    "health": "Kesehatan",
+    "education": "Pendidikan",
+    "assistiveTechnology": "Teknologi Asistif",
+    "iot": "IoT",
+    "web": "Web",
+    "finance": "Keuangan",
+    "accessibility": "Aksesibilitas"
+  },
+  "ProjectsPage": {
+    "metaTitle": "Proyek",
+    "metaDescription": "Jelajahi seluruh koleksi proyek perangkat lunak, AI, mobile, dan rekayasa Andre Robert Silitonga.",
+    "eyebrow": "Koleksi Proyek",
+    "title": "Proyek yang dibangun untuk mengeksplorasi masalah nyata.",
+    "description": "Tampilan lengkap proyek perangkat lunak, AI, mobile, dan rekayasa yang saya kembangkan. Filter berdasarkan kategori untuk melihat keterkaitannya.",
+    "browse": "Jelajahi",
+    "allProjects": "Semua proyek",
+    "collectionNote": "Hanya detail proyek yang terverifikasi yang dipublikasikan. Studi kasus terus dilengkapi saat detail lainnya dikonfirmasi.",
+    "filterLabel": "Filter proyek berdasarkan kategori",
+    "all": "Semua",
+    "showingAll": "Menampilkan semua {count} proyek.",
+    "showingFiltered": "Menampilkan {count} proyek di {category}.",
+    "total": "{count} proyek total",
+    "emptyTitle": "Belum ada proyek di {category}.",
+    "emptyDescription": "Filter ini belum memiliki proyek terverifikasi. Pilih kategori lain atau kembali ke seluruh koleksi.",
+    "showAll": "Tampilkan semua proyek"
+  },
+  "CertificatesPage": {
+    "metaTitle": "Sertifikat",
+    "metaDescription": "Jelajahi sertifikat dan kredensial terverifikasi yang diperoleh Andre Robert Silitonga. Hanya sertifikat terkonfirmasi dengan sumber nyata yang dipublikasikan.",
+    "eyebrow": "Sertifikat",
+    "title": "Pembelajaran terverifikasi, terdokumentasi di sini.",
+    "description": "Galeri sertifikat dan kredensial terkonfirmasi, lengkap dengan penerbit, tanggal, dan tautan verifikasi bila tersedia.",
+    "gallery": "Galeri",
+    "published": "Sertifikat yang dipublikasikan",
+    "verifiedCount": "{count} sertifikat terverifikasi",
+    "none": "Belum ada sertifikat terverifikasi yang dipublikasikan.",
+    "categories": "Kategori",
+    "categoriesLabel": "Kategori sertifikat",
+    "emptyTitle": "Belum ada sertifikat terverifikasi yang dipublikasikan.",
+    "emptyDescription": "Sertifikat hanya dipublikasikan setelah dikonfirmasi dan ditautkan ke sumber yang bisa diverifikasi. Tidak ada yang dicantumkan sampai informasi itu tersedia.",
+    "exploreProjects": "Jelajahi proyek",
+    "viewExperience": "Lihat pengalaman"
+  },
+  "CertificateGallery": {
+    "openPreviewLabel": "Buka pratinjau {title}",
+    "previewUnavailable": "Pratinjau tidak tersedia",
+    "openPreview": "Buka pratinjau",
+    "viewCertificate": "Lihat sertifikat",
+    "verifyCredential": "Verifikasi kredensial",
+    "previous": "Sertifikat sebelumnya",
+    "next": "Sertifikat berikutnya",
+    "issued": "Diterbitkan {date}",
+    "credentialId": "ID Kredensial"
+  },
+  "CaseStudy": {
+    "notFoundTitle": "Proyek tidak ditemukan",
+    "notFoundDescription": "Proyek yang diminta tidak ditemukan.",
+    "allProjects": "Semua proyek",
+    "continueExploring": "Lanjut menjelajah",
+    "relatedProjects": "Proyek terkait",
+    "meta": {
+      "role": "Peran",
+      "period": "Periode",
+      "status": "Status",
+      "categories": "Kategori"
+    },
+    "stackLabel": "Teknologi yang digunakan {title}",
+    "challengeLabel": "Tantangan {index}",
+    "approach": "Pendekatan",
+    "currentStatus": "Status saat ini",
+    "plannedNote": "Kemampuan ini tercatat sebagai fitur potensial atau terencana. Belum terverifikasi sebagai fitur yang diimplementasikan, diuji, atau di-deploy.",
+    "stages": {
+      "planned": "Direncanakan",
+      "in-development": "Dalam pengembangan",
+      "completed": "Selesai"
+    },
+    "sections": {
+      "overview": {
+        "eyebrow": "Ringkasan Proyek",
+        "title": "Tentang proyek ini"
+      },
+      "problem": {
+        "eyebrow": "Masalah",
+        "title": "Masalah yang diselesaikan"
+      },
+      "motivation": {
+        "eyebrow": "Motivasi",
+        "title": "Motivasi dan tujuan"
+      },
+      "solution": {
+        "eyebrow": "Solusi yang Diusulkan",
+        "title": "Solusi yang diusulkan"
+      },
+      "features": {
+        "eyebrow": "Fitur Utama",
+        "title": "Kemampuan terverifikasi"
+      },
+      "plannedFeatures": {
+        "eyebrow": "Fitur Potensial",
+        "title": "Kemampuan terencana dan potensial"
+      },
+      "contributions": {
+        "eyebrow": "Peran Pribadi",
+        "title": "Kontribusi saya"
+      },
+      "stack": {
+        "eyebrow": "Tumpukan Teknologi",
+        "title": "Alat dan teknologi"
+      },
+      "architecture": {
+        "eyebrow": "Implementasi Teknis",
+        "title": "Arsitektur dan implementasi"
+      },
+      "challenges": {
+        "eyebrow": "Tantangan",
+        "title": "Tantangan dan keputusan"
+      },
+      "development": {
+        "eyebrow": "Proses Pengembangan",
+        "title": "Bagaimana proyek dikembangkan"
+      },
+      "results": {
+        "eyebrow": "Hasil & Status",
+        "title": "Posisi proyek saat ini"
+      },
+      "gallery": {
+        "eyebrow": "Dokumentasi Visual",
+        "title": "Tangkapan layar dan visual"
+      },
+      "links": {
+        "eyebrow": "Tautan Proyek",
+        "title": "Jelajahi hasilnya"
+      }
+    }
+  },
+  "NotFound": {
+    "metaTitle": "Halaman tidak ditemukan",
+    "metaDescription": "Halaman yang kamu cari tidak ditemukan.",
+    "eyebrow": "404 / Tidak Ditemukan",
+    "title": "Halaman ini tidak ditemukan.",
+    "description": "Alamatnya mungkin salah, atau halamannya belum dipublikasikan. Kamu bisa kembali ke beranda atau menjelajahi studi kasus proyek yang tersedia.",
+    "backHome": "Kembali ke beranda",
+    "viewProjects": "Lihat proyek"
+  },
+  "Toolkit": {
+    "title": "Perangkat teknologi",
+    "hint": "Geser secara horizontal, atau gunakan tombol panah kiri dan kanan, untuk menjelajahi perangkat teknologi."
+  }
+}

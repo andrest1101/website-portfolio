@@ -1,9 +1,11 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useState, type CSSProperties } from "react";
 
 import { ProjectCard } from "@/components/projects/project-card";
 import { Button } from "@/components/ui/button";
+import { categoryMessageKey } from "@/lib/categories";
 import { filterProjectsByCategory } from "@/lib/content";
 import type { Project, ProjectCategory } from "@/types/content";
 
@@ -20,17 +22,17 @@ type ProjectsExplorerProps = {
  * announced politely for assistive technology.
  */
 export function ProjectsExplorer({ projects, categories }: ProjectsExplorerProps) {
+  const t = useTranslations("ProjectsPage");
+  const tCategories = useTranslations("Categories");
   const [activeFilter, setActiveFilter] = useState<ProjectFilter>("all");
   const filtered = filterProjectsByCategory(projects, activeFilter);
 
-  const activeLabel = activeFilter === "all" ? "all categories" : activeFilter.toLowerCase();
-
-  const totalLabel = projects.length === 1 ? "project" : "projects";
-  const resultLabel = filtered.length === 1 ? "project" : "projects";
+  const activeLabel =
+    activeFilter === "all" ? t("all") : tCategories(categoryMessageKey(activeFilter));
 
   return (
     <div>
-      <div role="group" aria-label="Filter projects by category" className="flex flex-wrap gap-2">
+      <div role="group" aria-label={t("filterLabel")} className="flex flex-wrap gap-2">
         <Button
           type="button"
           size="sm"
@@ -39,7 +41,7 @@ export function ProjectsExplorer({ projects, categories }: ProjectsExplorerProps
           onClick={() => setActiveFilter("all")}
           className="rounded-full"
         >
-          All
+          {t("all")}
           <span aria-hidden="true" className="font-mono text-[0.6875rem] tracking-[0.06em]">
             {projects.length}
           </span>
@@ -59,7 +61,7 @@ export function ProjectsExplorer({ projects, categories }: ProjectsExplorerProps
               onClick={() => setActiveFilter(category)}
               className="rounded-full"
             >
-              {category}
+              {tCategories(categoryMessageKey(category))}
               <span aria-hidden="true" className="font-mono text-[0.6875rem] tracking-[0.06em]">
                 {count}
               </span>
@@ -71,11 +73,11 @@ export function ProjectsExplorer({ projects, categories }: ProjectsExplorerProps
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5">
         <p role="status" aria-live="polite" className="text-sm text-fg-muted">
           {activeFilter === "all"
-            ? `Showing all ${projects.length} ${totalLabel}.`
-            : `Showing ${filtered.length} ${resultLabel} in ${activeFilter}.`}
+            ? t("showingAll", { count: projects.length })
+            : t("showingFiltered", { count: filtered.length, category: activeLabel })}
         </p>
         <p className="font-mono text-[0.625rem] tracking-[0.12em] text-fg-muted uppercase">
-          {projects.length > 0 ? `${projects.length} ${totalLabel} total` : "No projects"}
+          {t("total", { count: projects.length })}
         </p>
       </div>
 
@@ -93,10 +95,9 @@ export function ProjectsExplorer({ projects, categories }: ProjectsExplorerProps
         </ul>
       ) : (
         <div className="card-enter mt-8 rounded-2xl border border-dashed border-border bg-surface p-8 text-center sm:p-10">
-          <h2 className="type-h3 text-fg">No projects in {activeLabel} yet.</h2>
+          <h2 className="type-h3 text-fg">{t("emptyTitle", { category: activeLabel })}</h2>
           <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-fg-muted">
-            This filter does not have any verified projects right now. Choose another category or
-            return to the complete collection.
+            {t("emptyDescription")}
           </p>
           <div className="mt-5 flex justify-center">
             <Button
@@ -105,7 +106,7 @@ export function ProjectsExplorer({ projects, categories }: ProjectsExplorerProps
               onClick={() => setActiveFilter("all")}
               className="rounded-full"
             >
-              Show all projects
+              {t("showAll")}
             </Button>
           </div>
         </div>

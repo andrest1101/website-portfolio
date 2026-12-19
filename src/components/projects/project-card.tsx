@@ -1,8 +1,10 @@
 import { ArrowRight } from "lucide-react";
-import Link from "next/link";
+import { useTranslations } from "next-intl";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { LocalizedLink } from "@/components/ui/localized-link";
+import { categoryMessageKey } from "@/lib/categories";
 import { getProjectIndex } from "@/lib/content";
 import { cn } from "@/lib/utils";
 import type { Project } from "@/types/content";
@@ -33,6 +35,8 @@ export function ProjectCard({
   className,
   headingLevel = "h3",
 }: ProjectCardProps) {
+  const t = useTranslations("ProjectCard");
+  const tCategories = useTranslations("Categories");
   const Heading = headingLevel;
   const isFlagship = variant === "flagship";
   const index = getProjectIndex(project.slug);
@@ -59,13 +63,13 @@ export function ProjectCard({
             : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
         }
         className="aspect-[16/9] border-b border-border"
-        actionLabel="Open case study"
+        actionLabel={t("openCaseStudy")}
       />
 
       <div className={cn("flex flex-1 flex-col", isFlagship ? "p-6 sm:p-8" : "p-5 sm:p-6")}>
         {showMetaRow ? (
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-            {showFeaturedLabel ? <Badge variant="accent">Featured</Badge> : null}
+            {showFeaturedLabel ? <Badge variant="accent">{t("featured")}</Badge> : null}
             {project.status ? <ProjectStatusLabel status={project.status} /> : null}
           </div>
         ) : null}
@@ -80,12 +84,12 @@ export function ProjectCard({
               : "text-xl leading-snug sm:text-[1.375rem]",
           )}
         >
-          <Link
+          <LocalizedLink
             href={`/projects/${project.slug}`}
             className="relative rounded-sm transition-colors duration-200 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-300 group-hover:after:scale-x-100 hover:text-accent-strong focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
           >
             {project.title}
-          </Link>
+          </LocalizedLink>
         </Heading>
 
         <p
@@ -99,8 +103,10 @@ export function ProjectCard({
 
         {showCategories && project.categories.length > 0 ? (
           <p className="mt-4 font-mono text-[0.6875rem] leading-relaxed tracking-[0.1em] text-fg-muted uppercase">
-            <span className="sr-only">Categories: </span>
-            {project.categories.join(" / ")}
+            <span className="sr-only">{t("categories")} </span>
+            {project.categories
+              .map((category) => tCategories(categoryMessageKey(category)))
+              .join(" / ")}
           </p>
         ) : null}
 
@@ -125,27 +131,27 @@ export function ProjectCard({
         <div className="mt-auto flex flex-wrap items-center justify-between gap-x-5 gap-y-2 pt-6">
           {isFlagship ? (
             <Button asChild className="rounded-full">
-              <Link
+              <LocalizedLink
                 href={`/projects/${project.slug}`}
-                aria-label={`View case study: ${project.title}`}
+                aria-label={t("viewCaseStudyLabel", { title: project.title })}
               >
-                View case study
+                {t("viewCaseStudy")}
                 <ArrowRight aria-hidden="true" strokeWidth={1.9} />
-              </Link>
+              </LocalizedLink>
             </Button>
           ) : (
-            <Link
+            <LocalizedLink
               href={`/projects/${project.slug}`}
-              aria-label={`Case study: ${project.title}`}
+              aria-label={t("caseStudyLabel", { title: project.title })}
               className="inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm font-medium text-fg transition-colors duration-200 hover:text-accent-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
             >
-              Case study
+              {t("caseStudy")}
               <ArrowRight
                 aria-hidden="true"
                 className="size-4 transition-transform duration-300 group-hover:translate-x-0.5"
                 strokeWidth={1.9}
               />
-            </Link>
+            </LocalizedLink>
           )}
           <ProjectLinks project={project} />
         </div>

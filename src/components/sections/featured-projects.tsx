@@ -1,16 +1,20 @@
 import { ArrowRight } from "lucide-react";
-import Link from "next/link";
+import { getLocale, getTranslations } from "next-intl/server";
 
 import { ProjectCard } from "@/components/projects/project-card";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { LocalizedLink } from "@/components/ui/localized-link";
+import { toLocale } from "@/i18n/routing";
 import { getAllProjects, getFeaturedProjects } from "@/lib/content";
 
-export function FeaturedProjects() {
-  const featured = getFeaturedProjects(3);
-  const totalProjects = getAllProjects().length;
+export async function FeaturedProjects() {
+  const locale = toLocale(await getLocale());
+  const t = await getTranslations("FeaturedProjects");
+  const featured = getFeaturedProjects(locale, 3);
+  const totalProjects = getAllProjects(locale).length;
   const flagship = featured.find((project) => project.cover !== undefined) ?? featured[0];
   const secondary = flagship ? featured.filter((project) => project.slug !== flagship.slug) : [];
 
@@ -19,10 +23,10 @@ export function FeaturedProjects() {
       <Reveal>
         <SectionHeading
           index="02"
-          eyebrow="Selected Work"
+          eyebrow={t("eyebrow")}
           titleId="projects-title"
-          title="Projects built to explore practical problems."
-          description="A closer look at projects across mobile development, AI, and assistive technology."
+          title={t("title")}
+          description={t("description")}
         />
       </Reveal>
 
@@ -32,7 +36,7 @@ export function FeaturedProjects() {
         </Reveal>
       ) : (
         <div className="mt-10 rounded-2xl border border-dashed border-border bg-surface p-8 text-center text-sm text-fg-muted">
-          Project case studies are being verified and will appear here once ready.
+          {t("empty")}
         </div>
       )}
 
@@ -50,10 +54,8 @@ export function FeaturedProjects() {
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6">
           <p className="text-sm text-fg-muted">
             {featured.length > 0
-              ? `Showing ${featured.length} featured ${
-                  featured.length === 1 ? "project" : "projects"
-                } from a collection of ${totalProjects}.`
-              : `Browse the full collection of ${totalProjects} projects.`}
+              ? t("showing", { count: featured.length, total: totalProjects })
+              : t("browseAll", { total: totalProjects })}
           </p>
           <Button
             asChild
@@ -61,14 +63,14 @@ export function FeaturedProjects() {
             data-magnetic=""
             data-magnetic-strength="0.18"
           >
-            <Link href="/projects">
-              View all projects
+            <LocalizedLink href="/projects">
+              {t("viewAll")}
               <ArrowRight
                 aria-hidden="true"
                 strokeWidth={1.9}
                 className="transition-transform duration-300 group-hover:translate-x-1"
               />
-            </Link>
+            </LocalizedLink>
           </Button>
         </div>
       </Reveal>

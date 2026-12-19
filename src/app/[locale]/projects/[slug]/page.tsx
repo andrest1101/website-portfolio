@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 
-import { ProjectCaseStudy } from "@/components/projects/project-case-study";
 import { PageTransition } from "@/components/layout/page-transition";
+import { ProjectCaseStudy } from "@/components/projects/project-case-study";
+import { routing, toLocale } from "@/i18n/routing";
 import { getAllProjects, getProjectBySlug, getRelatedProjects } from "@/lib/content";
 import { createPageMetadata } from "@/lib/metadata";
 
@@ -11,19 +13,24 @@ import { createPageMetadata } from "@/lib/metadata";
 export const instant = false;
 
 export function generateStaticParams() {
-  return getAllProjects().map((project) => ({ slug: project.slug }));
+  return routing.locales.flatMap((locale) =>
+    getAllProjects(locale).map((project) => ({ locale, slug: project.slug })),
+  );
 }
 
 export async function generateMetadata({
   params,
-}: PageProps<"/projects/[slug]">): Promise<Metadata> {
-  const { slug } = await params;
-  const project = getProjectBySlug(slug);
+}: PageProps<"/[locale]/projects/[slug]">): Promise<Metadata> {
+  const { locale, slug } = await params;
+  const current = toLocale(locale);
+  const project = getProjectBySlug(slug, current);
 
   if (!project) {
+    const t = await getTranslations({ locale: current, namespace: "CaseStudy" });
+
     return {
-      title: "Project not found",
-      description: "The requested project could not be found.",
+      title: t("notFoundTitle"),
+      description: t("notFoundDescription"),
       robots: { index: false, follow: false },
     };
   }
@@ -33,18 +40,20 @@ export async function generateMetadata({
     description: project.summary,
     path: `/projects/${project.slug}`,
     type: "article",
+    locale: current,
   });
 }
 
-export default async function ProjectPage({ params }: PageProps<"/projects/[slug]">) {
-  const { slug } = await params;
-  const project = getProjectBySlug(slug);
+export default async function ProjectPage({ params }: PageProps<"/[locale]/projects/[slug]">) {
+  const { locale, slug } = await params;
+  const current = toLocale(locale);
+  const project = getProjectBySlug(slug, current);
 
   if (!project) {
     notFound();
   }
 
-  const relatedProjects = getRelatedProjects(project.slug, 2);
+  const relatedProjects = getRelatedProjects(project.slug, current, 2);
 
   return (
     <PageTransition>

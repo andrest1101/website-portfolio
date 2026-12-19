@@ -1,21 +1,34 @@
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 
-import { ProjectsExplorer } from "@/components/projects/projects-explorer";
 import { PageTransition } from "@/components/layout/page-transition";
+import { ProjectsExplorer } from "@/components/projects/projects-explorer";
 import { Container } from "@/components/ui/container";
 import { Reveal } from "@/components/ui/reveal";
+import { toLocale } from "@/i18n/routing";
 import { getAllProjects, getProjectCategories } from "@/lib/content";
 import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = createPageMetadata({
-  title: "Projects",
-  description:
-    "Explore the complete collection of software, AI, mobile, and engineering projects by Andre Robert Silitonga.",
-  path: "/projects",
-});
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]/projects">): Promise<Metadata> {
+  const { locale } = await params;
+  const current = toLocale(locale);
+  const t = await getTranslations({ locale: current, namespace: "ProjectsPage" });
 
-export default function ProjectsPage() {
-  const projects = getAllProjects();
+  return createPageMetadata({
+    title: t("metaTitle"),
+    description: t("metaDescription"),
+    path: "/projects",
+    locale: current,
+  });
+}
+
+export default async function ProjectsPage({ params }: PageProps<"/[locale]/projects">) {
+  const { locale } = await params;
+  const current = toLocale(locale);
+  const t = await getTranslations("ProjectsPage");
+  const projects = getAllProjects(current);
   const categories = getProjectCategories(projects);
 
   return (
@@ -28,14 +41,9 @@ export default function ProjectsPage() {
           />
           <Container className="relative py-14 md:py-20">
             <div className="max-w-3xl">
-              <p className="eyebrow">Project Collection</p>
-              <h1 className="type-hero mt-4 sm:text-[clamp(2.75rem,6vw,4.5rem)]">
-                Projects built to explore practical problems.
-              </h1>
-              <p className="type-lead measure mt-5">
-                A complete view of the software, AI, mobile, and engineering projects I have been
-                developing. Filter by category to see how the work overlaps.
-              </p>
+              <p className="eyebrow">{t("eyebrow")}</p>
+              <h1 className="type-hero mt-4 sm:text-[clamp(2.75rem,6vw,4.5rem)]">{t("title")}</h1>
+              <p className="type-lead measure mt-5">{t("description")}</p>
             </div>
           </Container>
         </section>
@@ -45,14 +53,13 @@ export default function ProjectsPage() {
             <Reveal>
               <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
                 <div>
-                  <p className="eyebrow">Browse</p>
+                  <p className="eyebrow">{t("browse")}</p>
                   <h2 id="project-collection-title" className="type-h3 mt-2 text-fg">
-                    All projects
+                    {t("allProjects")}
                   </h2>
                 </div>
                 <p className="max-w-md text-sm leading-relaxed text-fg-muted">
-                  Only verified project details are published. Case studies expand as the remaining
-                  details are confirmed.
+                  {t("collectionNote")}
                 </p>
               </div>
 

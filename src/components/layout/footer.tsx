@@ -1,15 +1,18 @@
 import { ArrowUp, Download } from "lucide-react";
 import { cacheLife } from "next/cache";
-import Link from "next/link";
+import { LocalizedLink } from "@/components/ui/localized-link";
+import { getLocale, getTranslations } from "next-intl/server";
 
 import { Brand } from "@/components/layout/brand";
+import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { MotionToggle } from "@/components/layout/motion-toggle";
 import { Container } from "@/components/ui/container";
 import { SocialLinks } from "@/components/ui/social-links";
-import { profile } from "@content/profile";
+import { getContent } from "@content/index";
+import { toLocale } from "@/i18n/routing";
 import { getVerifiedCertificates, getVerifiedSocialLinks } from "@/lib/content";
 import { isCvAvailable } from "@/lib/cv";
-import { sectionNavItems } from "@/lib/navigation";
+import { navLabelKey, sectionNavItems } from "@/lib/navigation";
 
 const footerLinkClass =
   "group relative inline-flex min-h-11 items-center text-sm text-fg-muted transition-colors hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus rounded-md after:absolute after:inset-x-0 after:bottom-2 after:h-px after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-300 hover:after:scale-x-100";
@@ -21,8 +24,12 @@ async function getCopyrightYear(): Promise<number> {
 }
 
 export async function Footer() {
-  const socialLinks = getVerifiedSocialLinks();
-  const certificatesAvailable = getVerifiedCertificates().length > 0;
+  const locale = toLocale(await getLocale());
+  const t = await getTranslations("Footer");
+  const tNav = await getTranslations("Navigation");
+  const { profile } = getContent(locale);
+  const socialLinks = getVerifiedSocialLinks(locale);
+  const certificatesAvailable = getVerifiedCertificates(locale).length > 0;
   const cvAvailable = isCvAvailable();
   const sectionLinks = sectionNavItems.filter(
     (item) => !item.requiresCertificates || certificatesAvailable,
@@ -36,43 +43,43 @@ export async function Footer() {
           <div>
             <Brand />
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-fg-muted">
-              {profile.professionalTitle}. Based in {profile.location}.
+              {t("intro", { title: profile.professionalTitle, location: profile.location })}
             </p>
             {socialLinks.length > 0 ? <SocialLinks links={socialLinks} className="mt-5" /> : null}
           </div>
 
-          <nav aria-label="Footer sections">
-            <p className="eyebrow">Sections</p>
+          <nav aria-label={t("sections")}>
+            <p className="eyebrow">{t("sections")}</p>
             <ul className="mt-3 flex flex-col items-start">
               {sectionLinks.map((item) => (
                 <li key={item.id}>
-                  <Link href={item.href} className={footerLinkClass}>
-                    {item.label}
-                  </Link>
+                  <LocalizedLink href={item.href} className={footerLinkClass}>
+                    {tNav(navLabelKey(item.id))}
+                  </LocalizedLink>
                 </li>
               ))}
             </ul>
           </nav>
 
-          <nav aria-label="Footer pages">
-            <p className="eyebrow">Pages</p>
+          <nav aria-label={t("pages")}>
+            <p className="eyebrow">{t("pages")}</p>
             <ul className="mt-3 flex flex-col items-start">
               <li>
-                <Link href="/projects" className={footerLinkClass}>
-                  All projects
-                </Link>
+                <LocalizedLink href="/projects" className={footerLinkClass}>
+                  {t("allProjects")}
+                </LocalizedLink>
               </li>
               {certificatesAvailable ? (
                 <li>
-                  <Link href="/certificates" className={footerLinkClass}>
-                    Certificates
-                  </Link>
+                  <LocalizedLink href="/certificates" className={footerLinkClass}>
+                    {tNav("certificates")}
+                  </LocalizedLink>
                 </li>
               ) : null}
               {cvAvailable ? (
                 <li>
                   <a href="/cv" className={`${footerLinkClass} gap-2`} download>
-                    Download CV
+                    {t("downloadCv")}
                     <Download aria-hidden="true" className="size-4" strokeWidth={1.9} />
                   </a>
                 </li>
@@ -82,21 +89,20 @@ export async function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col gap-3 border-t border-border pt-6 text-sm text-fg-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © {year} {profile.fullName}. All rights reserved.
-          </p>
+          <p>{t("rights", { year, name: profile.fullName })}</p>
           <div className="flex flex-wrap items-center gap-3">
+            <LanguageSwitcher />
             <MotionToggle showLabel />
             <span className="font-mono text-xs tracking-[0.08em] uppercase">
               {profile.location}
             </span>
-            <Link
+            <LocalizedLink
               href="/#top"
               className="inline-flex min-h-11 items-center gap-2 rounded-lg text-sm font-medium text-fg transition-colors hover:text-accent-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
             >
-              Back to top
+              {t("backToTop")}
               <ArrowUp aria-hidden="true" className="size-4" strokeWidth={1.9} />
-            </Link>
+            </LocalizedLink>
           </div>
         </div>
       </Container>

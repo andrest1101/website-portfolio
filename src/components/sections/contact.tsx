@@ -1,13 +1,15 @@
 import { ArrowRight, Download, Info, Mail } from "lucide-react";
-import Link from "next/link";
+import { getLocale, getTranslations } from "next-intl/server";
 
-import { profile } from "@content/profile";
+import { getContent } from "@content/index";
 import { CopyEmailButton } from "@/components/sections/copy-email-button";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { SocialLinks } from "@/components/ui/social-links";
+import { LocalizedLink } from "@/components/ui/localized-link";
+import { toLocale } from "@/i18n/routing";
 import { getContactEmail, getVerifiedSocialLinks } from "@/lib/content";
 import { isCvAvailable } from "@/lib/cv";
 import { cn } from "@/lib/utils";
@@ -17,9 +19,12 @@ type ContactSectionProps = {
   index: string;
 };
 
-export function ContactSection({ index }: ContactSectionProps) {
+export async function ContactSection({ index }: ContactSectionProps) {
+  const locale = toLocale(await getLocale());
+  const t = await getTranslations("Contact");
+  const { profile } = getContent(locale);
   const email = getContactEmail(profile);
-  const socialLinks = getVerifiedSocialLinks();
+  const socialLinks = getVerifiedSocialLinks(locale);
   const cvAvailable = isCvAvailable();
   const hasProfileChannels = email !== undefined || socialLinks.length > 0;
   const hasAnyChannel = hasProfileChannels || cvAvailable;
@@ -29,10 +34,10 @@ export function ContactSection({ index }: ContactSectionProps) {
       <Reveal>
         <SectionHeading
           index={index}
-          eyebrow="Contact"
+          eyebrow={t("eyebrow")}
           titleId="contact-title"
-          title="Let's build something thoughtful together."
-          description="Have a project, a collaboration idea, or a question about my work? I would be glad to hear from you."
+          title={t("title")}
+          description={t("description")}
         />
       </Reveal>
 
@@ -53,7 +58,7 @@ export function ContactSection({ index }: ContactSectionProps) {
                   <div className="space-y-7">
                     {email ? (
                       <div>
-                        <p className="eyebrow">Email</p>
+                        <p className="eyebrow">{t("email")}</p>
                         <a
                           href={email.href}
                           className="mt-3 inline-flex items-start gap-3 self-start rounded-lg font-heading text-xl leading-snug font-semibold tracking-[-0.02em] break-all text-fg underline decoration-border decoration-1 underline-offset-[6px] transition-colors hover:text-accent-strong hover:decoration-accent-strong focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus sm:text-2xl"
@@ -71,7 +76,7 @@ export function ContactSection({ index }: ContactSectionProps) {
 
                     {socialLinks.length > 0 ? (
                       <div>
-                        <p className="eyebrow">Profiles</p>
+                        <p className="eyebrow">{t("profiles")}</p>
                         <SocialLinks links={socialLinks} className="mt-3" />
                       </div>
                     ) : null}
@@ -86,15 +91,13 @@ export function ContactSection({ index }: ContactSectionProps) {
                   )}
                 >
                   <div>
-                    <p className="eyebrow">CV</p>
+                    <p className="eyebrow">{t("cv")}</p>
                     {cvAvailable ? (
                       <p className="mt-2 text-sm leading-relaxed text-fg-muted">
-                        Prefer a concise summary of my background, projects, and education?
+                        {t("cvAvailable")}
                       </p>
                     ) : (
-                      <p className="mt-2 text-sm leading-relaxed text-fg-muted">
-                        The CV will be available for download here once the final PDF is verified.
-                      </p>
+                      <p className="mt-2 text-sm leading-relaxed text-fg-muted">{t("cvPending")}</p>
                     )}
                   </div>
                   {cvAvailable ? (
@@ -119,21 +122,19 @@ export function ContactSection({ index }: ContactSectionProps) {
                 </span>
                 <div>
                   <p className="font-heading text-base font-semibold text-fg">
-                    Direct contact details are not published yet.
+                    {t("unavailableTitle")}
                   </p>
                   <p className="mt-2 max-w-2xl text-sm leading-relaxed text-fg-muted">
-                    The professional email address, social profiles, and CV will appear here once
-                    they have been verified for publication. In the meantime, you can explore the
-                    project case studies.
+                    {t("unavailableDescription")}
                   </p>
                   <div className="mt-4">
-                    <Link
+                    <LocalizedLink
                       href="/projects"
                       className="inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm font-medium text-fg underline decoration-border underline-offset-4 transition-colors hover:text-accent-strong hover:decoration-accent-strong focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
                     >
-                      Browse projects
+                      {t("browseProjects")}
                       <ArrowRight aria-hidden="true" className="size-4" strokeWidth={1.9} />
-                    </Link>
+                    </LocalizedLink>
                   </div>
                 </div>
               </div>

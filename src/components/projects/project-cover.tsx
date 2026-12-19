@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { ViewTransition } from "react";
 
 import { cn } from "@/lib/utils";
@@ -28,6 +29,7 @@ export function ProjectCover({
   priority = false,
   actionLabel,
 }: ProjectCoverProps) {
+  const t = useTranslations("ProjectCover");
   const cover = project.cover;
   const number = String(index + 1).padStart(2, "0");
 
@@ -50,8 +52,8 @@ export function ProjectCover({
           >
             <div className="technical-grid absolute inset-0 [mask-image:linear-gradient(135deg,black,transparent_85%)] opacity-80" />
             <div className="relative flex items-center justify-between gap-4 font-mono text-[10px] tracking-[0.14em] text-fg-muted uppercase">
-              <span>Project / {number}</span>
-              <span>Screenshot pending</span>
+              <span>{t("project", { index: number })}</span>
+              <span>{t("pending")}</span>
             </div>
             <div className="relative flex items-end gap-4">
               <span

@@ -4,7 +4,7 @@ import path from "node:path";
 import { getCvFilePath } from "@/lib/cv";
 
 function cvNotFoundResponse(): Response {
-  return new Response("CV is not available yet.\n", {
+  return new Response("CV is not available yet. / CV belum tersedia.\n", {
     status: 404,
     headers: {
       "Content-Type": "text/plain; charset=utf-8",

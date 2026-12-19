@@ -1,10 +1,12 @@
 "use client";
 
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import Link from "next/link";
+import { LocalizedLink } from "@/components/ui/localized-link";
+import { useTranslations } from "next-intl";
 
-import { ThemeToggle } from "@/components/layout/theme-toggle";
+import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { MotionToggle } from "@/components/layout/motion-toggle";
+import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { buttonVariants } from "@/components/ui/button";
 import {
   Sheet,
@@ -14,6 +16,7 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
+import { navLabelKey } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
 import type { NavItem } from "@/lib/navigation";
 
@@ -31,6 +34,9 @@ type MobileNavProps = {
  * so the dialog primitive stays out of the initial page bundle.
  */
 export function MobileNav({ items, activeId, open, onOpenChange, onReturnFocus }: MobileNavProps) {
+  const t = useTranslations("Navigation");
+  const tMenu = useTranslations("MobileMenu");
+
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
@@ -43,14 +49,14 @@ export function MobileNav({ items, activeId, open, onOpenChange, onReturnFocus }
       >
         <SheetHeader className="border-b border-border px-6 py-5 pr-16 text-left">
           <SheetTitle className="font-heading text-lg font-semibold tracking-tight text-fg">
-            Menu
+            {tMenu("title")}
           </SheetTitle>
           <SheetDescription className="text-sm text-fg-muted">
-            Jump to a section or switch the color theme.
+            {tMenu("description")}
           </SheetDescription>
         </SheetHeader>
 
-        <nav aria-label="Mobile primary" className="flex-1 overflow-y-auto px-4 py-4">
+        <nav aria-label={t("mobilePrimary")} className="flex-1 overflow-y-auto px-4 py-4">
           <ul className="flex flex-col gap-1">
             {items.map((item) => {
               const isActive = activeId === item.id;
@@ -58,7 +64,7 @@ export function MobileNav({ items, activeId, open, onOpenChange, onReturnFocus }
               return (
                 <li key={item.id}>
                   <SheetClose asChild>
-                    <Link
+                    <LocalizedLink
                       href={item.href}
                       aria-current={isActive ? "location" : undefined}
                       className={cn(
@@ -76,14 +82,14 @@ export function MobileNav({ items, activeId, open, onOpenChange, onReturnFocus }
                             isActive ? "bg-accent" : "bg-border",
                           )}
                         />
-                        {item.label}
+                        {t(navLabelKey(item.id))}
                       </span>
                       <ArrowRight
                         aria-hidden="true"
                         className="size-4 text-fg-muted"
                         strokeWidth={1.9}
                       />
-                    </Link>
+                    </LocalizedLink>
                   </SheetClose>
                 </li>
               );
@@ -93,24 +99,28 @@ export function MobileNav({ items, activeId, open, onOpenChange, onReturnFocus }
 
         <div className="mt-auto flex flex-col gap-4 border-t border-border px-6 py-5">
           <div className="flex items-center justify-between gap-4">
-            <span className="eyebrow">Theme</span>
+            <span className="eyebrow">{tMenu("language")}</span>
+            <LanguageSwitcher variant="options" />
+          </div>
+          <div className="flex items-center justify-between gap-4">
+            <span className="eyebrow">{tMenu("theme")}</span>
             <ThemeToggle />
           </div>
           <div className="flex items-center justify-between gap-4">
-            <span className="eyebrow">Motion</span>
+            <span className="eyebrow">{tMenu("motion")}</span>
             <MotionToggle showLabel />
           </div>
           <SheetClose asChild>
-            <Link
+            <LocalizedLink
               href="/#contact"
               className={cn(
                 buttonVariants({ variant: "primary", size: "lg" }),
                 "w-full rounded-full",
               )}
             >
-              Let&apos;s talk
+              {t("letsTalk")}
               <ArrowUpRight aria-hidden="true" strokeWidth={1.9} />
-            </Link>
+            </LocalizedLink>
           </SheetClose>
         </div>
       </SheetContent>

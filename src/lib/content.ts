@@ -1,7 +1,6 @@
-import { certificates } from "@content/certificates";
-import { profile } from "@content/profile";
-import { projects } from "@content/projects";
-import { socialLinks } from "@content/socials";
+import { getContent } from "@content/index";
+
+import type { Locale } from "@/i18n/routing";
 import {
   PROJECT_CATEGORIES,
   type Certificate,
@@ -11,25 +10,25 @@ import {
   type SocialLink,
 } from "@/types/content";
 
-/** All published projects in content order. */
-export function getAllProjects(): readonly Project[] {
-  return projects;
+/** All published projects in content order for a locale. */
+export function getAllProjects(locale: Locale): readonly Project[] {
+  return getContent(locale).projects;
 }
 
 /** Featured projects, capped to keep the homepage focused. */
-export function getFeaturedProjects(limit = 3): Project[] {
-  return projects.filter((project) => project.featured).slice(0, limit);
+export function getFeaturedProjects(locale: Locale, limit = 3): Project[] {
+  return getContent(locale)
+    .projects.filter((project) => project.featured)
+    .slice(0, limit);
 }
 
 /** Look up a single project by its URL slug. */
-export function getProjectBySlug(slug: string): Project | undefined {
-  return projects.find((project) => project.slug === slug);
+export function getProjectBySlug(slug: string, locale: Locale): Project | undefined {
+  return getContent(locale).projects.find((project) => project.slug === slug);
 }
 
 /** Project categories that are actually used by published projects. */
-export function getProjectCategories(
-  projectList: readonly Project[] = projects,
-): ProjectCategory[] {
+export function getProjectCategories(projectList: readonly Project[]): ProjectCategory[] {
   const used = new Set<ProjectCategory>();
   for (const project of projectList) {
     for (const category of project.categories) {
@@ -53,14 +52,15 @@ export function filterProjectsByCategory(
 }
 
 /** Other projects to show at the end of a case study, preferring shared categories. */
-export function getRelatedProjects(slug: string, limit = 2): Project[] {
-  const current = getProjectBySlug(slug);
+export function getRelatedProjects(slug: string, locale: Locale, limit = 2): Project[] {
+  const content = getContent(locale);
+  const current = content.projects.find((project) => project.slug === slug);
 
   if (!current) {
     return [];
   }
 
-  return projects
+  return content.projects
     .filter((project) => project.slug !== slug)
     .map((project, index) => ({
       project,
@@ -105,12 +105,12 @@ export function getSafeSocialHref(link: SocialLink): string | undefined {
 }
 
 /** Verified social profiles with a valid href. */
-export function getVerifiedSocialLinks(): SocialLink[] {
-  return socialLinks.filter((link) => getSafeSocialHref(link) !== undefined);
+export function getVerifiedSocialLinks(locale: Locale): SocialLink[] {
+  return getContent(locale).socials.filter((link) => getSafeSocialHref(link) !== undefined);
 }
 
 /** Format a `YYYY-MM` or `YYYY-MM-DD` issue date without timezone drift. */
-export function formatCertificateDate(value: string): string {
+export function formatCertificateDate(value: string, locale: Locale): string {
   const match = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(value);
 
   if (!match) {
@@ -126,7 +126,7 @@ export function formatCertificateDate(value: string): string {
     return value;
   }
 
-  return new Intl.DateTimeFormat("en-US", {
+  return new Intl.DateTimeFormat(locale === "id" ? "id-ID" : "en-US", {
     month: "short",
     year: "numeric",
     timeZone: "UTC",
@@ -134,12 +134,12 @@ export function formatCertificateDate(value: string): string {
 }
 
 /** Verified certificates only. */
-export function getVerifiedCertificates(): Certificate[] {
-  return certificates;
+export function getVerifiedCertificates(locale: Locale): Certificate[] {
+  return getContent(locale).certificates;
 }
 
-export function hasVerifiedCertificates(): boolean {
-  return certificates.length > 0;
+export function hasVerifiedCertificates(locale: Locale): boolean {
+  return getContent(locale).certificates.length > 0;
 }
 
 export type ProjectLinkItem = {
@@ -148,17 +148,32 @@ export type ProjectLinkItem = {
   href: string;
 };
 
+export type ProjectLinkLabels = {
+  repository: string;
+  live: string;
+  demo: string;
+};
+
+const DEFAULT_PROJECT_LINK_LABELS: ProjectLinkLabels = {
+  repository: "Repository",
+  live: "Live demo",
+  demo: "Demo video",
+};
+
 /** Verified project links with safe, absolute destinations. */
-export function getProjectLinks(project: Project): ProjectLinkItem[] {
+export function getProjectLinks(
+  project: Project,
+  labels: ProjectLinkLabels = DEFAULT_PROJECT_LINK_LABELS,
+): ProjectLinkItem[] {
   const entries: Array<[ProjectLinkItem["kind"], string, string | undefined]> = [
-    ["repository", "Repository", project.links.repository],
+    ["repository", labels.repository, project.links.repository],
     ...(project.links.extra ?? []).map((link): [ProjectLinkItem["kind"], string, string] => [
       "repository",
       link.label,
       link.href,
     ]),
-    ["live", "Live demo", project.links.live],
-    ["demo", "Demo video", project.links.demo],
+    ["live", labels.live, project.links.live],
+    ["demo", labels.demo, project.links.demo],
   ];
 
   return entries.flatMap(([kind, label, value]) => {
@@ -169,7 +184,9 @@ export function getProjectLinks(project: Project): ProjectLinkItem[] {
 
 /** Zero-based position of a project in the published collection. */
 export function getProjectIndex(slug: string): number {
-  const index = projects.findIndex((project) => project.slug === slug);
+  // Project order is identical in every locale, so the English bundle is a
+  // stable source for indices without needing a locale at the call site.
+  const index = getContent("en").projects.findIndex((project) => project.slug === slug);
   return index === -1 ? 0 : index;
 }
 
@@ -179,7 +196,7 @@ export type ContactEmail = {
 };
 
 /** Publish the email only when a syntactically valid address is configured. */
-export function getContactEmail(profileData: Profile = profile): ContactEmail | undefined {
+export function getContactEmail(profileData: Profile): ContactEmail | undefined {
   const address = profileData.email?.trim();
 
   if (!address || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) {

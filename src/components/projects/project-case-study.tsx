@@ -1,6 +1,6 @@
 import { ArrowRight, Check, Info } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
+import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
 import { Badge } from "@/components/ui/badge";
@@ -8,19 +8,15 @@ import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { FlipText } from "@/components/ui/flip-text";
 import { Reveal } from "@/components/ui/reveal";
+import { LocalizedLink } from "@/components/ui/localized-link";
+import { categoryMessageKey } from "@/lib/categories";
 import { getProjectIndex, getProjectLinks } from "@/lib/content";
-import type { Project, ProjectStage } from "@/types/content";
+import type { Project } from "@/types/content";
 
 import { ProjectCard } from "./project-card";
 import { ProjectCover } from "./project-cover";
 import { ProjectLinks } from "./project-links";
 import { ProjectStatusLabel } from "./project-status";
-
-const stageLabels: Record<ProjectStage, string> = {
-  planned: "Planned",
-  "in-development": "In development",
-  completed: "Completed",
-};
 
 type StorySectionData = {
   id: string;
@@ -83,6 +79,8 @@ type ProjectCaseStudyProps = {
  * or potential capabilities are labelled separately from verified features.
  */
 export function ProjectCaseStudy({ project, relatedProjects }: ProjectCaseStudyProps) {
+  const t = useTranslations("CaseStudy");
+  const tCategories = useTranslations("Categories");
   const index = getProjectIndex(project.slug);
   const links = getProjectLinks(project);
   const status = project.status;
@@ -91,11 +89,16 @@ export function ProjectCaseStudy({ project, relatedProjects }: ProjectCaseStudyP
   const gallery = project.gallery ?? [];
   const results = project.results ?? [];
   const metaItems = [
-    project.role ? { label: "Role", value: project.role } : null,
-    project.period ? { label: "Period", value: project.period } : null,
-    status ? { label: "Status", value: status.label } : null,
+    project.role ? { label: t("meta.role"), value: project.role } : null,
+    project.period ? { label: t("meta.period"), value: project.period } : null,
+    status ? { label: t("meta.status"), value: status.label } : null,
     project.categories.length > 0
-      ? { label: "Categories", value: project.categories.join(" / ") }
+      ? {
+          label: t("meta.categories"),
+          value: project.categories
+            .map((category) => tCategories(categoryMessageKey(category)))
+            .join(" / "),
+        }
       : null,
   ].filter((item): item is { label: string; value: string } => item !== null);
 
@@ -104,8 +107,8 @@ export function ProjectCaseStudy({ project, relatedProjects }: ProjectCaseStudyP
   if (project.overview) {
     sections.push({
       id: "overview",
-      eyebrow: "Project Overview",
-      title: "What the project is",
+      eyebrow: t("sections.overview.eyebrow"),
+      title: t("sections.overview.title"),
       content: <p className="type-body measure text-fg">{project.overview}</p>,
     });
   }
@@ -113,8 +116,8 @@ export function ProjectCaseStudy({ project, relatedProjects }: ProjectCaseStudyP
   if (project.problem) {
     sections.push({
       id: "problem",
-      eyebrow: "Problem",
-      title: "The problem it addresses",
+      eyebrow: t("sections.problem.eyebrow"),
+      title: t("sections.problem.title"),
       content: <p className="type-body measure text-fg">{project.problem}</p>,
     });
   }
@@ -122,8 +125,8 @@ export function ProjectCaseStudy({ project, relatedProjects }: ProjectCaseStudyP
   if (project.motivation) {
     sections.push({
       id: "motivation",
-      eyebrow: "Motivation",
-      title: "Motivation and objectives",
+      eyebrow: t("sections.motivation.eyebrow"),
+      title: t("sections.motivation.title"),
       content: <p className="type-body measure text-fg">{project.motivation}</p>,
     });
   }
@@ -131,8 +134,8 @@ export function ProjectCaseStudy({ project, relatedProjects }: ProjectCaseStudyP
   if (project.solution) {
     sections.push({
       id: "solution",
-      eyebrow: "Proposed Solution",
-      title: "The proposed solution",
+      eyebrow: t("sections.solution.eyebrow"),
+      title: t("sections.solution.title"),
       content: <p className="type-body measure text-fg">{project.solution}</p>,
     });
   }
@@ -140,8 +143,8 @@ export function ProjectCaseStudy({ project, relatedProjects }: ProjectCaseStudyP
   if (features.length > 0) {
     sections.push({
       id: "features",
-      eyebrow: "Key Features",
-      title: "Verified capabilities",
+      eyebrow: t("sections.features.eyebrow"),
+      title: t("sections.features.title"),
       content: (
         <ul className="grid gap-3 sm:grid-cols-2">
           {features.map((feature) => (
@@ -165,8 +168,8 @@ export function ProjectCaseStudy({ project, relatedProjects }: ProjectCaseStudyP
   if (plannedFeatures.length > 0) {
     sections.push({
       id: "planned-features",
-      eyebrow: "Potential Features",
-      title: "Planned and potential capabilities",
+      eyebrow: t("sections.plannedFeatures.eyebrow"),
+      title: t("sections.plannedFeatures.title"),
       content: (
         <div className="rounded-2xl border border-dashed border-border bg-surface p-5 sm:p-6">
           <div className="flex gap-3">
@@ -175,10 +178,7 @@ export function ProjectCaseStudy({ project, relatedProjects }: ProjectCaseStudyP
               className="mt-0.5 size-4 shrink-0 text-accent-strong"
               strokeWidth={1.9}
             />
-            <p className="text-sm leading-relaxed text-fg-muted">
-              These capabilities are recorded as potential or planned features. They are not yet
-              verified as implemented, tested, or deployed.
-            </p>
+            <p className="text-sm leading-relaxed text-fg-muted">{t("plannedNote")}</p>
           </div>
           <ul className="mt-5 grid gap-2.5 sm:grid-cols-2">
             {plannedFeatures.map((feature) => (
@@ -199,8 +199,8 @@ export function ProjectCaseStudy({ project, relatedProjects }: ProjectCaseStudyP
   if (project.role || (project.contributions && project.contributions.length > 0)) {
     sections.push({
       id: "contributions",
-      eyebrow: "Personal Role",
-      title: "My contribution",
+      eyebrow: t("sections.contributions.eyebrow"),
+      title: t("sections.contributions.title"),
       content: (
         <div className="space-y-4">
           {project.role ? <p className="type-body measure text-fg">{project.role}</p> : null}
@@ -215,10 +215,10 @@ export function ProjectCaseStudy({ project, relatedProjects }: ProjectCaseStudyP
   if (project.stack.length > 0) {
     sections.push({
       id: "stack",
-      eyebrow: "Technology Stack",
-      title: "Tools and technologies",
+      eyebrow: t("sections.stack.eyebrow"),
+      title: t("sections.stack.title"),
       content: (
-        <ul aria-label={`${project.title} technology stack`} className="flex flex-wrap gap-2">
+        <ul aria-label={t("stackLabel", { title: project.title })} className="flex flex-wrap gap-2">
           {project.stack.map((technology) => (
             <li key={technology}>
               <Badge
@@ -237,8 +237,8 @@ export function ProjectCaseStudy({ project, relatedProjects }: ProjectCaseStudyP
   if (project.architecture) {
     sections.push({
       id: "architecture",
-      eyebrow: "Technical Implementation",
-      title: "Architecture and implementation",
+      eyebrow: t("sections.architecture.eyebrow"),
+      title: t("sections.architecture.title"),
       content: <p className="type-body measure text-fg">{project.architecture}</p>,
     });
   }
@@ -246,8 +246,8 @@ export function ProjectCaseStudy({ project, relatedProjects }: ProjectCaseStudyP
   if (project.challenges && project.challenges.length > 0) {
     sections.push({
       id: "challenges",
-      eyebrow: "Challenges",
-      title: "Challenges and decisions",
+      eyebrow: t("sections.challenges.eyebrow"),
+      title: t("sections.challenges.title"),
       content: (
         <ol className="space-y-5">
           {project.challenges.map((item, challengeIndex) => (
@@ -255,11 +255,13 @@ export function ProjectCaseStudy({ project, relatedProjects }: ProjectCaseStudyP
               key={`${item.challenge}-${challengeIndex}`}
               className="rounded-2xl border border-border bg-surface p-5 sm:p-6"
             >
-              <p className="eyebrow">Challenge {String(challengeIndex + 1).padStart(2, "0")}</p>
+              <p className="eyebrow">
+                {t("challengeLabel", { index: String(challengeIndex + 1).padStart(2, "0") })}
+              </p>
               <p className="mt-2 text-[0.9375rem] leading-relaxed text-fg sm:text-base">
                 {item.challenge}
               </p>
-              <p className="eyebrow mt-4">Approach</p>
+              <p className="eyebrow mt-4">{t("approach")}</p>
               <p className="mt-2 text-[0.9375rem] leading-relaxed text-fg-muted sm:text-base">
                 {item.solution}
               </p>
@@ -273,8 +275,8 @@ export function ProjectCaseStudy({ project, relatedProjects }: ProjectCaseStudyP
   if (project.developmentProcess && project.developmentProcess.length > 0) {
     sections.push({
       id: "development-process",
-      eyebrow: "Development Process",
-      title: "How it was developed",
+      eyebrow: t("sections.development.eyebrow"),
+      title: t("sections.development.title"),
       content: (
         <ol className="space-y-4">
           {project.developmentProcess.map((step, stepIndex) => (
@@ -293,16 +295,18 @@ export function ProjectCaseStudy({ project, relatedProjects }: ProjectCaseStudyP
   if (results.length > 0 || status) {
     sections.push({
       id: "results",
-      eyebrow: "Results & Status",
-      title: "Where the project stands",
+      eyebrow: t("sections.results.eyebrow"),
+      title: t("sections.results.title"),
       content: (
         <div className="space-y-4">
           {results.length > 0 ? <BulletList items={results} /> : null}
           {status ? (
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl border border-border bg-surface px-5 py-4">
-              <span className="eyebrow">Current status</span>
+              <span className="eyebrow">{t("currentStatus")}</span>
               <ProjectStatusLabel status={status} />
-              <span className="text-sm text-fg-muted sm:ml-auto">{stageLabels[status.stage]}</span>
+              <span className="text-sm text-fg-muted sm:ml-auto">
+                {t(`stages.${status.stage}`)}
+              </span>
             </div>
           ) : null}
         </div>
@@ -313,8 +317,8 @@ export function ProjectCaseStudy({ project, relatedProjects }: ProjectCaseStudyP
   if (gallery.length > 0) {
     sections.push({
       id: "gallery",
-      eyebrow: "Visual Documentation",
-      title: "Screenshots and visuals",
+      eyebrow: t("sections.gallery.eyebrow"),
+      title: t("sections.gallery.title"),
       content: (
         <ul className="grid gap-4 sm:grid-cols-2">
           {gallery.map((image) => (
@@ -341,8 +345,8 @@ export function ProjectCaseStudy({ project, relatedProjects }: ProjectCaseStudyP
   if (links.length > 0) {
     sections.push({
       id: "links",
-      eyebrow: "Project Links",
-      title: "Explore the work",
+      eyebrow: t("sections.links.eyebrow"),
+      title: t("sections.links.title"),
       content: <ProjectLinks project={project} />,
     });
   }
@@ -356,13 +360,13 @@ export function ProjectCaseStudy({ project, relatedProjects }: ProjectCaseStudyP
         />
 
         <Container className="relative py-8 md:py-12">
-          <Link
+          <LocalizedLink
             href="/projects"
             className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-fg-muted transition-colors duration-200 hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
           >
             <ArrowRight aria-hidden="true" className="size-4 rotate-180" strokeWidth={1.9} />
-            All projects
-          </Link>
+            {t("allProjects")}
+          </LocalizedLink>
 
           <div className="mt-6 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)] lg:items-center lg:gap-14">
             <div className="min-w-0">
@@ -452,19 +456,19 @@ export function ProjectCaseStudy({ project, relatedProjects }: ProjectCaseStudyP
           <Container>
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <p className="eyebrow">Continue exploring</p>
+                <p className="eyebrow">{t("continueExploring")}</p>
                 <h2
                   id="related-projects-title"
                   className="type-h2 mt-3 text-[clamp(1.75rem,3vw,2.25rem)]"
                 >
-                  <FlipText text="Related projects" stagger={20} />
+                  <FlipText text={t("relatedProjects")} stagger={20} />
                 </h2>
               </div>
               <Button asChild variant="secondary" className="rounded-full">
-                <Link href="/projects">
-                  All projects
+                <LocalizedLink href="/projects">
+                  {t("allProjects")}
                   <ArrowRight aria-hidden="true" strokeWidth={1.9} />
-                </Link>
+                </LocalizedLink>
               </Button>
             </div>
 

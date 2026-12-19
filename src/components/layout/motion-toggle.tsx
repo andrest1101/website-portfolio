@@ -1,6 +1,7 @@
 "use client";
 
 import { Waves } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useEffect, useReducer, useSyncExternalStore } from "react";
 
 import { getReducedMotionQuery, MOTION_EVENT, setMotionPreference } from "@/lib/motion";
@@ -28,6 +29,7 @@ export function MotionToggle({
   className?: string;
   showLabel?: boolean;
 }) {
+  const t = useTranslations("Motion");
   const mounted = useMounted();
   const [, forceUpdate] = useReducer((count: number) => count + 1, 0);
 
@@ -45,7 +47,7 @@ export function MotionToggle({
   }, []);
 
   const full = mounted && document.documentElement.dataset.motion === "full";
-  const label = full ? "Use system motion settings" : "Enable full motion";
+  const label = full ? t("useSystem") : t("enableFull");
 
   return (
     <button
@@ -61,7 +63,7 @@ export function MotionToggle({
       )}
     >
       <Waves aria-hidden="true" className="size-3.5" strokeWidth={1.9} />
-      {showLabel ? <span>Motion</span> : null}
+      {showLabel ? <span>{t("label")}</span> : null}
       <span
         aria-hidden="true"
         className={cn(

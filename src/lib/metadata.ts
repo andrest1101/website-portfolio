@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { localizedPath, type Locale } from "@/i18n/routing";
 import { absoluteUrl, siteConfig } from "@/lib/site";
 
 type PageMetadataInput = {
@@ -7,6 +8,7 @@ type PageMetadataInput = {
   description: string;
   /** Root-relative path used for canonical and Open Graph URLs. */
   path: string;
+  locale: Locale;
   /** Emit the title verbatim instead of applying the root title template. */
   absoluteTitle?: boolean;
   type?: "website" | "article";
@@ -16,19 +18,21 @@ export const socialImageAlt =
   "Andre Robert Silitonga — Mechatronics Engineering Student and Software Developer";
 
 /**
- * Builds complete per-page metadata: title, description, canonical URL, and
- * matching Open Graph / Twitter fields. Social images point at the generated
- * root opengraph-image route so every route keeps a preview card.
+ * Builds complete per-page metadata: title, description, canonical URL,
+ * language alternates, and matching Open Graph / Twitter fields. Social images
+ * point at the generated root opengraph-image route so every route keeps a
+ * preview card.
  */
 export function createPageMetadata({
   title,
   description,
   path,
+  locale,
   absoluteTitle = false,
   type = "website",
 }: PageMetadataInput): Metadata {
   const fullTitle = absoluteTitle ? title : `${title} — ${siteConfig.shortName}`;
-  const url = absoluteUrl(path);
+  const url = absoluteUrl(localizedPath(locale, path));
   const imageUrl = absoluteUrl("/opengraph-image");
 
   return {
@@ -40,10 +44,15 @@ export function createPageMetadata({
     },
     alternates: {
       canonical: url,
+      languages: {
+        en: absoluteUrl(path),
+        id: absoluteUrl(localizedPath("id", path)),
+        "x-default": absoluteUrl(path),
+      },
     },
     openGraph: {
       type,
-      locale: siteConfig.locale,
+      locale: locale === "id" ? "id_ID" : "en_US",
       siteName: siteConfig.name,
       url,
       title: fullTitle,

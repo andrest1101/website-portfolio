@@ -1,15 +1,18 @@
 "use client";
 
 import { ArrowUpRight, Menu } from "lucide-react";
-import Link from "next/link";
+import { LocalizedLink } from "@/components/ui/localized-link";
+import { useTranslations } from "next-intl";
 import { lazy, Suspense, useMemo, useRef, useState } from "react";
 
 import { Brand } from "@/components/layout/brand";
+import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { useActiveSection } from "@/hooks/use-active-section";
 import { useScrolled } from "@/hooks/use-scrolled";
+import { navLabelKey } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
 import type { NavItem } from "@/lib/navigation";
 
@@ -22,6 +25,7 @@ type SiteHeaderProps = {
 };
 
 export function SiteHeader({ items }: SiteHeaderProps) {
+  const t = useTranslations("Navigation");
   const [menuOpen, setMenuOpen] = useState(false);
   const [menuLoaded, setMenuLoaded] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -55,25 +59,25 @@ export function SiteHeader({ items }: SiteHeaderProps) {
 
               return (
                 <li key={item.id}>
-                  <Link
+                  <LocalizedLink
                     href={item.href}
                     aria-current={isActive ? "location" : undefined}
                     className={cn(
-                      "group relative inline-flex h-11 items-center rounded-lg px-3 text-sm transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+                      "group relative inline-flex h-11 items-center rounded-lg px-2 text-sm transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus xl:px-3",
                       isActive
                         ? "font-medium text-fg"
                         : "text-fg-muted hover:bg-surface-2/70 hover:text-fg",
                     )}
                   >
-                    {item.label}
+                    {t(navLabelKey(item.id))}
                     <span
                       aria-hidden="true"
                       className={cn(
-                        "absolute inset-x-3 bottom-1.5 h-px origin-left bg-accent transition-transform duration-300 group-hover:scale-x-100",
+                        "absolute inset-x-2 bottom-1.5 h-px origin-left bg-accent transition-transform duration-300 group-hover:scale-x-100 xl:inset-x-3",
                         isActive ? "scale-x-100" : "scale-x-0",
                       )}
                     />
-                  </Link>
+                  </LocalizedLink>
                 </li>
               );
             })}
@@ -81,6 +85,7 @@ export function SiteHeader({ items }: SiteHeaderProps) {
         </nav>
 
         <div className="hidden items-center gap-2 lg:flex">
+          <LanguageSwitcher />
           <ThemeToggle />
           <Button
             asChild
@@ -89,10 +94,10 @@ export function SiteHeader({ items }: SiteHeaderProps) {
             data-magnetic=""
             data-magnetic-strength="0.16"
           >
-            <Link href="/#contact">
-              Let&apos;s talk
+            <LocalizedLink href="/#contact">
+              {t("letsTalk")}
               <ArrowUpRight aria-hidden="true" strokeWidth={1.9} />
-            </Link>
+            </LocalizedLink>
           </Button>
         </div>
 
@@ -102,7 +107,7 @@ export function SiteHeader({ items }: SiteHeaderProps) {
             type="button"
             variant="ghost"
             size="icon"
-            aria-label="Open navigation menu"
+            aria-label={t("openMenu")}
             aria-haspopup="dialog"
             aria-expanded={menuOpen}
             onClick={openMenu}

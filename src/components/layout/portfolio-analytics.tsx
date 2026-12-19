@@ -1,7 +1,4 @@
-"use client";
-
-import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
+import dynamic from "next/dynamic";
 
 /**
  * Analytics is opt-in so development, preview, and local production builds
@@ -10,15 +7,14 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
  */
 const analyticsEnabled = process.env.NEXT_PUBLIC_ENABLE_ANALYTICS === "true";
 
+const AnalyticsScripts = dynamic(() =>
+  import("./analytics-scripts").then((mod) => ({ default: mod.AnalyticsScripts })),
+);
+
 export function PortfolioAnalytics() {
   if (!analyticsEnabled) {
     return null;
   }
 
-  return (
-    <>
-      <Analytics />
-      <SpeedInsights />
-    </>
-  );
+  return <AnalyticsScripts />;
 }

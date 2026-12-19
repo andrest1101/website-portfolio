@@ -1,33 +1,45 @@
+import createMiddleware from "next-intl/middleware";
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-import { projects } from "@content/projects";
+import { routing } from "@/i18n/routing";
+import { projects } from "@content/en/projects";
 
+const handleI18nRouting = createMiddleware(routing);
 const projectSlugs = new Set(projects.map((project) => project.slug));
 
 /**
- * Unknown project slugs are rewritten to the app's not-found route before
- * rendering starts. With Cache Components, `notFound()` inside a request-time
- * dynamic page streams after the static shell and keeps a soft `200` status;
- * rejecting unknown slugs here preserves a real `404` for crawlers and clients.
+ * Locale routing plus the existing unknown-project guard.
+ *
+ * Unknown project slugs are rewritten to the locale's not-found route before
+ * rendering starts. With Cache Components, `notFound()` inside a
+ * request-time dynamic page streams after the static shell and keeps a soft
+ * `200` status; rejecting unknown slugs here preserves a real `404`.
  */
 export function proxy(request: NextRequest) {
-  const slug = request.nextUrl.pathname.slice("/projects/".length);
+  const { pathname } = request.nextUrl;
+  const hasIdPrefix = pathname === "/id" || pathname.startsWith("/id/");
+  const locale = hasIdPrefix ? "id" : "en";
+  const withoutLocale = hasIdPrefix ? pathname.slice("/id".length) || "/" : pathname;
+  const match = withoutLocale.match(/^\/projects\/([^/]+)\/?$/);
 
-  let decodedSlug = slug;
-  try {
-    decodedSlug = decodeURIComponent(slug);
-  } catch {
-    // Malformed escapes can never match a published slug.
+  if (match) {
+    let decodedSlug = match[1];
+
+    try {
+      decodedSlug = decodeURIComponent(match[1]);
+    } catch {
+      // Malformed escapes can never match a published slug.
+    }
+
+    if (!projectSlugs.has(decodedSlug)) {
+      return NextResponse.rewrite(new URL(`/${locale}/_not-found`, request.url));
+    }
   }
 
-  if (projectSlugs.has(decodedSlug)) {
-    return NextResponse.next();
-  }
-
-  return NextResponse.rewrite(new URL("/_not-found", request.url));
+  return handleI18nRouting(request);
 }
 
 export const config = {
-  matcher: "/projects/:slug",
+  matcher: ["/((?!api|trpc|_next|_vercel|cv|.*\\..*).*)"],
 };
