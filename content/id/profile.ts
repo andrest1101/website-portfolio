@@ -33,7 +33,7 @@ export const profile: Profile = {
     src: "/images/profile/andre-about.jpg",
     alt: "Andre Robert Silitonga mengenakan kaus putih menoleh ke samping di tepi pantai",
     width: 1920,
-    height: 2560,
+    height: 1532,
   },
   bio: [
     "Saya mahasiswa Teknik Mekatronika di Politeknik Negeri Batam dengan minat besar pada pengembangan perangkat lunak, kecerdasan buatan, dan produk digital.",

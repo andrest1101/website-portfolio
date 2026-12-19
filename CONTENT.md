@@ -23,7 +23,7 @@
     - **Program:** D4 Teknik Mekatronika
     - **Availability:** Open to internship, freelance, and full-time opportunities
     - **Professional email:** andresilitonga1101@gmail.com
-    - **Profile photograph:** `public/images/profile/andre-portrait.webp` (base cutout) with `public/images/profile/andre-dragon.webp` as the hero lens overlay; `public/images/profile/andre-about.jpg` (1920×2560) for the About card
+    - **Profile photograph:** `public/images/profile/andre-portrait.webp` (base cutout) with `public/images/profile/andre-dragon.webp` as the hero lens overlay; `public/images/profile/andre-about.jpg` (1920×1532) for the About card
     - **CV:** `public/cv/andre-cv.pdf` (not yet provided)
 
     ### Short Bio
