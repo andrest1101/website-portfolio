@@ -3,7 +3,6 @@ import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
 
 import { profile } from "@content/profile";
 import { Footer } from "@/components/layout/footer";
-import { MotionProvider } from "@/components/layout/motion-provider";
 import { Navbar } from "@/components/layout/navbar";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { siteConfig } from "@/lib/site";
@@ -90,14 +89,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-svh flex-col bg-bg text-fg antialiased">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: personJsonLd }} />
         <ThemeProvider>
-          <MotionProvider>
-            <a href="#main-content" className="skip-link">
-              Skip to main content
-            </a>
-            <Navbar />
-            {children}
-            <Footer />
-          </MotionProvider>
+          <a href="#main-content" className="skip-link">
+            Skip to main content
+          </a>
+          <Navbar />
+          {children}
+          <Footer />
         </ThemeProvider>
       </body>
     </html>

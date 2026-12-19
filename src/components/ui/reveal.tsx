@@ -1,6 +1,5 @@
 "use client";
 
-import { animate, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
 import { useEffect, useRef } from "react";
 
@@ -17,20 +16,17 @@ type RevealProps = {
  *
  * Content is visible by default in the server-rendered HTML. Only elements
  * below the viewport are temporarily hidden after hydration, when JavaScript
- * is available and the visitor has not requested reduced motion.
+ * is available and the visitor has not requested reduced motion. The motion
+ * library is loaded on demand the first time a below-fold element enters the
+ * viewport so it stays out of the initial page bundle.
  */
 export function Reveal({ children, className, delay = 0 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
     const element = ref.current;
 
-    if (!element || shouldReduceMotion) {
-      return;
-    }
-
-    if (!("IntersectionObserver" in window)) {
+    if (!element || !("IntersectionObserver" in window)) {
       return;
     }
 
@@ -49,7 +45,14 @@ export function Reveal({ children, className, delay = 0 }: RevealProps) {
     element.style.opacity = "0";
     element.style.transform = "translateY(14px)";
 
-    let controls: ReturnType<typeof animate> | undefined;
+    let disposed = false;
+    let controls: { stop: () => void } | undefined;
+
+    const restore = () => {
+      element.style.opacity = "";
+      element.style.transform = "";
+    };
+
     const observer = new IntersectionObserver(
       (entries) => {
         const entry = entries[0];
@@ -59,25 +62,31 @@ export function Reveal({ children, className, delay = 0 }: RevealProps) {
         }
 
         observer.disconnect();
-        controls = animate(
-          element,
-          { opacity: [0, 1], transform: ["translateY(14px)", "translateY(0px)"] },
-          {
-            duration: 0.55,
-            delay: delay / 1000,
-            ease: [0.22, 1, 0.36, 1],
-          },
-        );
 
-        void controls.finished
-          .then(() => {
-            element.style.opacity = "";
-            element.style.transform = "";
-          })
-          .catch(() => {
-            element.style.opacity = "";
-            element.style.transform = "";
-          });
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          restore();
+          return;
+        }
+
+        void import("motion/react").then(({ animate }) => {
+          if (disposed) {
+            restore();
+            return;
+          }
+
+          const animation = animate(
+            element,
+            { opacity: [0, 1], transform: ["translateY(14px)", "translateY(0px)"] },
+            {
+              duration: 0.55,
+              delay: delay / 1000,
+              ease: [0.22, 1, 0.36, 1],
+            },
+          );
+
+          controls = animation;
+          void animation.finished.then(restore).catch(restore);
+        });
       },
       { rootMargin: "0px 0px -6% 0px", threshold: 0.08 },
     );
@@ -85,12 +94,12 @@ export function Reveal({ children, className, delay = 0 }: RevealProps) {
     observer.observe(element);
 
     return () => {
+      disposed = true;
       observer.disconnect();
       controls?.stop();
-      element.style.opacity = "";
-      element.style.transform = "";
+      restore();
     };
-  }, [delay, shouldReduceMotion]);
+  }, [delay]);
 
   return (
     <div ref={ref} className={cn(className)} data-reveal="">
