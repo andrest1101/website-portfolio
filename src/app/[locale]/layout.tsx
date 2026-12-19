@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
-import Script from "next/script";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -10,14 +9,13 @@ import { Footer } from "@/components/layout/footer";
 import { MotionController } from "@/components/layout/motion-controller";
 import { Navbar } from "@/components/layout/navbar";
 import { PortfolioAnalytics } from "@/components/layout/portfolio-analytics";
+import { PreferencesScript } from "@/components/layout/preferences-script";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { HashScroll } from "@/components/ui/hash-scroll";
 import { localizedPath, routing, toLocale, type Locale } from "@/i18n/routing";
 import { pickClientMessages } from "@/i18n/client-messages";
 import { getVerifiedSocialLinks } from "@/lib/content";
-import { motionInitScript } from "@/lib/motion";
 import { absoluteUrl, siteConfig } from "@/lib/site";
-import { themeInitScript } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
 import "../globals.css";
@@ -124,16 +122,13 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   return (
     <html
       lang={current}
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={cn("font-sans", geistSans.variable, geistMono.variable, spaceGrotesk.variable)}
     >
       <body className="flex min-h-svh flex-col bg-bg text-fg antialiased">
-        <Script id="preferences-init" strategy="beforeInteractive">
-          {`${themeInitScript}${motionInitScript}`}
-        </Script>
-        <Script id="person-jsonld" type="application/ld+json" strategy="beforeInteractive">
-          {personJsonLd}
-        </Script>
+        <PreferencesScript />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: personJsonLd }} />
         <NextIntlClientProvider messages={messages}>
           <ThemeProvider>
             <MotionController />

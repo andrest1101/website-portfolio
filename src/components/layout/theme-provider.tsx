@@ -9,6 +9,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { usePathname } from "next/navigation";
 
 import { THEME_STORAGE_KEY } from "@/lib/theme";
 
@@ -55,6 +56,13 @@ function readStoredTheme(): Theme {
  */
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<Theme>(readStoredTheme);
+  const pathname = usePathname();
+
+  // The [locale] root layout remounts on language switches and React wipes
+  // attributes it does not own, so reapply the stored theme after navigation.
+  useEffect(() => {
+    applyTheme(readStoredTheme());
+  }, [pathname]);
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-color-scheme: dark)");

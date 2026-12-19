@@ -66,6 +66,7 @@ These items stay unchecked below and are never fabricated in the UI:
 - Language switcher in the header, mobile menu, and footer preserves the current path and hash. Internal links use `LocalizedLink` so Indonesian pages never point back to English routes.
 - Metadata is localized per page: canonical per locale, `hreflang` en/id/x-default, two-language sitemap, localized JSON-LD and certificate dates.
 - Indonesian translations were drafted by the agent and **await owner review** for technical terminology and nuance.
+- The pre-paint preferences script now lives in `public/preferences-init.js`; its client copy is rendered as an inert data block so React no longer warns about a script tag during locale switches. Theme and motion attributes are re-applied after the `[locale]` root layout remounts.
 - Verified in both locales: all routes, axe (0 violations), keyboard, no-JS visibility, overflow 360–1440, hydration stress test, and Lighthouse (desktop 100, mobile 94–96).
 
 ### Verification commands run
