@@ -18,10 +18,16 @@ export const profile: Profile = {
   availability: "Terbuka untuk magang, freelance, dan peluang full-time",
   email: "andresilitonga1101@gmail.com",
   photo: {
-    src: "/images/profile/andre.jpeg",
-    alt: "Potret Andre Robert Silitonga dalam setelan jas hitam dan dasi bergaris di lorong dalam ruangan",
-    width: 842,
-    height: 1070,
+    src: "/images/profile/andre-portrait.webp",
+    alt: "Potret Andre Robert Silitonga dalam setelan jas hitam dan dasi bergaris",
+    width: 1400,
+    height: 1869,
+  },
+  photoOverlay: {
+    src: "/images/profile/andre-dragon.webp",
+    alt: "",
+    width: 1400,
+    height: 1869,
   },
   bio: [
     "Saya mahasiswa Teknik Mekatronika di Politeknik Negeri Batam dengan minat besar pada pengembangan perangkat lunak, kecerdasan buatan, dan produk digital.",

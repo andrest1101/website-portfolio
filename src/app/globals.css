@@ -561,6 +561,60 @@
   will-change: transform;
 }
 
+/* Themed stage behind the transparent portrait cutouts */
+.portrait-stage {
+  background:
+    radial-gradient(
+      circle at 50% 18%,
+      color-mix(in oklab, var(--accent) 15%, transparent),
+      transparent 55%
+    ),
+    linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
+}
+
+.portrait-glow {
+  background: radial-gradient(
+    circle,
+    color-mix(in oklab, var(--accent) 24%, transparent) 0%,
+    transparent 68%
+  );
+  opacity: 0.7;
+}
+
+/* Feathered radial lens over the dragon cutout */
+.portrait-lens {
+  --x: 50%;
+  --y: 38%;
+  --r: 0px;
+  -webkit-mask-image: radial-gradient(
+    circle var(--r) at var(--x) var(--y),
+    #000 65%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 65%, transparent 100%);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+
+.portrait-lens.is-full {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+@supports not (mask-image: radial-gradient(#000, transparent)) {
+  .portrait-lens {
+    -webkit-mask-image: none;
+    mask-image: none;
+    clip-path: circle(var(--r) at var(--x) var(--y));
+  }
+
+  .portrait-lens.is-full {
+    clip-path: none;
+  }
+}
+
 @keyframes pill-shimmer {
   0%,
   55% {

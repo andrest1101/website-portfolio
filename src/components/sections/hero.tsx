@@ -1,5 +1,4 @@
 import { ArrowRight, ArrowUpRight, MapPin, Plus, Sparkles } from "lucide-react";
-import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { CSSProperties } from "react";
 
@@ -11,6 +10,8 @@ import { Typewriter } from "@/components/ui/typewriter";
 import { LocalizedLink } from "@/components/ui/localized-link";
 import { toLocale } from "@/i18n/routing";
 import { getAllProjects, getVerifiedCertificates, getVerifiedSocialLinks } from "@/lib/content";
+
+import { PortraitLens } from "./portrait-lens";
 
 function motionDelay(delay: number): CSSProperties {
   return { animationDelay: `${delay}ms` };
@@ -286,18 +287,11 @@ export async function Hero() {
                 className="hero-frame-in relative aspect-[4/5] overflow-hidden rounded-[28px] border border-border bg-surface-2"
                 style={motionDelay(120)}
               >
-                <Image
-                  src={photo.src}
-                  alt={photo.alt}
-                  fill
-                  priority
+                <PortraitLens
+                  base={photo}
+                  overlay={profile.photoOverlay}
                   sizes="(min-width: 1024px) 28rem, (min-width: 640px) 26rem, 88vw"
-                  style={depth(6, 4, 1.04)}
-                  className="hero-depth object-cover object-[center_28%]"
-                />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"
+                  labels={{ showDragon: t("showDragon"), showPortrait: t("showPortrait") }}
                 />
               </div>
 

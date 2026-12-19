@@ -95,6 +95,8 @@ export type Profile = {
   availability?: string;
   email?: string;
   photo?: ProfileImage;
+  /** Decorative second layer revealed by the hero portrait lens. */
+  photoOverlay?: ProfileImage;
   bio: string[];
   extendedBio?: string[];
   currentFocus: string[];

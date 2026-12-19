@@ -68,6 +68,8 @@
     "location": "Lokasi",
     "institution": "Institusi",
     "program": "Program",
+    "showDragon": "Tampilkan naga",
+    "showPortrait": "Tampilkan potret",
     "focusPhrases": [
       "Pengembangan perangkat lunak",
       "Aplikasi mobile & web",

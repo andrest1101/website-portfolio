@@ -18,10 +18,16 @@ export const profile: Profile = {
   availability: "Open to internship, freelance, and full-time opportunities",
   email: "andresilitonga1101@gmail.com",
   photo: {
-    src: "/images/profile/andre.jpeg",
-    alt: "Portrait of Andre Robert Silitonga in a black suit and striped tie in an indoor hallway",
-    width: 842,
-    height: 1070,
+    src: "/images/profile/andre-portrait.webp",
+    alt: "Portrait of Andre Robert Silitonga wearing a black suit and striped tie",
+    width: 1400,
+    height: 1869,
+  },
+  photoOverlay: {
+    src: "/images/profile/andre-dragon.webp",
+    alt: "",
+    width: 1400,
+    height: 1869,
   },
   bio: [
     "I am a Mechatronics Engineering student at Politeknik Negeri Batam with a strong interest in software development, artificial intelligence, and digital products.",

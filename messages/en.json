@@ -68,6 +68,8 @@
     "location": "Location",
     "institution": "Institution",
     "program": "Program",
+    "showDragon": "Show dragon",
+    "showPortrait": "Show portrait",
     "focusPhrases": [
       "Software development",
       "Mobile & web applications",

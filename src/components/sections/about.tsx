@@ -90,19 +90,23 @@ export async function AboutSection() {
             className="group relative h-full overflow-hidden rounded-3xl border border-border bg-surface"
           >
             {profile.photo ? (
-              <div className="sheen relative aspect-[16/10] overflow-hidden border-b border-border bg-surface-2">
-                <div className="scroll-parallax absolute inset-0">
-                  <Image
-                    src={profile.photo.src}
-                    alt={profile.photo.alt}
-                    fill
-                    sizes="(min-width: 1024px) 40vw, 100vw"
-                    className="object-cover object-[center_22%] transition-transform duration-700 ease-out group-hover:scale-[1.06]"
-                  />
-                </div>
+              <div className="sheen portrait-stage relative aspect-[16/10] overflow-hidden border-b border-border">
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent"
+                  className="technical-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black,transparent_78%)] opacity-25"
+                />
+                <div
+                  aria-hidden="true"
+                  className="portrait-glow absolute top-[38%] left-1/2 size-[72%] -translate-x-1/2 -translate-y-1/2 rounded-full"
+                />
+                <Image
+                  src={profile.photo.src}
+                  alt={profile.photo.alt}
+                  fill
+                  loading="lazy"
+                  sizes="(min-width: 1024px) 40vw, 100vw"
+                  quality={90}
+                  className="object-cover object-[center_12%] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 />
                 {profile.availability ? (
                   <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full border border-border bg-bg/90 px-3 py-1.5 font-mono text-[0.5625rem] leading-none tracking-[0.1em] text-fg uppercase backdrop-blur">
