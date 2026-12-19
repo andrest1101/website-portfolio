@@ -20,7 +20,7 @@ Use the latest stable compatible package versions at installation time. Do not r
 | Animation       | Motion (`motion/react`) | UI interactions and subtle animations          |
 | Icons           | lucide-react            | Consistent iconography                         |
 | UI Primitives   | shadcn/ui               | Accessible Dialog, Sheet, and other primitives |
-| Theme           | next-themes             | Light, dark, and system theme                  |
+| Theme           | Custom ThemeProvider    | Light, dark, and system theme with a no-flash init script |
 | Fonts           | next/font               | Optimized font loading                         |
 | Package Manager | pnpm                    | Dependency management                          |
 | Hosting         | Vercel                  | Deployment and preview environments            |
@@ -440,7 +440,7 @@ pnpm dlx shadcn@latest add dialog sheet
 # 6. Add remaining approved dependencies
 #    Check package.json first: shadcn init already installs lucide-react,
 #    radix-ui, class-variance-authority, cn, tw-animate-css, and the shadcn CLI.
-pnpm add motion next-themes
+pnpm add motion
 pnpm add -D prettier prettier-plugin-tailwindcss
 ```
 
@@ -455,7 +455,7 @@ Notes:
 Before installation:
 
 1. Verify current Node.js LTS compatibility (verified on Node 24.19.0).
-2. Verify package versions (verified latest compatible versions: Next.js 16.5.3, React 19.3.1, Tailwind CSS 4.3.5, motion 15.0.3, next-themes 0.4.6, shadcn CLI 4.24.1, pnpm 12.30.1 as of 2026-12-18).
+2. Verify package versions (verified latest compatible versions: Next.js 16.5.3, React 19.3.1, Tailwind CSS 4.3.5, motion 15.0.3, shadcn CLI 4.24.1, pnpm 12.30.1 as of 2026-12-18).
 3. Verify the current shadcn initialization workflow.
 4. Confirm Tailwind CSS v4 is installed.
 5. Avoid mixing old and new configuration patterns.

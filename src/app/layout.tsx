@@ -9,6 +9,7 @@ import { PortfolioAnalytics } from "@/components/layout/portfolio-analytics";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { getVerifiedSocialLinks } from "@/lib/content";
 import { absoluteUrl, siteConfig } from "@/lib/site";
+import { themeInitScript } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
 import "./globals.css";
@@ -95,6 +96,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={cn("font-sans", geistSans.variable, geistMono.variable, spaceGrotesk.variable)}
     >
       <body className="flex min-h-svh flex-col bg-bg text-fg antialiased">
+        <script id="theme-init" dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: personJsonLd }} />
         <ThemeProvider>
           <MotionController />

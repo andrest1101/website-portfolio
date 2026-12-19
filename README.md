@@ -11,7 +11,7 @@ The project is a statically rendered Next.js App Router site with typed TypeScri
 - Tailwind CSS v4 (CSS-first configuration, Turbopack loader)
 - shadcn/ui (Radix base) for accessible primitives
 - Motion for React for subtle interactions
-- next-themes for light, dark, and system themes
+- A small custom theme provider for light, dark, and system themes
 - lucide-react for icons
 - pnpm 12
 

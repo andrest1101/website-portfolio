@@ -1,7 +1,7 @@
 "use client";
 
 import { Monitor, Moon, Sun } from "lucide-react";
-import { useTheme } from "next-themes";
+import { useTheme, type Theme } from "@/components/layout/theme-provider";
 import { useSyncExternalStore, type MouseEvent } from "react";
 import { flushSync } from "react-dom";
 
@@ -31,7 +31,7 @@ export function ThemeToggle({ className }: { className?: string }) {
   const { theme, setTheme } = useTheme();
   const mounted = useHydrated();
 
-  function handleThemeChange(value: string, event: MouseEvent<HTMLButtonElement>) {
+  function handleThemeChange(value: Theme, event: MouseEvent<HTMLButtonElement>) {
     const doc = document as ViewTransitionDocument;
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
