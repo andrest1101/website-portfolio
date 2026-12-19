@@ -31,7 +31,7 @@ const LERP = 0.18;
  * overlay is nudged up/left around the face anchor. Tune with
  * `?debugPortrait=1`.
  */
-const DRAGON_ALIGNMENT = { x: "-0.5%", y: "0%", scale: 0.96 } as const;
+const DRAGON_ALIGNMENT = { x: "-1.5%", y: "0%", scale: 0.96 } as const;
 
 const emptySubscribe = () => () => {};
 
