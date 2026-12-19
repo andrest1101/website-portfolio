@@ -91,6 +91,8 @@
 
     Project statuses and descriptions must reflect the actual implementation at publication time.
 
+    Display order on the site is defined by the `projects` arrays in `content/en/projects.ts` and `content/id/projects.ts` (Sigap Netra is currently first). The section numbers below are documentation labels, not the site order.
+
     ### Project 1 — CekGizi
 
     - **Slug:** `cek-gizi`

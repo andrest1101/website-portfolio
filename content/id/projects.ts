@@ -9,77 +9,6 @@ import type { Project } from "@/types/content";
  */
 export const projects: Project[] = [
   {
-    slug: "cek-gizi",
-    title: "CekGizi",
-    summary:
-      "Aplikasi edukasi dan pemantauan gizi anak yang dirancang untuk membantu orang tua memahami perkembangan gizi anak dan pilihan makanannya.",
-    overview:
-      "CekGizi adalah aplikasi edukasi dan pemantauan gizi anak yang dirancang untuk membantu orang tua memahami perkembangan gizi anak dan pilihan makanannya. Aplikasi ini berfokus pada penyajian informasi gizi yang lebih mudah dipahami melalui pengalaman digital yang aksesibel.",
-    status: {
-      label: "Dalam pengembangan / penyempurnaan",
-      stage: "in-development",
-    },
-    categories: ["Mobile", "AI", "Health", "Education"],
-    featured: true,
-    role: "Pengembang Aplikasi Mobile",
-    period: "September 2026 – Januari 2027",
-    problem:
-      "Orang tua bisa kesulitan memahami perkembangan gizi anak secara konsisten dan menilai kualitas gizi makanan sehari-hari.",
-    solution:
-      "Menyediakan pengalaman edukasi dan pemantauan yang menggabungkan catatan pertumbuhan anak, informasi pangan, dan analisis makanan berbantuan AI.",
-    features: [
-      "Pemantauan pertumbuhan anak",
-      "Catatan berat dan tinggi badan",
-      "Analisis foto makanan",
-      "Konten edukasi terkait gizi",
-      "Informasi resep",
-      "Asisten gizi berbasis AI",
-      "Rekomendasi terkait makanan",
-    ],
-    stack: ["Flutter", "Supabase", "SQL", "Supabase Edge Functions", "Integrasi AI"],
-    challenges: [
-      {
-        challenge: "Keamanan integrasi AI",
-        solution:
-          "Pemanggilan Gemini dipindahkan ke Supabase Edge Functions agar API key tidak pernah berada di aplikasi.",
-      },
-      {
-        challenge: "Akurasi data gizi",
-        solution:
-          "Tabel SD Permenkes 2/2020 diekstrak secara programatik dari PDF resmi, lengkap dengan validasi dan anchor test.",
-      },
-      {
-        challenge: "Klasifikasi pertumbuhan",
-        solution:
-          "Menerapkan z-score dan kategori dengan penanganan nilai di luar rentang agar label tidak menyesatkan.",
-      },
-      {
-        challenge: "Peringatan keamanan pangan",
-        solution:
-          "Menambahkan aturan keamanan pangan terkurasi dengan reviewed_by: null agar status review konten tetap jujur.",
-      },
-      {
-        challenge: "Kompleksitas autentikasi",
-        solution:
-          "Merombak pemetaan error dan penanganan sesi tamu agar data tidak hilang saat percobaan login gagal.",
-      },
-    ],
-    results: [
-      "Pemindaian makanan dan chat gizi berbasis AI terverifikasi end-to-end di perangkat fisik.",
-      "Grafik pertumbuhan dan z-score terverifikasi terhadap tabel resmi Permenkes.",
-      "Perilaku offline-first untuk tabel referensi dan resep.",
-    ],
-    cover: {
-      src: "/images/projects/cek-gizi/cover.jpg",
-      alt: "Aplikasi CekGizi pada tiga layar ponsel: beranda dengan profil anak dan progres piring harian, pencatatan makan dengan foto makanan, dan chat asisten gizi AI",
-      width: 2000,
-      height: 1125,
-    },
-    links: {
-      repository: "https://github.com/andrest1101/cek-gizi",
-    },
-  },
-  {
     slug: "sigap-netra",
     title: "Sigap Netra",
     summary:
@@ -151,6 +80,77 @@ export const projects: Project[] = [
           href: "https://github.com/andrest1101/sigap-netra-device",
         },
       ],
+    },
+  },
+  {
+    slug: "cek-gizi",
+    title: "CekGizi",
+    summary:
+      "Aplikasi edukasi dan pemantauan gizi anak yang dirancang untuk membantu orang tua memahami perkembangan gizi anak dan pilihan makanannya.",
+    overview:
+      "CekGizi adalah aplikasi edukasi dan pemantauan gizi anak yang dirancang untuk membantu orang tua memahami perkembangan gizi anak dan pilihan makanannya. Aplikasi ini berfokus pada penyajian informasi gizi yang lebih mudah dipahami melalui pengalaman digital yang aksesibel.",
+    status: {
+      label: "Dalam pengembangan / penyempurnaan",
+      stage: "in-development",
+    },
+    categories: ["Mobile", "AI", "Health", "Education"],
+    featured: true,
+    role: "Pengembang Aplikasi Mobile",
+    period: "September 2026 – Januari 2027",
+    problem:
+      "Orang tua bisa kesulitan memahami perkembangan gizi anak secara konsisten dan menilai kualitas gizi makanan sehari-hari.",
+    solution:
+      "Menyediakan pengalaman edukasi dan pemantauan yang menggabungkan catatan pertumbuhan anak, informasi pangan, dan analisis makanan berbantuan AI.",
+    features: [
+      "Pemantauan pertumbuhan anak",
+      "Catatan berat dan tinggi badan",
+      "Analisis foto makanan",
+      "Konten edukasi terkait gizi",
+      "Informasi resep",
+      "Asisten gizi berbasis AI",
+      "Rekomendasi terkait makanan",
+    ],
+    stack: ["Flutter", "Supabase", "SQL", "Supabase Edge Functions", "Integrasi AI"],
+    challenges: [
+      {
+        challenge: "Keamanan integrasi AI",
+        solution:
+          "Pemanggilan Gemini dipindahkan ke Supabase Edge Functions agar API key tidak pernah berada di aplikasi.",
+      },
+      {
+        challenge: "Akurasi data gizi",
+        solution:
+          "Tabel SD Permenkes 2/2020 diekstrak secara programatik dari PDF resmi, lengkap dengan validasi dan anchor test.",
+      },
+      {
+        challenge: "Klasifikasi pertumbuhan",
+        solution:
+          "Menerapkan z-score dan kategori dengan penanganan nilai di luar rentang agar label tidak menyesatkan.",
+      },
+      {
+        challenge: "Peringatan keamanan pangan",
+        solution:
+          "Menambahkan aturan keamanan pangan terkurasi dengan reviewed_by: null agar status review konten tetap jujur.",
+      },
+      {
+        challenge: "Kompleksitas autentikasi",
+        solution:
+          "Merombak pemetaan error dan penanganan sesi tamu agar data tidak hilang saat percobaan login gagal.",
+      },
+    ],
+    results: [
+      "Pemindaian makanan dan chat gizi berbasis AI terverifikasi end-to-end di perangkat fisik.",
+      "Grafik pertumbuhan dan z-score terverifikasi terhadap tabel resmi Permenkes.",
+      "Perilaku offline-first untuk tabel referensi dan resep.",
+    ],
+    cover: {
+      src: "/images/projects/cek-gizi/cover.jpg",
+      alt: "Aplikasi CekGizi pada tiga layar ponsel: beranda dengan profil anak dan progres piring harian, pencatatan makan dengan foto makanan, dan chat asisten gizi AI",
+      width: 2000,
+      height: 1125,
+    },
+    links: {
+      repository: "https://github.com/andrest1101/cek-gizi",
     },
   },
   {

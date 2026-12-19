@@ -47,6 +47,8 @@ These items stay unchecked below and are never fabricated in the UI:
 
 ### Content & motion update (2026-12-19)
 
+- Console-hygiene pass (2026-12-20): pointer-driven values (`--hero-*`, `--tilt-*`, `--mag-*`, `--lens-*`, `--marquee-x`, `--scroll-progress`) are written to `<html>` instead of React-rendered elements, and tilt/magnetic effects are scoped with `:hover`, eliminating hydration mismatches on locale switches. Sigap Netra now leads the project collection in both locales (CekGizi is second).
+
 - Filled `CONTENT.md` content integrated into `content/{profile,socials,projects,experience,skills,certificates}.ts`: production email, GitHub/LinkedIn/Instagram, five projects (CekGizi, Sigap Netra, LiterasiAI, Dompetku, Sign Language Learning Website), PKM-KC collaborative experience and other activities, full verified skill groups, and five Dicoding certificates with credential links.
 - Owner assets organized and wired: portrait cutouts at `public/images/profile/andre-portrait.webp` and `andre-dragon.webp`; optimized 2000×1125 project covers for Sigap Netra, LiterasiAI, and Dompetku derived from the 6000×3375 originals (originals kept in gitignored `source-assets/projects/`); certificate PNGs renamed by credential slug under `public/images/certificates/`.
 - Expressive motion direction implemented with owner approval and documented in `UIUX.md` §6.2, §9, and §11: hero entrance choreography, aura orbs, pointer spotlight, rotating badge, toolkit marquee, stronger staged reveals, scroll-driven parallax/rules, pointer tilt + spotlight, magnetic CTAs, image sheen/zoom, reading-progress bar, page-enter template, and View Transitions circular theme wipe — all transform/opacity/clip-path based and fully disabled under `prefers-reduced-motion`.

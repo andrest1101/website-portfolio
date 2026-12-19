@@ -8,77 +8,6 @@ import type { Project } from "@/types/content";
  */
 export const projects: Project[] = [
   {
-    slug: "cek-gizi",
-    title: "CekGizi",
-    summary:
-      "A child nutrition education and monitoring application designed to help parents better understand their children's nutritional development and food choices.",
-    overview:
-      "CekGizi is a child nutrition education and monitoring application designed to help parents better understand their children's nutritional development and food choices. The application focuses on making nutrition-related information easier to understand through accessible digital experiences.",
-    status: {
-      label: "In development / refinement",
-      stage: "in-development",
-    },
-    categories: ["Mobile", "AI", "Health", "Education"],
-    featured: true,
-    role: "Mobile App Developer",
-    period: "September 2026 – January 2027",
-    problem:
-      "Parents may find it difficult to consistently understand children's nutritional development and evaluate the nutritional quality of everyday meals.",
-    solution:
-      "Provide an educational and monitoring experience that combines child growth records, food-related information, and AI-assisted meal analysis.",
-    features: [
-      "Child growth monitoring",
-      "Weight and height records",
-      "Food photo analysis",
-      "Nutrition-related educational content",
-      "Recipe information",
-      "AI-powered nutrition assistant",
-      "Meal-related recommendations",
-    ],
-    stack: ["Flutter", "Supabase", "SQL", "Supabase Edge Functions", "AI integration"],
-    challenges: [
-      {
-        challenge: "AI integration security",
-        solution:
-          "Moved Gemini calls to Supabase Edge Functions so the API key never lives in the app.",
-      },
-      {
-        challenge: "Nutrition data accuracy",
-        solution:
-          "Extracted Permenkes 2/2020 SD tables programmatically from the official PDF, with validation and anchor tests.",
-      },
-      {
-        challenge: "Growth classification",
-        solution:
-          "Implemented z-score and categories with out-of-range handling to avoid misleading labels.",
-      },
-      {
-        challenge: "Safety warnings",
-        solution:
-          "Added curated food safety rules with reviewed_by: null to remain honest about content review status.",
-      },
-      {
-        challenge: "Auth complexity",
-        solution:
-          "Reworked error mapping and guest-session handling to avoid data loss during failed login attempts.",
-      },
-    ],
-    results: [
-      "End-to-end AI meal scanning and nutrition chat verified on physical device.",
-      "Growth chart and z-score verified against official Permenkes tables.",
-      "Offline-first behavior for reference tables and recipes.",
-    ],
-    cover: {
-      src: "/images/projects/cek-gizi/cover.jpg",
-      alt: "CekGizi app shown on three phone screens: the home dashboard with a child profile and daily plate progress, meal logging with food photo capture, and the AI nutrition assistant chat",
-      width: 2000,
-      height: 1125,
-    },
-    links: {
-      repository: "https://github.com/andrest1101/cek-gizi",
-    },
-  },
-  {
     slug: "sigap-netra",
     title: "Sigap Netra",
     summary:
@@ -148,6 +77,77 @@ export const projects: Project[] = [
           href: "https://github.com/andrest1101/sigap-netra-device",
         },
       ],
+    },
+  },
+  {
+    slug: "cek-gizi",
+    title: "CekGizi",
+    summary:
+      "A child nutrition education and monitoring application designed to help parents better understand their children's nutritional development and food choices.",
+    overview:
+      "CekGizi is a child nutrition education and monitoring application designed to help parents better understand their children's nutritional development and food choices. The application focuses on making nutrition-related information easier to understand through accessible digital experiences.",
+    status: {
+      label: "In development / refinement",
+      stage: "in-development",
+    },
+    categories: ["Mobile", "AI", "Health", "Education"],
+    featured: true,
+    role: "Mobile App Developer",
+    period: "September 2026 – January 2027",
+    problem:
+      "Parents may find it difficult to consistently understand children's nutritional development and evaluate the nutritional quality of everyday meals.",
+    solution:
+      "Provide an educational and monitoring experience that combines child growth records, food-related information, and AI-assisted meal analysis.",
+    features: [
+      "Child growth monitoring",
+      "Weight and height records",
+      "Food photo analysis",
+      "Nutrition-related educational content",
+      "Recipe information",
+      "AI-powered nutrition assistant",
+      "Meal-related recommendations",
+    ],
+    stack: ["Flutter", "Supabase", "SQL", "Supabase Edge Functions", "AI integration"],
+    challenges: [
+      {
+        challenge: "AI integration security",
+        solution:
+          "Moved Gemini calls to Supabase Edge Functions so the API key never lives in the app.",
+      },
+      {
+        challenge: "Nutrition data accuracy",
+        solution:
+          "Extracted Permenkes 2/2020 SD tables programmatically from the official PDF, with validation and anchor tests.",
+      },
+      {
+        challenge: "Growth classification",
+        solution:
+          "Implemented z-score and categories with out-of-range handling to avoid misleading labels.",
+      },
+      {
+        challenge: "Safety warnings",
+        solution:
+          "Added curated food safety rules with reviewed_by: null to remain honest about content review status.",
+      },
+      {
+        challenge: "Auth complexity",
+        solution:
+          "Reworked error mapping and guest-session handling to avoid data loss during failed login attempts.",
+      },
+    ],
+    results: [
+      "End-to-end AI meal scanning and nutrition chat verified on physical device.",
+      "Growth chart and z-score verified against official Permenkes tables.",
+      "Offline-first behavior for reference tables and recipes.",
+    ],
+    cover: {
+      src: "/images/projects/cek-gizi/cover.jpg",
+      alt: "CekGizi app shown on three phone screens: the home dashboard with a child profile and daily plate progress, meal logging with food photo capture, and the AI nutrition assistant chat",
+      width: 2000,
+      height: 1125,
+    },
+    links: {
+      repository: "https://github.com/andrest1101/cek-gizi",
     },
   },
   {
