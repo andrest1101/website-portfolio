@@ -695,7 +695,7 @@ Before publishing:
 - Verify certificate credentials and URLs.
 - Verify repository and live links.
 - Add real screenshots (cover, 01, 02, 03) per project. Published covers use `public/images/projects/<slug>/cover.jpg` (resized to 2000px wide from the original 6000×3375 posters kept in gitignored `source-assets/projects/`). CekGizi and Sign Language Learning Website still use the typographic fallback until screenshots are provided.
-- Add the actual profile photograph at `public/images/profile/andre.jpeg` (done; 1086×1448).
+- Add the actual profile photograph at `public/images/profile/andre.jpeg` (done; 842×1070).
 - Add the CV at `public/cv/andre-cv.pdf`.
 - Remove any claims that cannot be supported.
 

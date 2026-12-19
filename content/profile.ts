@@ -19,9 +19,9 @@ export const profile: Profile = {
   email: "andresilitonga1101@gmail.com",
   photo: {
     src: "/images/profile/andre.jpeg",
-    alt: "Portrait of Andre Robert Silitonga wearing a black suit in an indoor hallway",
-    width: 1086,
-    height: 1448,
+    alt: "Portrait of Andre Robert Silitonga in a black suit and striped tie in an indoor hallway",
+    width: 842,
+    height: 1070,
   },
   bio: [
     "I am a Mechatronics Engineering student at Politeknik Negeri Batam with a strong interest in software development, artificial intelligence, and digital products.",
