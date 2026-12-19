@@ -36,8 +36,6 @@ export function ProjectCover({
           fill
           sizes={sizes}
           priority={priority}
-          width={cover.width}
-          height={cover.height}
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
         />
       ) : (
