@@ -4,6 +4,7 @@ import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
 import { profile } from "@content/profile";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
+import { PortfolioAnalytics } from "@/components/layout/portfolio-analytics";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -95,6 +96,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Navbar />
           {children}
           <Footer />
+          <PortfolioAnalytics />
         </ThemeProvider>
       </body>
     </html>
