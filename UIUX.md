@@ -557,11 +557,12 @@ Every icon-only button must have an accessible label.
 
 ### Profile
 
-- Real professional photograph: `public/images/profile/andre.jpeg` (842×1070 JPEG, served through `next/image`).
-- Portrait crop; upper-center `object-position` in the hero and a 16:10 crop in the About card.
+- Real professional cutouts: `public/images/profile/andre-portrait.webp` (base) and `public/images/profile/andre-dragon.webp` (silver-chrome dragon overlay), both 1400×1869 WebP with alpha, served through `next/image`. Full-resolution originals stay in the gitignored `source-assets/profile/`.
+- Hero: the two layers share one container, `object-fit`, and `object-position`; a pointer-following feathered radial mask reveals the dragon cutout, with a full-swap toggle for touch and keyboard users.
+- About: the base cutout on the themed portrait stage, cropped to the card's 16:10 frame.
 - Optimized formats (AVIF/WebP) delivered by Next.js image optimization.
 - Natural appearance.
-- Appropriate alt text.
+- Appropriate alt text; the decorative overlay is `aria-hidden` with an empty alt.
 
 ### Projects
 

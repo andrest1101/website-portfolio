@@ -23,7 +23,7 @@
     - **Program:** D4 Teknik Mekatronika
     - **Availability:** Open to internship, freelance, and full-time opportunities
     - **Professional email:** andresilitonga1101@gmail.com
-    - **Profile photograph:** `public/images/profile/andre.jpeg`
+    - **Profile photograph:** `public/images/profile/andre-portrait.webp` (base cutout) with `public/images/profile/andre-dragon.webp` as the hero lens overlay
     - **CV:** `public/cv/andre-cv.pdf` (not yet provided)
 
     ### Short Bio
@@ -697,7 +697,7 @@ Before publishing:
 - Verify certificate credentials and URLs.
 - Verify repository and live links.
 - Add real screenshots (cover, 01, 02, 03) per project. Published covers use `public/images/projects/<slug>/cover.jpg` (resized to 2000px wide from the original 6000×3375 posters kept in gitignored `source-assets/projects/`). CekGizi and Sign Language Learning Website still use the typographic fallback until screenshots are provided.
-- Add the actual profile photograph at `public/images/profile/andre.jpeg` (done; 842×1070).
+- Add the actual profile photograph at `public/images/profile/andre-portrait.webp` with the `andre-dragon.webp` overlay (done; 1400×1869 each, originals kept in gitignored `source-assets/profile/`).
 - Add the CV at `public/cv/andre-cv.pdf`.
 - Remove any claims that cannot be supported.
 
