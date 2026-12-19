@@ -41,8 +41,8 @@
   },
   "Motion": {
     "label": "Motion",
-    "enableFull": "Enable full motion",
-    "useSystem": "Use system motion settings"
+    "enable": "Enable motion",
+    "disable": "Reduce motion"
   },
   "Footer": {
     "intro": "{title}. Based in {location}.",
@@ -62,7 +62,6 @@
     "certificates": "Certificates",
     "mechatronics": "Mechatronics",
     "orbit": "OPEN TO INTERNSHIP • FREELANCE • FULL-TIME •",
-    "basedIn": "Based in {city}",
     "mechatronicsSoftware": "Mechatronics × Software",
     "identity": "Identity / Portfolio",
     "location": "Location",
@@ -86,8 +85,7 @@
     "atAGlance": "At a glance",
     "location": "Location",
     "education": "Education",
-    "currentFocus": "Current focus",
-    "openToOpportunities": "Open to opportunities"
+    "currentFocus": "Current focus"
   },
   "Experience": {
     "eyebrow": "Experience",

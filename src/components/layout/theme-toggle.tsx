@@ -134,7 +134,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       <span
         aria-hidden="true"
         className={cn(
-          "absolute top-1 bottom-1 left-1 w-11 rounded-full bg-fg transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+          "absolute top-1 bottom-1 left-1 w-11 rounded-full bg-fg transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]",
           activeIndex >= 0 ? "opacity-100" : "opacity-0",
         )}
         style={{ transform: `translateX(${Math.max(0, activeIndex) * 100}%)` }}
@@ -160,8 +160,8 @@ export function ThemeToggle({ className }: { className?: string }) {
             <Icon
               aria-hidden="true"
               className={cn(
-                "size-[18px] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
-                isActive ? "scale-100 rotate-0" : "scale-90",
+                "size-[18px] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                isActive ? "scale-100 rotate-0" : "scale-90 -rotate-12",
               )}
               strokeWidth={1.9}
             />

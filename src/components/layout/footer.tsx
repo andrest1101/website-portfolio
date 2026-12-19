@@ -7,6 +7,7 @@ import { Brand } from "@/components/layout/brand";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { MotionToggle } from "@/components/layout/motion-toggle";
 import { Container } from "@/components/ui/container";
+import { SmoothHashLink } from "@/components/ui/smooth-hash-link";
 import { SocialLinks } from "@/components/ui/social-links";
 import { getContent } from "@content/index";
 import { toLocale } from "@/i18n/routing";
@@ -53,9 +54,9 @@ export async function Footer() {
             <ul className="mt-3 flex flex-col items-start">
               {sectionLinks.map((item) => (
                 <li key={item.id}>
-                  <LocalizedLink href={item.href} className={footerLinkClass}>
+                  <SmoothHashLink href={item.href} className={footerLinkClass}>
                     {tNav(navLabelKey(item.id))}
-                  </LocalizedLink>
+                  </SmoothHashLink>
                 </li>
               ))}
             </ul>
@@ -96,13 +97,13 @@ export async function Footer() {
             <span className="font-mono text-xs tracking-[0.08em] uppercase">
               {profile.location}
             </span>
-            <LocalizedLink
+            <SmoothHashLink
               href="/#top"
               className="inline-flex min-h-11 items-center gap-2 rounded-lg text-sm font-medium text-fg transition-colors hover:text-accent-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
             >
               {t("backToTop")}
               <ArrowUp aria-hidden="true" className="size-4" strokeWidth={1.9} />
-            </LocalizedLink>
+            </SmoothHashLink>
           </div>
         </div>
       </Container>

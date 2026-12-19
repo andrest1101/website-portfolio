@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { LocalizedLink } from "@/components/ui/localized-link";
+import { SmoothHashLink } from "@/components/ui/smooth-hash-link";
 import { useTranslations } from "next-intl";
 
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
@@ -64,7 +64,7 @@ export function MobileNav({ items, activeId, open, onOpenChange, onReturnFocus }
               return (
                 <li key={item.id}>
                   <SheetClose asChild>
-                    <LocalizedLink
+                    <SmoothHashLink
                       href={item.href}
                       aria-current={isActive ? "location" : undefined}
                       className={cn(
@@ -89,7 +89,7 @@ export function MobileNav({ items, activeId, open, onOpenChange, onReturnFocus }
                         className="size-4 text-fg-muted"
                         strokeWidth={1.9}
                       />
-                    </LocalizedLink>
+                    </SmoothHashLink>
                   </SheetClose>
                 </li>
               );
@@ -111,7 +111,7 @@ export function MobileNav({ items, activeId, open, onOpenChange, onReturnFocus }
             <MotionToggle showLabel />
           </div>
           <SheetClose asChild>
-            <LocalizedLink
+            <SmoothHashLink
               href="/#contact"
               className={cn(
                 buttonVariants({ variant: "primary", size: "lg" }),
@@ -120,7 +120,7 @@ export function MobileNav({ items, activeId, open, onOpenChange, onReturnFocus }
             >
               {t("letsTalk")}
               <ArrowUpRight aria-hidden="true" strokeWidth={1.9} />
-            </LocalizedLink>
+            </SmoothHashLink>
           </SheetClose>
         </div>
       </SheetContent>

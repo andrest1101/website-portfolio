@@ -41,8 +41,8 @@
   },
   "Motion": {
     "label": "Animasi",
-    "enableFull": "Aktifkan animasi penuh",
-    "useSystem": "Gunakan pengaturan animasi sistem"
+    "enable": "Aktifkan animasi",
+    "disable": "Kurangi animasi"
   },
   "Footer": {
     "intro": "{title}. Berbasis di {location}.",
@@ -62,7 +62,6 @@
     "certificates": "Sertifikat",
     "mechatronics": "Mekatronika",
     "orbit": "TERBUKA UNTUK MAGANG • FREELANCE • FULL-TIME •",
-    "basedIn": "Berbasis di {city}",
     "mechatronicsSoftware": "Mekatronika × Software",
     "identity": "Identitas / Portofolio",
     "location": "Lokasi",
@@ -86,8 +85,7 @@
     "atAGlance": "Sekilas",
     "location": "Lokasi",
     "education": "Pendidikan",
-    "currentFocus": "Fokus saat ini",
-    "openToOpportunities": "Terbuka untuk peluang"
+    "currentFocus": "Fokus saat ini"
   },
   "Experience": {
     "eyebrow": "Pengalaman",

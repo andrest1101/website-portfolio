@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
+import Script from "next/script";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -10,6 +11,7 @@ import { MotionController } from "@/components/layout/motion-controller";
 import { Navbar } from "@/components/layout/navbar";
 import { PortfolioAnalytics } from "@/components/layout/portfolio-analytics";
 import { ThemeProvider } from "@/components/layout/theme-provider";
+import { HashScroll } from "@/components/ui/hash-scroll";
 import { localizedPath, routing, toLocale, type Locale } from "@/i18n/routing";
 import { pickClientMessages } from "@/i18n/client-messages";
 import { getVerifiedSocialLinks } from "@/lib/content";
@@ -126,14 +128,16 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
       className={cn("font-sans", geistSans.variable, geistMono.variable, spaceGrotesk.variable)}
     >
       <body className="flex min-h-svh flex-col bg-bg text-fg antialiased">
-        <script
-          id="preferences-init"
-          dangerouslySetInnerHTML={{ __html: `${themeInitScript}${motionInitScript}` }}
-        />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: personJsonLd }} />
+        <Script id="preferences-init" strategy="beforeInteractive">
+          {`${themeInitScript}${motionInitScript}`}
+        </Script>
+        <Script id="person-jsonld" type="application/ld+json" strategy="beforeInteractive">
+          {personJsonLd}
+        </Script>
         <NextIntlClientProvider messages={messages}>
           <ThemeProvider>
             <MotionController />
+            <HashScroll />
             <a href="#main-content" className="skip-link">
               {t("skipToContent")}
             </a>

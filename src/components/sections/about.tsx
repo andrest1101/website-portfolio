@@ -113,15 +113,6 @@ export async function AboutSection() {
                   quality={90}
                   className="object-cover object-[center_40%] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 />
-                {profile.availability ? (
-                  <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full border border-border bg-bg/90 px-3 py-1.5 font-mono text-[0.5625rem] leading-none tracking-[0.1em] text-fg uppercase backdrop-blur">
-                    <span aria-hidden="true" className="relative flex size-1.5">
-                      <span className="pulse-dot absolute inline-flex size-1.5 rounded-full bg-accent" />
-                      <span className="relative inline-flex size-1.5 rounded-full bg-accent" />
-                    </span>
-                    {t("openToOpportunities")}
-                  </span>
-                ) : null}
               </div>
             ) : null}
 

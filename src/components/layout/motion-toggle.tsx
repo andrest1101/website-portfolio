@@ -4,7 +4,12 @@ import { Waves } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useReducer, useSyncExternalStore } from "react";
 
-import { getReducedMotionQuery, MOTION_EVENT, setMotionPreference } from "@/lib/motion";
+import {
+  getReducedMotionQuery,
+  MOTION_EVENT,
+  prefersReducedMotion,
+  setMotionPreference,
+} from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 const emptySubscribe = () => () => {};
@@ -18,9 +23,8 @@ function useMounted() {
 }
 
 /**
- * Explicit opt-in for the full motion experience. It is shown as a compact
- * status pill and only changes anything on devices whose system preference is
- * reduced motion. Keyboard and screen-reader users get the same control.
+ * Motion on/off switch. The default is on (unless the OS asks for reduced
+ * motion); an explicit choice is stored and survives language switches.
  */
 export function MotionToggle({
   className,
@@ -46,19 +50,19 @@ export function MotionToggle({
     };
   }, []);
 
-  const full = mounted && document.documentElement.dataset.motion === "full";
-  const label = full ? t("useSystem") : t("enableFull");
+  const reduced = mounted && prefersReducedMotion();
+  const label = reduced ? t("enable") : t("disable");
 
   return (
     <button
       type="button"
-      onClick={() => setMotionPreference(full ? "system" : "full")}
+      onClick={() => setMotionPreference(reduced ? "full" : "reduced")}
       aria-label={label}
-      aria-pressed={full}
+      aria-pressed={!reduced}
       title={label}
       className={cn(
         "inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-surface px-3 font-mono text-[0.625rem] tracking-[0.08em] text-fg-muted uppercase transition-colors duration-200 hover:border-accent/40 hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
-        full && "border-accent/50 text-fg",
+        !reduced && "border-accent/50 text-fg",
         className,
       )}
     >
@@ -68,7 +72,7 @@ export function MotionToggle({
         aria-hidden="true"
         className={cn(
           "size-1.5 rounded-full transition-colors duration-200",
-          full ? "bg-accent" : "bg-border",
+          !reduced ? "bg-accent" : "bg-border",
         )}
       />
     </button>

@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowUpRight, Menu } from "lucide-react";
-import { LocalizedLink } from "@/components/ui/localized-link";
+import { SmoothHashLink } from "@/components/ui/smooth-hash-link";
 import { useTranslations } from "next-intl";
 import { lazy, Suspense, useMemo, useRef, useState } from "react";
 
@@ -59,7 +59,7 @@ export function SiteHeader({ items }: SiteHeaderProps) {
 
               return (
                 <li key={item.id}>
-                  <LocalizedLink
+                  <SmoothHashLink
                     href={item.href}
                     aria-current={isActive ? "location" : undefined}
                     className={cn(
@@ -77,7 +77,7 @@ export function SiteHeader({ items }: SiteHeaderProps) {
                         isActive ? "scale-x-100" : "scale-x-0",
                       )}
                     />
-                  </LocalizedLink>
+                  </SmoothHashLink>
                 </li>
               );
             })}
@@ -94,10 +94,10 @@ export function SiteHeader({ items }: SiteHeaderProps) {
             data-magnetic=""
             data-magnetic-strength="0.16"
           >
-            <LocalizedLink href="/#contact">
+            <SmoothHashLink href="/#contact">
               {t("letsTalk")}
               <ArrowUpRight aria-hidden="true" strokeWidth={1.9} />
-            </LocalizedLink>
+            </SmoothHashLink>
           </Button>
         </div>
 

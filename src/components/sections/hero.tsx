@@ -6,8 +6,8 @@ import { getContent } from "@content/index";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { SocialLinks } from "@/components/ui/social-links";
+import { SmoothHashLink } from "@/components/ui/smooth-hash-link";
 import { Typewriter } from "@/components/ui/typewriter";
-import { LocalizedLink } from "@/components/ui/localized-link";
 import { toLocale } from "@/i18n/routing";
 import { getAllProjects, getVerifiedCertificates, getVerifiedSocialLinks } from "@/lib/content";
 
@@ -124,7 +124,6 @@ export async function Hero() {
   const projectCount = getAllProjects(locale).length;
   const certificateCount = getVerifiedCertificates(locale).length;
   const focusPhrases = t.raw("focusPhrases") as string[];
-  const [city, country] = profile.location.split(",").map((part) => part.trim());
   const heroStats = [
     { value: String(projectCount).padStart(2, "0"), label: t("projects") },
     { value: String(certificateCount).padStart(2, "0"), label: t("certificates") },
@@ -216,14 +215,14 @@ export async function Hero() {
               data-magnetic=""
               data-magnetic-strength="0.24"
             >
-              <LocalizedLink href="/#projects">
+              <SmoothHashLink href="/#projects">
                 {t("viewProjects")}
                 <ArrowRight
                   aria-hidden="true"
                   strokeWidth={1.9}
                   className="transition-transform duration-300 group-hover:translate-x-1"
                 />
-              </LocalizedLink>
+              </SmoothHashLink>
             </Button>
             <Button
               asChild
@@ -233,14 +232,14 @@ export async function Hero() {
               data-magnetic=""
               data-magnetic-strength="0.18"
             >
-              <LocalizedLink href="/#contact">
+              <SmoothHashLink href="/#contact">
                 {t("contactMe")}
                 <ArrowUpRight
                   aria-hidden="true"
                   strokeWidth={1.9}
                   className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 />
-              </LocalizedLink>
+              </SmoothHashLink>
             </Button>
           </div>
 
@@ -297,21 +296,6 @@ export async function Hero() {
 
               <OrbitBadge label={t("orbit")} />
 
-              <div className="float-soft absolute top-6 -right-2 z-20 hidden items-center gap-2.5 rounded-2xl border border-border bg-bg/90 px-3.5 py-2.5 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.5)] backdrop-blur sm:flex lg:-right-5">
-                <span aria-hidden="true" className="relative flex size-2.5 shrink-0">
-                  <span className="pulse-dot absolute inline-flex size-2.5 rounded-full bg-accent" />
-                  <span className="relative inline-flex size-2.5 rounded-full bg-accent" />
-                </span>
-                <span>
-                  <span className="block font-heading text-sm leading-none font-semibold tracking-tight text-fg">
-                    {t("basedIn", { city: city ?? profile.location })}
-                  </span>
-                  <span className="mt-1 block font-mono text-[0.5625rem] tracking-[0.12em] text-fg-muted uppercase">
-                    {country ?? ""}
-                  </span>
-                </span>
-              </div>
-
               <div
                 className="float-soft absolute -right-2 bottom-20 z-20 hidden items-center gap-2 rounded-full border border-border bg-bg/90 px-3.5 py-2 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.5)] backdrop-blur sm:flex lg:-right-5"
                 style={{ animationDelay: "-3.2s" }}
@@ -326,9 +310,8 @@ export async function Hero() {
                 </span>
               </div>
 
-              <figcaption className="mt-10 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 pl-24 font-mono text-[10px] tracking-[0.12em] text-fg-muted uppercase sm:pl-28">
+              <figcaption className="mt-10 flex items-center justify-end pr-1 font-mono text-[10px] tracking-[0.12em] text-fg-muted uppercase">
                 <span>{profile.fullName}</span>
-                <span>{profile.location}</span>
               </figcaption>
             </figure>
           ) : (

@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Reveal } from "@/components/ui/reveal";
+import { SmoothHashLink } from "@/components/ui/smooth-hash-link";
 import { LocalizedLink } from "@/components/ui/localized-link";
 import { toLocale } from "@/i18n/routing";
 import { getVerifiedCertificates } from "@/lib/content";
@@ -114,7 +115,7 @@ export default async function CertificatesPage({ params }: PageProps<"/[locale]/
                       </LocalizedLink>
                     </Button>
                     <Button asChild variant="secondary" className="rounded-full">
-                      <LocalizedLink href="/#experience">{t("viewExperience")}</LocalizedLink>
+                      <SmoothHashLink href="/#experience">{t("viewExperience")}</SmoothHashLink>
                     </Button>
                   </div>
                 </div>

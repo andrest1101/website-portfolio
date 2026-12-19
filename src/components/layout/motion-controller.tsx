@@ -4,7 +4,12 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import type { RevealVariant } from "@/components/ui/reveal";
-import { getReducedMotionQuery, MOTION_EVENT, prefersReducedMotion } from "@/lib/motion";
+import {
+  getReducedMotionQuery,
+  MOTION_EVENT,
+  prefersReducedMotion,
+  syncMotionPreference,
+} from "@/lib/motion";
 
 const TILT_PROPS = ["--rx", "--ry", "--lift"] as const;
 const SPOT_PROPS = ["--mx", "--my", "--px", "--py"] as const;
@@ -189,6 +194,8 @@ export function MotionController() {
     };
 
     const handleReducedMotionChange = () => {
+      syncMotionPreference();
+
       if (prefersReducedMotion()) {
         clearAll();
       }
@@ -223,6 +230,10 @@ export function MotionController() {
     if (!("IntersectionObserver" in window)) {
       return;
     }
+
+    // Restore the effective preference after locale switches or if the
+    // attribute was lost during a client navigation.
+    syncMotionPreference();
 
     if (prefersReducedMotion()) {
       return;
