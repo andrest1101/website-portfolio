@@ -70,7 +70,7 @@ export function PortraitAudioBadge({ tracks }: PortraitAudioBadgeProps) {
   const label = playing ? t("pause", { title: track.title }) : t("play", { title: track.title });
 
   return (
-    <div className="absolute -bottom-4 -left-3 z-20 flex items-end gap-2">
+    <div className="absolute bottom-4 left-4 z-20 flex items-end gap-2">
       <div className="flex flex-col items-center gap-1">
         <button
           type="button"

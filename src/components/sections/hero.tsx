@@ -262,9 +262,8 @@ export async function Hero() {
                   sizes="(min-width: 1024px) 28rem, (min-width: 640px) 26rem, 88vw"
                   labels={{ showDragon: t("showDragon"), showPortrait: t("showPortrait") }}
                 />
+                <PortraitAudioBadge tracks={audioTracks} />
               </div>
-
-              <PortraitAudioBadge tracks={audioTracks} />
 
               <div
                 className="float-soft absolute top-6 -right-2 z-20 hidden items-center gap-2 rounded-full border border-border bg-bg/90 px-3.5 py-2 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.5)] backdrop-blur sm:flex lg:-right-5"
