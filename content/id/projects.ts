@@ -109,6 +109,14 @@ export const projects: Project[] = [
       width: 2000,
       height: 1125,
     },
+    gallery: [
+      {
+        src: "/images/device/device-sigap-netra.jpeg",
+        alt: "Prototipe kacamata pintar SIGAP-NETRA: bodi putih hasil cetak 3D dengan strap kepala, lensa kamera bulat, dan modul sensor kecil di bagian depan, tergeletak di atas meja kayu",
+        width: 1280,
+        height: 720,
+      },
+    ],
     links: {
       repository: "https://github.com/andrest1101/sigap-netra",
       extra: [

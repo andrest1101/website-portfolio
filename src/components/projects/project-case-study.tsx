@@ -1,5 +1,4 @@
 import { ArrowRight, Check, Info } from "lucide-react";
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
@@ -15,6 +14,7 @@ import type { Project } from "@/types/content";
 
 import { ProjectCard } from "./project-card";
 import { ProjectCover } from "./project-cover";
+import { ProjectGallery } from "./project-gallery";
 import { ProjectLinks } from "./project-links";
 import { ProjectStatusLabel } from "./project-status";
 
@@ -319,26 +319,7 @@ export function ProjectCaseStudy({ project, relatedProjects }: ProjectCaseStudyP
       id: "gallery",
       eyebrow: t("sections.gallery.eyebrow"),
       title: t("sections.gallery.title"),
-      content: (
-        <ul className="grid gap-4 sm:grid-cols-2">
-          {gallery.map((image) => (
-            <li
-              key={image.src}
-              className="overflow-hidden rounded-2xl border border-border bg-surface-2"
-            >
-              <div className="relative aspect-[16/10]">
-                <Image
-                  src={image.src}
-                  alt={image.alt}
-                  fill
-                  sizes="(min-width: 1024px) 48vw, (min-width: 640px) 50vw, 100vw"
-                  className="object-cover"
-                />
-              </div>
-            </li>
-          ))}
-        </ul>
-      ),
+      content: <ProjectGallery images={gallery} />,
     });
   }
 

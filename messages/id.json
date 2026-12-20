@@ -344,5 +344,12 @@
     "description": "Beberapa karya favorit dari buku gambar. Koleksi lengkapnya ada di halaman karya.",
     "cta": "Lihat semua {count} karya",
     "openLabel": "Buka galeri karya"
+  },
+  "ProjectGallery": {
+    "viewer": "Penampil gambar proyek",
+    "openImage": "Buka gambar {index}",
+    "previous": "Gambar sebelumnya",
+    "next": "Gambar berikutnya",
+    "counter": "{index} / {total}"
   }
 }

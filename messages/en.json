@@ -344,5 +344,12 @@
     "description": "A few favourites from the sketchbook. The full collection lives on the art page.",
     "cta": "View all {count} works",
     "openLabel": "Open the art gallery"
+  },
+  "ProjectGallery": {
+    "viewer": "Project image viewer",
+    "openImage": "Open image {index}",
+    "previous": "Previous image",
+    "next": "Next image",
+    "counter": "{index} / {total}"
   }
 }

@@ -108,6 +108,14 @@ export const projects: Project[] = [
       width: 2000,
       height: 1125,
     },
+    gallery: [
+      {
+        src: "/images/device/device-sigap-netra.jpeg",
+        alt: "SIGAP-NETRA smart-glasses prototype: a white 3D-printed enclosure with a head strap, a round camera lens, and a small sensor module on the front, resting on a wooden table",
+        width: 1280,
+        height: 720,
+      },
+    ],
     links: {
       repository: "https://github.com/andrest1101/sigap-netra",
       extra: [
