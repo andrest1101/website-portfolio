@@ -12,6 +12,8 @@ type PortraitAudioBadgeProps = {
   tracks: readonly AudioTrack[];
 };
 
+const MASTER_VOLUME = 0.4;
+
 /**
  * Vinyl play/pause control that sits on the portrait corner. Audio never
  * autoplays, the disc only spins while playing, and the spin is disabled under
@@ -32,7 +34,7 @@ export function PortraitAudioBadge({ tracks }: PortraitAudioBadgeProps) {
       return;
     }
 
-    audio.volume = 0.4;
+    audio.volume = Math.min(1, MASTER_VOLUME * (track.gain ?? 1));
 
     // Skipping while playing continues playback on the new track; skipping
     // while paused stays paused.
@@ -80,60 +82,52 @@ export function PortraitAudioBadge({ tracks }: PortraitAudioBadgeProps) {
 
   return (
     <div className="absolute bottom-4 left-4 z-20 flex items-end gap-2">
-      <div className="flex flex-col items-center gap-1">
+      <button
+        type="button"
+        onClick={togglePlayback}
+        aria-pressed={playing}
+        aria-label={label}
+        title={label}
+        className="group relative grid size-16 place-items-center rounded-full border border-border bg-bg/90 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.6)] backdrop-blur transition-colors duration-200 hover:border-accent/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+      >
+        <span
+          className={cn(
+            "absolute inset-[3px] overflow-hidden rounded-full",
+            playing && "vinyl-spin",
+          )}
+        >
+          <Image src="/images/music/vinyl.webp" alt="" fill sizes="64px" className="object-cover" />
+        </span>
+        <span className="relative z-10 grid size-7 place-items-center rounded-full bg-accent text-accent-fg shadow-[0_4px_12px_-4px_rgba(0,0,0,0.6)]">
+          {playing ? (
+            <Pause aria-hidden="true" className="size-3.5" strokeWidth={2.2} />
+          ) : (
+            <Play aria-hidden="true" className="ml-0.5 size-3.5" strokeWidth={2.2} />
+          )}
+        </span>
+      </button>
+
+      {tracks.length > 1 ? (
         <button
           type="button"
-          onClick={togglePlayback}
-          aria-pressed={playing}
-          aria-label={label}
-          title={label}
-          className="group relative grid size-16 place-items-center rounded-full border border-border bg-bg/90 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.6)] backdrop-blur transition-colors duration-200 hover:border-accent/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+          onClick={playNext}
+          aria-label={t("next")}
+          title={t("next")}
+          className="grid size-11 place-items-center rounded-full border border-border bg-bg/90 text-fg-muted backdrop-blur transition-colors hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
         >
-          <span
-            className={cn(
-              "absolute inset-[3px] overflow-hidden rounded-full",
-              playing && "vinyl-spin",
-            )}
-          >
-            <Image
-              src="/images/music/vinyl.webp"
-              alt=""
-              fill
-              sizes="64px"
-              className="object-cover"
-            />
-          </span>
-          <span className="relative z-10 grid size-7 place-items-center rounded-full bg-accent text-accent-fg shadow-[0_4px_12px_-4px_rgba(0,0,0,0.6)]">
-            {playing ? (
-              <Pause aria-hidden="true" className="size-3.5" strokeWidth={2.2} />
-            ) : (
-              <Play aria-hidden="true" className="ml-0.5 size-3.5" strokeWidth={2.2} />
-            )}
-          </span>
+          <SkipForward aria-hidden="true" className="size-4" strokeWidth={1.9} />
         </button>
+      ) : null}
 
-        {tracks.length > 1 ? (
-          <button
-            type="button"
-            onClick={playNext}
-            aria-label={t("next")}
-            title={t("next")}
-            className="grid size-11 place-items-center rounded-full border border-border bg-bg/90 text-fg-muted backdrop-blur transition-colors hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
-          >
-            <SkipForward aria-hidden="true" className="size-4" strokeWidth={1.9} />
-          </button>
-        ) : null}
-
-        <audio
-          ref={audioRef}
-          src={track.src}
-          loop
-          preload="none"
-          onPlay={() => setPlaying(true)}
-          onPause={() => setPlaying(false)}
-          className="hidden"
-        />
-      </div>
+      <audio
+        ref={audioRef}
+        src={track.src}
+        loop
+        preload="none"
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        className="hidden"
+      />
     </div>
   );
 }

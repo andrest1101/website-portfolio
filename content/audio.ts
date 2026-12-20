@@ -15,5 +15,8 @@ export const audioTracks: AudioTrack[] = [
     src: "/audio/all-too-well.mp3",
     title: "All Too Well",
     artist: "Taylor Swift",
+    // The supplied master is ~8 dB quieter than All I Ask; 2.5x lifts it to
+    // roughly the same perceived level without clipping.
+    gain: 2.5,
   },
 ];

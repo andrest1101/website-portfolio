@@ -177,6 +177,8 @@ export type AudioTrack = {
   src: string;
   title: string;
   artist?: string;
+  /** Linear volume multiplier applied to the master volume (default 1). */
+  gain?: number;
 };
 
 /** Everything that changes when the visitor switches language. */
