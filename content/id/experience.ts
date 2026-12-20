@@ -28,7 +28,7 @@ export const experience: Experience[] = [
     period: "2026",
     type: "other",
     description:
-      "Merancang dan membangun beberapa aplikasi pribadi (CekGizi, LiterasiAI, Dompetku, aplikasi pendamping Sigap Netra, website Sign Language Learning) yang mencakup pengembangan mobile, integrasi AI, desain UI/UX, dan penyiapan backend.",
+      "Merancang dan membangun beberapa aplikasi pribadi (CekGizi, LiterasiAI, Dompetku, aplikasi pendamping SIGAP-NETRA, website Sign Language Learning) yang mencakup pengembangan mobile, integrasi AI, desain UI/UX, dan penyiapan backend.",
     technologies: ["Flutter", "Supabase", "Firebase", "Gemini API", "Figma"],
   },
   {

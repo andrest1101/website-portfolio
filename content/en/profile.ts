@@ -44,7 +44,7 @@ export const profile: Profile = {
   extendedBio: [
     "I am a Mechatronics Engineering student at Politeknik Negeri Batam with a strong interest in software development, AI, and digital products. I enjoy exploring how technology can solve practical problems, from mobile apps and AI integration to assistive technology that combines hardware and software.",
     "Over the past year, I have been building personal projects to turn ideas into working applications. I learned that building a useful product is not only about code, but also about understanding the problem, designing the experience, and being honest about limitations.",
-    "I am still at the beginning of my journey, but I am committed to continuous learning and improving the tools I build. My long-term goal is to develop technology that is practical, accessible, and thoughtfully engineered — tools that genuinely help people.",
+    "I am still at the beginning of my journey, but I am committed to continuous learning and improving the tools I build. My long-term goal is to develop technology that is practical, accessible, and thoughtfully engineered: tools that genuinely help people.",
   ],
   currentFocus: [
     "Software development",

@@ -29,7 +29,7 @@ export const experience: Experience[] = [
     period: "2026",
     type: "other",
     description:
-      "Designed and built multiple personal applications (CekGizi, LiterasiAI, Dompetku, Sigap Netra companion app, Sign Language Learning website) covering mobile development, AI integration, UI/UX design, and backend setup.",
+      "Designed and built multiple personal applications (CekGizi, LiterasiAI, Dompetku, SIGAP-NETRA companion app, Sign Language Learning website) covering mobile development, AI integration, UI/UX design, and backend setup.",
     technologies: ["Flutter", "Supabase", "Firebase", "Gemini API", "Figma"],
   },
   {

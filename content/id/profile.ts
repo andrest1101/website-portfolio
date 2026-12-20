@@ -44,7 +44,7 @@ export const profile: Profile = {
   extendedBio: [
     "Saya mahasiswa Teknik Mekatronika di Politeknik Negeri Batam dengan minat besar pada pengembangan perangkat lunak, AI, dan produk digital. Saya senang mengeksplorasi bagaimana teknologi dapat menyelesaikan masalah nyata, mulai dari aplikasi mobile dan integrasi AI hingga teknologi asistif yang menggabungkan perangkat keras dan perangkat lunak.",
     "Selama setahun terakhir, saya membangun proyek-proyek pribadi untuk mengubah ide menjadi aplikasi yang berfungsi. Saya belajar bahwa membangun produk yang berguna bukan hanya soal kode, tetapi juga memahami masalah, merancang pengalaman, dan jujur terhadap keterbatasan.",
-    "Saya masih di awal perjalanan, tetapi saya berkomitmen untuk terus belajar dan meningkatkan alat yang saya bangun. Tujuan jangka panjang saya adalah mengembangkan teknologi yang praktis, aksesibel, dan dirancang dengan matang — alat yang benar-benar membantu orang.",
+    "Saya masih di awal perjalanan, tetapi saya berkomitmen untuk terus belajar dan meningkatkan alat yang saya bangun. Tujuan jangka panjang saya adalah mengembangkan teknologi yang praktis, aksesibel, dan dirancang dengan matang: alat yang benar-benar membantu orang.",
   ],
   currentFocus: [
     "Pengembangan perangkat lunak",

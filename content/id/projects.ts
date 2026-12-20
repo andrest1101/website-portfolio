@@ -10,11 +10,11 @@ import type { Project } from "@/types/content";
 export const projects: Project[] = [
   {
     slug: "sigap-netra",
-    title: "Sigap Netra",
+    title: "SIGAP-NETRA",
     summary:
-      "Proyek teknologi asistif untuk mendukung pengguna tunanetra melalui kacamata pintar dan aplikasi mobile pendamping.",
+      "Kacamata pintar yang membacakan uang dan teks untuk pengguna tunanetra, dipasangkan dengan aplikasi pendamping Flutter untuk pemantauan realtime dan validasi.",
     overview:
-      "Sigap Netra adalah proyek teknologi asistif yang dirancang untuk mendukung pengguna tunanetra melalui kacamata pintar dan aplikasi mobile pendamping. Proyek ini menggabungkan perangkat lunak, teknologi tertanam, dan kemampuan terkait AI untuk menghadirkan pengalaman pengguna yang aksesibel.",
+      "SIGAP-NETRA memadukan kacamata pintar berbasis MaixCAM dengan aplikasi pendamping Flutter. Kacamata membacakan uang dan teks lewat suara langsung dari perangkat, sementara aplikasi memantau perangkat lintas jaringan, memvalidasi setiap bacaan, menyimpan riwayat, dan menyiapkan Wi-Fi melalui kode QR.",
     status: {
       label: "Dikembangkan / penyempurnaan UI",
       stage: "in-development",
@@ -24,16 +24,17 @@ export const projects: Project[] = [
     role: "Pengembang IoT & Aplikasi Mobile",
     period: "September 2026 – Februari 2027",
     problem:
-      "Penyandang tunanetra bisa menghadapi kesulitan saat mengenali dan memahami objek serta informasi di sekitarnya.",
+      "Pengguna tunanetra bergantung pada bacaan uang dan teks di sekitarnya yang cepat dan jelas lewat suara. Pendamping belum punya cara mudah untuk memeriksa perangkat, menilai apakah bacaan benar, atau menjaga koneksinya.",
     solution:
-      "Mengembangkan sistem kacamata pintar yang didukung aplikasi pendamping untuk interaksi perangkat dan penyampaian informasi yang relevan kepada pengguna.",
+      "Membangun aplikasi pendamping di atas Firebase: status perangkat realtime, validasi bacaan sekali ketuk yang sekaligus menjadi data akurasi lapangan, riwayat deteksi, perintah jarak jauh, dan pengaturan Wi-Fi lewat QR, sementara kacamata tetap bekerja offline.",
     features: [
-      "Aplikasi mobile pendamping",
-      "Koneksi perangkat kacamata pintar",
-      "Status dan konfigurasi perangkat",
-      "Pengenalan objek",
-      "Deskripsi atau validasi objek yang terdeteksi",
-      "Riwayat deteksi",
+      "Pemantauan perangkat realtime lintas jaringan",
+      "Koneksi dan status kacamata pintar",
+      "Bacaan uang dan teks",
+      "Validasi bacaan (cocok atau tidak cocok)",
+      "Riwayat deteksi dengan filter",
+      "Penyiapan Wi-Fi melalui kode QR",
+      "Perintah perangkat jarak jauh",
     ],
     contributions: [
       "Pengembangan aplikasi mobile (Flutter).",
@@ -43,7 +44,7 @@ export const projects: Project[] = [
       "UI/UX aplikasi pendamping.",
       "Pengujian dan dokumentasi.",
     ],
-    stack: ["Flutter", "Perangkat keras tertanam", "AI / computer vision", "Teknologi komunikasi"],
+    stack: ["Flutter", "Firebase / Firestore", "Perangkat keras tertanam", "AI / computer vision"],
     challenges: [
       {
         challenge: "Sinkronisasi latensi rendah",
@@ -68,7 +69,7 @@ export const projects: Project[] = [
     ],
     cover: {
       src: "/images/projects/sigap-netra/cover.jpg",
-      alt: "Aplikasi pendamping Sigap Netra ditampilkan di tiga layar ponsel: dasbor utama, riwayat deteksi, dan kontrol status perangkat",
+      alt: "Aplikasi pendamping SIGAP-NETRA ditampilkan di tiga layar ponsel: dasbor utama, riwayat deteksi, dan kontrol status perangkat",
       width: 2000,
       height: 1125,
     },
@@ -86,9 +87,9 @@ export const projects: Project[] = [
     slug: "cek-gizi",
     title: "CekGizi",
     summary:
-      "Aplikasi edukasi dan pemantauan gizi anak yang dirancang untuk membantu orang tua memahami perkembangan gizi anak dan pilihan makanannya.",
+      "Aplikasi gizi anak untuk orang tua balita: foto makanan menjadi checklist kelompok pangan, pertumbuhan mengikuti standar resmi, dan asisten AI menjawab pertanyaan gizi secara aman.",
     overview:
-      "CekGizi adalah aplikasi edukasi dan pemantauan gizi anak yang dirancang untuk membantu orang tua memahami perkembangan gizi anak dan pilihan makanannya. Aplikasi ini berfokus pada penyajian informasi gizi yang lebih mudah dipahami melalui pengalaman digital yang aksesibel.",
+      "CekGizi adalah aplikasi Flutter untuk orang tua anak usia 6 sampai 59 bulan. Aplikasi mengubah foto makanan menjadi checklist kelompok pangan harian, menggambarkan pertumbuhan dengan z-score Permenkes 2/2020, menyediakan resep terkurasi, dan menjawab pertanyaan gizi lewat asisten AI yang dibatasi.",
     status: {
       label: "Dalam pengembangan / penyempurnaan",
       stage: "in-development",
@@ -98,9 +99,9 @@ export const projects: Project[] = [
     role: "Pengembang Aplikasi Mobile",
     period: "September 2026 – Januari 2027",
     problem:
-      "Orang tua bisa kesulitan memahami perkembangan gizi anak secara konsisten dan menilai kualitas gizi makanan sehari-hari.",
+      "Orang tua sering tidak tahu apakah makan anak sudah cukup beragam, terutama protein hewani. Pemeriksaan tumbuh kembang hanya terjadi saat kunjungan Posyandu, dan hasilnya sulit dipahami.",
     solution:
-      "Menyediakan pengalaman edukasi dan pemantauan yang menggabungkan catatan pertumbuhan anak, informasi pangan, dan analisis makanan berbantuan AI.",
+      "Memberi orang tua satu tampilan harian yang jelas: kelompok pangan mana yang tercapai, posisi pertumbuhan terhadap standar resmi dengan bahasa yang tenang, dan jawaban edukatif singkat yang tidak menggantikan tenaga kesehatan.",
     features: [
       "Pemantauan pertumbuhan anak",
       "Catatan berat dan tinggi badan",
@@ -157,9 +158,9 @@ export const projects: Project[] = [
     slug: "literasi-ai",
     title: "LiterasiAI",
     summary:
-      "Konsep aplikasi yang berfokus pada peningkatan literasi AI dan membantu pengguna menilai informasi yang berpotensi menyesatkan atau keliru.",
+      "Aplikasi Flutter yang membantu orang memeriksa informasi sebelum membagikannya: verifikasi teks, screenshot, dan URL, baca vonis yang jelas, dan pelajari literasi digital.",
     overview:
-      "LiterasiAI adalah konsep aplikasi yang berfokus pada peningkatan literasi AI dan membantu pengguna menilai informasi yang berpotensi menyesatkan atau keliru.",
+      "LiterasiAI adalah aplikasi Flutter untuk memverifikasi informasi dalam bentuk teks, screenshot, dan URL. Setiap pemeriksaan menghasilkan vonis dengan keyakinan, penjelasan singkat, dan langkah berikutnya, sementara asisten chat, contoh hoaks terkurasi, dan mini-course membangun literasi digital.",
     status: {
       label: "Selesai / siap portofolio",
       stage: "completed",
@@ -169,9 +170,9 @@ export const projects: Project[] = [
     role: "Pengembang Aplikasi Mobile",
     period: "Agustus 2026 – November 2026",
     problem:
-      "Orang menghadapi begitu banyak informasi daring dan bisa kesulitan menilai kredibilitas sebuah klaim.",
+      "Misinformasi menyebar cepat, dan sebagian besar orang tidak punya cara cepat dan tepercaya untuk memeriksa klaim sebelum meneruskannya.",
     solution:
-      "Menyediakan pengalaman digital yang aksesibel untuk membantu pengguna memeriksa informasi dan memahami potensi misinformasi.",
+      "Memadukan verifikasi berbantuan AI dengan penjelasan bahasa sederhana dan pelajaran singkat, sehingga klaim bisa dicek dalam hitungan detik dan pengguna belajar mengenali hoaks sendiri.",
     features: [
       "Quick Check untuk klaim teks, gambar, dan URL",
       "Tampilan vonis dengan keyakinan, penjelasan, dan saran",
@@ -191,7 +192,7 @@ export const projects: Project[] = [
       "Logika domain: pemetaan vonis, penanganan keyakinan, konten edukasi.",
       "Pengujian dan dokumentasi.",
     ],
-    stack: ["Flutter", "Firebase / Firestore", "Integrasi AI"],
+    stack: ["Flutter", "Riverpod", "Firebase / Firestore", "Integrasi AI"],
     challenges: [
       {
         challenge: "Akurasi AI",
@@ -229,9 +230,9 @@ export const projects: Project[] = [
     slug: "dompetku",
     title: "Dompetku",
     summary:
-      "Aplikasi keuangan pribadi yang membantu pelajar dan dewasa muda melacak pengeluaran, anggaran, dan target tabungan.",
+      "Aplikasi keuangan pribadi untuk pelajar: catat pengeluaran dalam hitungan detik, dapat peringatan anggaran, dan target tabungan tetap terlihat.",
     overview:
-      "Dompetku adalah proyek aplikasi keuangan pribadi yang dibangun seputar pencatatan uang yang cepat, peringatan anggaran, target tabungan, dan ringkasan yang jelas.",
+      "Dompetku adalah aplikasi keuangan pribadi Flutter untuk pelajar dan dewasa muda. Pencatatan transaksi dibuat cepat, peringatan muncul sebelum anggaran bulanan terlampaui, target tabungan dilacak dengan alokasi dana, dan riwayat tetap bisa dicari serta difilter.",
     status: {
       label: "Selesai / siap portofolio",
       stage: "completed",
@@ -241,9 +242,9 @@ export const projects: Project[] = [
     role: "Pengembang Aplikasi Mobile",
     period: "Agustus 2026 – November 2026",
     problem:
-      "Pelajar dan dewasa muda sering kehilangan jejak pengeluaran kecil yang sering terjadi dan kesulitan memahami ke mana uang mereka pergi.",
+      "Pengeluaran kecil harian bocor diam-diam. Pelajar sering baru sadar ke mana uangnya pergi setelah anggaran habis.",
     solution:
-      "Menyediakan pengalaman pencatatan uang yang cepat dan sederhana, dengan peringatan anggaran, target tabungan, dan ringkasan yang jelas.",
+      "Membuat pencatatan secepat mengetik chat, memberi peringatan sebelum anggaran terlampaui, dan menjaga target tabungan tetap terlihat agar setiap rupiah punya tujuan.",
     features: [
       "Pencatatan pemasukan dan pengeluaran",
       "Peringatan batas anggaran dan pengeluaran berlebih",
