@@ -24,13 +24,30 @@ export const experience: Experience[] = [
     ],
   },
   {
+    title: "SIGAP-NETRA: Smart Glasses Companion Software",
+    organization: "Politeknik Negeri Batam",
+    role: "Programming Division, Mobile & IoT Developer",
+    period: "September 2026 – February 2027",
+    type: "collaborative-project",
+    description:
+      "A team project to build smart glasses that read money and text aloud for visually impaired users. As part of the programming division, I rebuilt the companion app in Flutter, designed the cloud layer on Firebase, and wrote the device-side telemetry client, so the glasses can be monitored and validated from any network.",
+    contributions: [
+      "Rebuilt the companion app in Flutter from an earlier Kotlin version.",
+      "Designed the Firestore data model and security rules.",
+      "Wrote the MaixCAM telemetry client in Python and a PC device simulator.",
+      "Built validation, history, statistics, and QR-based Wi-Fi setup.",
+      "Tested across networks and documented the architecture.",
+    ],
+    technologies: ["Flutter", "Firebase", "Python", "MaixCAM"],
+  },
+  {
     title: "Self-Initiated Software Projects",
     role: "Developer & Product Designer",
     period: "2026",
     type: "other",
     description:
-      "Designed and built multiple personal applications (CekGizi, LiterasiAI, Dompetku, SIGAP-NETRA companion app, Sign Language Learning website) covering mobile development, AI integration, UI/UX design, and backend setup.",
-    technologies: ["Flutter", "Supabase", "Firebase", "Gemini API", "Figma"],
+      "I design and build my own apps from idea to working product: CekGizi, LiterasiAI, Dompetku, and a sign language learning website. Each one starts with a written PRD, then moves through design, development, and testing, covering mobile development, AI integration, UI/UX design, and backend setup.",
+    technologies: ["Flutter", "Riverpod", "Supabase", "Firebase", "Gemini API", "Figma"],
   },
   {
     title: "UI/UX Design",

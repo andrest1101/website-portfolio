@@ -37,7 +37,7 @@ export const profile: Profile = {
   },
   bio: [
     "I am a Mechatronics Engineering student at Politeknik Negeri Batam with a strong interest in software development, artificial intelligence, and digital products.",
-    "I enjoy exploring how technology can solve practical problems through thoughtful engineering and software implementation.",
+    "My projects so far include a child nutrition app, a misinformation checker, a finance tracker for students, and companion software for smart glasses for visually impaired users.",
     "My interests include mobile application development, AI-powered applications, and building useful digital experiences.",
     "I am continuously learning, experimenting, and improving my ability to turn ideas into working products.",
   ],
@@ -65,7 +65,7 @@ export const profile: Profile = {
     "Based in Batam, Indonesia.",
     "Studying D4 Teknik Mekatronika at Politeknik Negeri Batam.",
     "Interested in software development, AI, and digital products.",
-    "Enjoys learning by building real projects.",
+    "Learns best by building real projects, and writes a PRD before coding.",
     "Currently exploring mobile apps, web development, and AI integration.",
   ],
   cv: {

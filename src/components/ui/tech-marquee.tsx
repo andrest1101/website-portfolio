@@ -12,11 +12,11 @@ const MARQUEE_PROPS = ["--marquee-x"] as const;
 
 const MARQUEE_CATEGORY_IDS = [
   "languages",
-  "mobile",
-  "frontend",
-  "backend",
-  "database",
-  "tools",
+  "apps-frontend",
+  "backend-data",
+  "ai-vision",
+  "design-engineering",
+  "workflow",
 ] as const;
 
 const AUTO_SPEED = 0.45;

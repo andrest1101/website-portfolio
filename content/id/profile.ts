@@ -37,7 +37,7 @@ export const profile: Profile = {
   },
   bio: [
     "Saya mahasiswa Teknik Mekatronika di Politeknik Negeri Batam dengan minat besar pada pengembangan perangkat lunak, kecerdasan buatan, dan produk digital.",
-    "Saya senang mengeksplorasi bagaimana teknologi dapat menyelesaikan masalah nyata melalui rekayasa dan implementasi perangkat lunak yang matang.",
+    "Proyek saya sejauh ini mencakup aplikasi gizi anak, pemeriksa misinformasi, pencatat keuangan untuk pelajar, dan perangkat lunak pendamping kacamata pintar untuk pengguna tunanetra.",
     "Minat saya mencakup pengembangan aplikasi mobile, aplikasi berbasis AI, dan pembuatan pengalaman digital yang bermanfaat.",
     "Saya terus belajar, bereksperimen, dan meningkatkan kemampuan untuk mengubah ide menjadi produk yang berfungsi.",
   ],
@@ -65,7 +65,7 @@ export const profile: Profile = {
     "Berbasis di Batam, Indonesia.",
     "Menempuh D4 Teknik Mekatronika di Politeknik Negeri Batam.",
     "Tertarik pada pengembangan perangkat lunak, AI, dan produk digital.",
-    "Senang belajar dengan membangun proyek nyata.",
+    "Belajar paling baik lewat membangun proyek nyata, dan menulis PRD sebelum mulai ngoding.",
     "Saat ini mengeksplorasi aplikasi mobile, pengembangan web, dan integrasi AI.",
   ],
   cv: {
