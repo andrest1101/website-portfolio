@@ -337,5 +337,12 @@
     "previous": "Karya sebelumnya",
     "next": "Karya berikutnya",
     "counter": "{index} / {total}"
+  },
+  "ArtTeaser": {
+    "eyebrow": "Karya Visual",
+    "title": "Digambar dengan tangan, dipamerkan di sini.",
+    "description": "Beberapa karya favorit dari buku gambar. Koleksi lengkapnya ada di halaman karya.",
+    "cta": "Lihat semua {count} karya",
+    "openLabel": "Buka galeri karya"
   }
 }

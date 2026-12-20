@@ -337,5 +337,12 @@
     "previous": "Previous artwork",
     "next": "Next artwork",
     "counter": "{index} / {total}"
+  },
+  "ArtTeaser": {
+    "eyebrow": "Visual Work",
+    "title": "Drawn by hand, out in the open.",
+    "description": "A few favourites from the sketchbook. The full collection lives on the art page.",
+    "cta": "View all {count} works",
+    "openLabel": "Open the art gallery"
   }
 }

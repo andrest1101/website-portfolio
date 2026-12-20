@@ -22,7 +22,7 @@ export function Brand({ className }: BrandProps) {
         ARS
       </span>
       <span className="font-heading text-[0.9375rem] font-semibold tracking-tight text-fg sm:text-base">
-        Andre Silitonga
+        Andre Robert
       </span>
     </SmoothHashLink>
   );

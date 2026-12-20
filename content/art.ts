@@ -39,3 +39,18 @@ export const artworks: Artwork[] = [
   { src: "/images/art/retouch_2025102110461710.jpg.jpeg", width: 3548, height: 4730 },
   { src: "/images/art/retouch_2026012819425417.jpg.jpeg", width: 3548, height: 4730 },
 ];
+
+/**
+ * Owner's favourite pieces for the homepage teaser, in display order.
+ * Selected by file name so reordering the gallery does not change the picks.
+ */
+const featuredSources = [
+  "/images/art/retouch_2026012819425417.jpg.jpeg",
+  "/images/art/IMG-20250616-WA0006.jpg.jpeg",
+  "/images/art/quality_restoration_20250819193910102.jpg.jpeg",
+  "/images/art/IMG-20250616-WA0021.jpg.jpeg",
+];
+
+export const featuredArtworks: Artwork[] = featuredSources.flatMap((source) =>
+  artworks.filter((artwork) => artwork.src === source),
+);

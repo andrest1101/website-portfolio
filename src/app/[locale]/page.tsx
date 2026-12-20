@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 
 import { PageTransition } from "@/components/layout/page-transition";
 import { AboutSection } from "@/components/sections/about";
+import { ArtTeaser } from "@/components/sections/art-teaser";
 import { CertificatesSection } from "@/components/sections/certificates";
 import { ContactSection } from "@/components/sections/contact";
 import { ExperienceSection } from "@/components/sections/experience";
@@ -46,7 +47,8 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         <ExperienceSection />
         <SkillsSection />
         {hasCertificates ? <CertificatesSection certificates={certificates} /> : null}
-        <ContactSection index={hasCertificates ? "06" : "05"} />
+        <ArtTeaser index={hasCertificates ? "06" : "05"} />
+        <ContactSection index={hasCertificates ? "07" : "06"} />
       </main>
     </PageTransition>
   );
