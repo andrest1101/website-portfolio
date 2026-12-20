@@ -3,8 +3,9 @@
 import { ZoomIn } from "lucide-react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { lazy, Suspense, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 
+import { prefersReducedMotion } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import type { Artwork } from "@content/art";
 
@@ -27,6 +28,37 @@ export function ArtGallery({ artworks, className }: ArtGalleryProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [lightboxLoaded, setLightboxLoaded] = useState(false);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const listRef = useRef<HTMLUListElement | null>(null);
+
+  // Stagger the works already on screen when the page opens. Below-fold items
+  // are left to the scroll reveals so the two animations never overlap.
+  useEffect(() => {
+    const list = listRef.current;
+
+    if (!list || prefersReducedMotion()) {
+      return;
+    }
+
+    const items = [...list.querySelectorAll<HTMLElement>("li")].filter(
+      (item) => item.getBoundingClientRect().top < window.innerHeight * 0.9,
+    );
+
+    items.forEach((item, position) => {
+      const animation = item.animate(
+        [
+          { opacity: 0, transform: "translate3d(0, 16px, 0) scale(0.98)" },
+          { opacity: 1, transform: "none" },
+        ],
+        {
+          duration: 420,
+          delay: position * 45,
+          easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+          fill: "backwards",
+        },
+      );
+      animation.id = "art-enter";
+    });
+  }, []);
 
   if (artworks.length === 0) {
     return null;
@@ -45,7 +77,10 @@ export function ArtGallery({ artworks, className }: ArtGalleryProps) {
 
   return (
     <>
-      <ul className={cn("mt-8 columns-2 gap-3 sm:columns-3 sm:gap-4 lg:columns-4", className)}>
+      <ul
+        ref={listRef}
+        className={cn("mt-8 columns-2 gap-3 sm:columns-3 sm:gap-4 lg:columns-4", className)}
+      >
         {artworks.map((artwork, index) => {
           const number = String(index + 1).padStart(2, "0");
 
