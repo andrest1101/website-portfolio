@@ -13,6 +13,7 @@
     "home": "Home",
     "about": "About",
     "projects": "Projects",
+    "art": "Art",
     "experience": "Experience",
     "certificates": "Certificates",
     "contact": "Contact",
@@ -321,5 +322,20 @@
   "Toolkit": {
     "title": "Technology toolkit",
     "hint": "Drag horizontally, or use the left and right arrow keys, to browse the toolkit."
+  },
+  "ArtPage": {
+    "metaTitle": "Art",
+    "metaDescription": "A gallery of hand-drawn artwork by Andre Robert Silitonga.",
+    "eyebrow": "Visual Work",
+    "title": "Drawn by hand, collected here.",
+    "description": "A gallery of hand-drawn pieces. Open any work to see it full size.",
+    "gallery": "Gallery",
+    "works": "Artworks",
+    "count": "{count} works",
+    "openLabel": "Open artwork {index}",
+    "artworkAlt": "Hand-drawn artwork {index}",
+    "previous": "Previous artwork",
+    "next": "Next artwork",
+    "counter": "{index} / {total}"
   }
 }

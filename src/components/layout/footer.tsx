@@ -33,7 +33,7 @@ export async function Footer() {
   const certificatesAvailable = getVerifiedCertificates(locale).length > 0;
   const cvAvailable = isCvAvailable();
   const sectionLinks = sectionNavItems.filter(
-    (item) => !item.requiresCertificates || certificatesAvailable,
+    (item) => !item.page && (!item.requiresCertificates || certificatesAvailable),
   );
   const year = await getCopyrightYear();
 
@@ -68,6 +68,11 @@ export async function Footer() {
               <li>
                 <LocalizedLink href="/projects" className={footerLinkClass}>
                   {t("allProjects")}
+                </LocalizedLink>
+              </li>
+              <li>
+                <LocalizedLink href="/art" className={footerLinkClass}>
+                  {tNav("art")}
                 </LocalizedLink>
               </li>
               {certificatesAvailable ? (

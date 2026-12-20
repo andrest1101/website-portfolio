@@ -17,6 +17,7 @@ const CLIENT_NAMESPACES: readonly string[] = [
   "Categories",
   "ProjectsPage",
   "CertificateGallery",
+  "ArtPage",
   "Toolkit",
   "CopyEmail",
 ];

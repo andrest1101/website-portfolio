@@ -13,6 +13,7 @@
     "home": "Beranda",
     "about": "Tentang",
     "projects": "Proyek",
+    "art": "Karya",
     "experience": "Pengalaman",
     "certificates": "Sertifikat",
     "contact": "Kontak",
@@ -321,5 +322,20 @@
   "Toolkit": {
     "title": "Perangkat teknologi",
     "hint": "Geser secara horizontal, atau gunakan tombol panah kiri dan kanan, untuk menjelajahi perangkat teknologi."
+  },
+  "ArtPage": {
+    "metaTitle": "Karya Visual",
+    "metaDescription": "Galeri karya gambar tangan Andre Robert Silitonga.",
+    "eyebrow": "Karya Visual",
+    "title": "Digambar dengan tangan, dikumpulkan di sini.",
+    "description": "Galeri karya gambar tangan. Buka salah satu karya untuk melihatnya dalam ukuran penuh.",
+    "gallery": "Galeri",
+    "works": "Karya",
+    "count": "{count} karya",
+    "openLabel": "Buka karya {index}",
+    "artworkAlt": "Karya gambar tangan {index}",
+    "previous": "Karya sebelumnya",
+    "next": "Karya berikutnya",
+    "counter": "{index} / {total}"
   }
 }

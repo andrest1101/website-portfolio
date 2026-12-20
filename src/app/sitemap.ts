@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     })),
     { path: "/certificates", changeFrequency: "monthly", priority: 0.5 },
+    { path: "/art", changeFrequency: "monthly", priority: 0.6 },
   ];
 
   return routing.locales.flatMap((locale) =>

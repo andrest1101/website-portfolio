@@ -3,6 +3,7 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { SmoothHashLink } from "@/components/ui/smooth-hash-link";
 import { useTranslations } from "next-intl";
+import { usePathname } from "next/navigation";
 
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { MotionToggle } from "@/components/layout/motion-toggle";
@@ -36,6 +37,7 @@ type MobileNavProps = {
 export function MobileNav({ items, activeId, open, onOpenChange, onReturnFocus }: MobileNavProps) {
   const t = useTranslations("Navigation");
   const tMenu = useTranslations("MobileMenu");
+  const pathname = usePathname();
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
@@ -59,7 +61,9 @@ export function MobileNav({ items, activeId, open, onOpenChange, onReturnFocus }
         <nav aria-label={t("mobilePrimary")} className="flex-1 overflow-y-auto px-4 py-4">
           <ul className="flex flex-col gap-1">
             {items.map((item) => {
-              const isActive = activeId === item.id;
+              const isActive = item.page
+                ? pathname === item.href || pathname?.endsWith(item.href)
+                : activeId === item.id;
 
               return (
                 <li key={item.id}>

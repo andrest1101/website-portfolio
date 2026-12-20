@@ -77,7 +77,7 @@ export function CertificateLightbox({
         <div className="border-b border-border bg-surface-2 p-4 sm:p-6">
           <div
             key={active.id}
-            className="certificate-image-in relative mx-auto aspect-[4/3] w-full max-w-3xl overflow-hidden rounded-xl border border-border bg-bg"
+            className="media-image-in relative mx-auto aspect-[4/3] w-full max-w-3xl overflow-hidden rounded-xl border border-border bg-bg"
           >
             {active.image ? (
               <Image

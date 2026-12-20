@@ -646,7 +646,7 @@ html.is-dragging .marquee {
   animation: pill-shimmer 5.5s ease-in-out infinite;
 }
 
-@keyframes certificate-in {
+@keyframes media-in {
   from {
     opacity: 0;
     transform: scale(0.96);
@@ -657,8 +657,8 @@ html.is-dragging .marquee {
   }
 }
 
-.certificate-image-in {
-  animation: certificate-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+.media-image-in {
+  animation: media-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .hero-orb {

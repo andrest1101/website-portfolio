@@ -3,6 +3,7 @@
 import { ArrowUpRight, Menu } from "lucide-react";
 import { SmoothHashLink } from "@/components/ui/smooth-hash-link";
 import { useTranslations } from "next-intl";
+import { usePathname } from "next/navigation";
 import { lazy, Suspense, useMemo, useRef, useState } from "react";
 
 import { Brand } from "@/components/layout/brand";
@@ -26,6 +27,7 @@ type SiteHeaderProps = {
 
 export function SiteHeader({ items }: SiteHeaderProps) {
   const t = useTranslations("Navigation");
+  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [menuLoaded, setMenuLoaded] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -55,7 +57,9 @@ export function SiteHeader({ items }: SiteHeaderProps) {
         <nav aria-label="Primary" className="hidden lg:block">
           <ul className="flex items-center gap-0.5">
             {items.map((item) => {
-              const isActive = activeId === item.id;
+              const isActive = item.page
+                ? pathname === item.href || pathname?.endsWith(item.href)
+                : activeId === item.id;
 
               return (
                 <li key={item.id}>

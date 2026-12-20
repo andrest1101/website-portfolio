@@ -4,6 +4,8 @@ export type NavItem = {
   href: string;
   /** Only show this link when verified certificates exist. */
   requiresCertificates?: boolean;
+  /** Links to a standalone page instead of a homepage section. */
+  page?: boolean;
 };
 
 export const homeNavItem: NavItem = {
@@ -14,6 +16,7 @@ export const homeNavItem: NavItem = {
 export const sectionNavItems: readonly NavItem[] = [
   { id: "about", href: "/#about" },
   { id: "projects", href: "/#projects" },
+  { id: "art", href: "/art", page: true },
   { id: "experience", href: "/#experience" },
   { id: "certificates", href: "/#certificates", requiresCertificates: true },
   { id: "contact", href: "/#contact" },
