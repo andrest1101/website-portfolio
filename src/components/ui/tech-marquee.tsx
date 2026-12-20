@@ -4,7 +4,11 @@ import { useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
 
 import { MOTION_EVENT, prefersReducedMotion } from "@/lib/motion";
+import { clearMotionStyles, setMotionStyles } from "@/lib/motion-style";
 import type { SkillGroup } from "@/types/content";
+
+const MARQUEE_SELECTOR = ".marquee-track";
+const MARQUEE_PROPS = ["--marquee-x"] as const;
 
 const MARQUEE_CATEGORY_IDS = [
   "languages",
@@ -95,7 +99,7 @@ export function TechMarquee({ skills }: { skills: readonly SkillGroup[] }) {
     };
 
     const render = () => {
-      document.documentElement.style.setProperty("--marquee-x", `${-offset.toFixed(2)}px`);
+      setMotionStyles(MARQUEE_SELECTOR, { "--marquee-x": `${-offset.toFixed(2)}px` });
     };
 
     const start = () => {
@@ -258,7 +262,7 @@ export function TechMarquee({ skills }: { skills: readonly SkillGroup[] }) {
       resizeObserver.disconnect();
       visibilityObserver.disconnect();
       document.documentElement.classList.remove("is-dragging");
-      document.documentElement.style.removeProperty("--marquee-x");
+      clearMotionStyles(MARQUEE_SELECTOR, MARQUEE_PROPS);
       viewport.removeEventListener("pointerdown", handlePointerDown);
       viewport.removeEventListener("pointermove", handlePointerMove);
       viewport.removeEventListener("pointerup", endDrag);

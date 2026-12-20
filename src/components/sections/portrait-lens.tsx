@@ -12,6 +12,7 @@ import {
 } from "react";
 
 import { prefersReducedMotion } from "@/lib/motion";
+import { clearMotionStyles, setMotionStyles } from "@/lib/motion-style";
 import { cn } from "@/lib/utils";
 import type { ProfileImage } from "@/types/content";
 
@@ -24,6 +25,8 @@ type PortraitLensProps = {
 };
 
 const LERP = 0.18;
+const LENS_SELECTOR = ".portrait-lens";
+const LENS_PROPS = ["--lens-x", "--lens-y", "--lens-r"] as const;
 
 /**
  * Static per-layer correction for the two independently prepared cutouts.
@@ -82,20 +85,19 @@ export function PortraitLens({ base, overlay, sizes, labels, className }: Portra
 
   const applyLens = useCallback(() => {
     const current = state.current;
-    const root = document.documentElement;
 
-    // Kept on <html> so React never sees attributes it did not render.
-    root.style.setProperty("--lens-x", `${current.x.toFixed(2)}%`);
-    root.style.setProperty("--lens-y", `${current.y.toFixed(2)}%`);
-    root.style.setProperty("--lens-r", `${current.r.toFixed(1)}px`);
+    // Written through a stylesheet rule so React never sees attributes it did
+    // not render, while only the lens element is invalidated.
+    setMotionStyles(LENS_SELECTOR, {
+      "--lens-x": `${current.x.toFixed(2)}%`,
+      "--lens-y": `${current.y.toFixed(2)}%`,
+      "--lens-r": `${current.r.toFixed(1)}px`,
+    });
   }, []);
 
   useEffect(() => {
     return () => {
-      const root = document.documentElement;
-      root.style.removeProperty("--lens-x");
-      root.style.removeProperty("--lens-y");
-      root.style.removeProperty("--lens-r");
+      clearMotionStyles(LENS_SELECTOR, LENS_PROPS);
     };
   }, []);
 
