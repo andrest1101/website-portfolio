@@ -12,7 +12,10 @@ export async function Navbar() {
   const certificatesAvailable = hasVerifiedCertificates(locale);
   const items: NavItem[] = [
     homeNavItem,
-    ...sectionNavItems.filter((item) => !item.requiresCertificates || certificatesAvailable),
+    // The "Let's talk" CTA already targets the contact section.
+    ...sectionNavItems.filter(
+      (item) => item.id !== "contact" && (!item.requiresCertificates || certificatesAvailable),
+    ),
   ];
 
   return <SiteHeader items={items} />;
