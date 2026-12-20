@@ -11,4 +11,9 @@ export const audioTracks: AudioTrack[] = [
     src: "/audio/all-i-ask.mp3",
     title: "All I Ask",
   },
+  {
+    src: "/audio/all-too-well.mp3",
+    title: "All Too Well",
+    artist: "Taylor Swift",
+  },
 ];

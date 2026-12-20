@@ -20,6 +20,7 @@ type PortraitAudioBadgeProps = {
 export function PortraitAudioBadge({ tracks }: PortraitAudioBadgeProps) {
   const t = useTranslations("Portrait");
   const audioRef = useRef<HTMLAudioElement>(null);
+  const resumeOnSwitch = useRef(false);
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const track = tracks[index];
@@ -32,6 +33,13 @@ export function PortraitAudioBadge({ tracks }: PortraitAudioBadgeProps) {
     }
 
     audio.volume = 0.4;
+
+    // Skipping while playing continues playback on the new track; skipping
+    // while paused stays paused.
+    if (resumeOnSwitch.current) {
+      resumeOnSwitch.current = false;
+      void audio.play().catch(() => setPlaying(false));
+    }
 
     return () => {
       audio.pause();
@@ -58,6 +66,7 @@ export function PortraitAudioBadge({ tracks }: PortraitAudioBadgeProps) {
 
   function playNext() {
     const audio = audioRef.current;
+    resumeOnSwitch.current = audio ? !audio.paused : false;
     audio?.pause();
     setPlaying(false);
     setIndex((current) => (current + 1) % tracks.length);
