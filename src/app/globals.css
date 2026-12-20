@@ -452,7 +452,7 @@
 }
 
 .hero-frame-in {
-  animation: hero-frame-in 1.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: hero-frame-in 1.15s cubic-bezier(0.16, 1, 0.3, 1) backwards;
   animation-delay: var(--motion-delay, 120ms);
 }
 

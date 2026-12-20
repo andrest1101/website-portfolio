@@ -14,6 +14,10 @@ type PortraitAudioBadgeProps = {
 
 const MASTER_VOLUME = 0.4;
 
+function volumeFor(track: AudioTrack | undefined): number {
+  return Math.min(1, MASTER_VOLUME * (track?.gain ?? 1));
+}
+
 /**
  * Vinyl play/pause control that sits on the portrait corner. Audio never
  * autoplays, the disc only spins while playing, and the spin is disabled under
@@ -22,31 +26,27 @@ const MASTER_VOLUME = 0.4;
 export function PortraitAudioBadge({ tracks }: PortraitAudioBadgeProps) {
   const t = useTranslations("Portrait");
   const audioRef = useRef<HTMLAudioElement>(null);
-  const resumeOnSwitch = useRef(false);
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const track = tracks[index];
 
+  // The source is managed imperatively so playback always starts inside the
+  // click handler; stricter autoplay policies reject play() from effects.
   useEffect(() => {
     const audio = audioRef.current;
+    const first = tracks[0];
 
-    if (!audio) {
+    if (!audio || !first) {
       return;
     }
 
-    audio.volume = Math.min(1, MASTER_VOLUME * (track.gain ?? 1));
-
-    // Skipping while playing continues playback on the new track; skipping
-    // while paused stays paused.
-    if (resumeOnSwitch.current) {
-      resumeOnSwitch.current = false;
-      void audio.play().catch(() => setPlaying(false));
-    }
+    audio.src = first.src;
+    audio.volume = volumeFor(first);
 
     return () => {
       audio.pause();
     };
-  }, [track]);
+  }, [tracks]);
 
   async function togglePlayback() {
     const audio = audioRef.current;
@@ -68,10 +68,18 @@ export function PortraitAudioBadge({ tracks }: PortraitAudioBadgeProps) {
 
   function playNext() {
     const audio = audioRef.current;
-    resumeOnSwitch.current = audio ? !audio.paused : false;
-    audio?.pause();
-    setPlaying(false);
+    const next = tracks[(index + 1) % tracks.length];
+
+    if (!audio || !next) {
+      return;
+    }
+
+    // Always start the next track: skipping while paused otherwise looks
+    // like the button does nothing.
+    audio.src = next.src;
+    audio.volume = volumeFor(next);
     setIndex((current) => (current + 1) % tracks.length);
+    void audio.play().catch(() => setPlaying(false));
   }
 
   if (!track) {
@@ -81,14 +89,14 @@ export function PortraitAudioBadge({ tracks }: PortraitAudioBadgeProps) {
   const label = playing ? t("pause", { title: track.title }) : t("play", { title: track.title });
 
   return (
-    <div className="absolute bottom-4 left-4 z-20 flex items-end gap-2">
+    <div className="pointer-events-none absolute inset-x-4 bottom-4 z-20 flex items-end justify-between gap-2">
       <button
         type="button"
         onClick={togglePlayback}
         aria-pressed={playing}
         aria-label={label}
         title={label}
-        className="group relative grid size-16 place-items-center rounded-full border border-border bg-bg/90 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.6)] backdrop-blur transition-colors duration-200 hover:border-accent/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+        className="group pointer-events-auto relative grid size-16 place-items-center rounded-full border border-border bg-bg/90 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.6)] backdrop-blur transition-colors duration-200 hover:border-accent/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
       >
         <span
           className={cn(
@@ -113,7 +121,7 @@ export function PortraitAudioBadge({ tracks }: PortraitAudioBadgeProps) {
           onClick={playNext}
           aria-label={t("next")}
           title={t("next")}
-          className="grid size-11 place-items-center rounded-full border border-border bg-bg/90 text-fg-muted backdrop-blur transition-colors hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+          className="pointer-events-auto grid size-11 place-items-center rounded-full border border-border bg-bg/90 text-fg-muted backdrop-blur transition-colors hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
         >
           <SkipForward aria-hidden="true" className="size-4" strokeWidth={1.9} />
         </button>
@@ -121,7 +129,6 @@ export function PortraitAudioBadge({ tracks }: PortraitAudioBadgeProps) {
 
       <audio
         ref={audioRef}
-        src={track.src}
         loop
         preload="none"
         onPlay={() => setPlaying(true)}

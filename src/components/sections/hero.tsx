@@ -241,15 +241,15 @@ export async function Hero() {
             <figure className="relative">
               <div
                 aria-hidden="true"
-                className="absolute -inset-3 rounded-[34px] border border-border sm:-inset-4"
+                className="pointer-events-none absolute -inset-3 rounded-[34px] border border-border sm:-inset-4"
               />
               <div
                 aria-hidden="true"
-                className="absolute -top-1 -left-1 z-10 size-14 rounded-tl-[28px] border-t-2 border-l-2 border-accent sm:size-16"
+                className="pointer-events-none absolute -top-1 -left-1 z-10 size-14 rounded-tl-[28px] border-t-2 border-l-2 border-accent sm:size-16"
               />
               <div
                 aria-hidden="true"
-                className="absolute -right-1 -bottom-1 z-10 size-14 rounded-br-[28px] border-r-2 border-b-2 border-accent sm:size-16"
+                className="pointer-events-none absolute -right-1 -bottom-1 z-10 size-14 rounded-br-[28px] border-r-2 border-b-2 border-accent sm:size-16"
               />
 
               <div
