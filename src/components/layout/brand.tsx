@@ -17,9 +17,19 @@ export function Brand({ className }: BrandProps) {
     >
       <span
         aria-hidden="true"
-        className="grid size-9 shrink-0 place-items-center rounded-[10px] bg-fg font-mono text-[0.625rem] font-semibold tracking-[0.04em] text-bg transition-colors duration-200 group-hover:bg-accent group-hover:text-accent-fg"
+        className="grid size-9 shrink-0 place-items-center rounded-[10px] bg-fg text-bg transition-colors duration-200 group-hover:bg-accent group-hover:text-accent-fg"
       >
-        ARS
+        <svg
+          viewBox="0 0 64 64"
+          className="size-5"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={6}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M18 46 L32 16 L46 46 M24 36 H40" />
+        </svg>
       </span>
       <span className="font-heading text-[0.9375rem] font-semibold tracking-tight text-fg sm:text-base">
         Andre Robert

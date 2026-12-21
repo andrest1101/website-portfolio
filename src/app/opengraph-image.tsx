@@ -51,12 +51,11 @@ export default function OpenGraphImage() {
               borderRadius: "16px",
               backgroundColor: "#111113",
               color: "#fafaf7",
-              fontSize: "22px",
+              fontSize: "32px",
               fontWeight: 700,
-              letterSpacing: "1px",
             }}
           >
-            ARS
+            A
           </div>
           <div
             style={{
