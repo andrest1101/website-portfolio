@@ -61,9 +61,10 @@ export function MobileNav({ items, activeId, open, onOpenChange, onReturnFocus }
         <nav aria-label={t("mobilePrimary")} className="flex-1 overflow-y-auto px-4 py-4">
           <ul className="flex flex-col gap-1">
             {items.map((item) => {
-              const isActive = item.page
-                ? pathname === item.href || pathname?.endsWith(item.href)
-                : activeId === item.id;
+              const isActive =
+                activeId === item.id ||
+                (item.pageHref !== undefined &&
+                  (pathname === item.pageHref || pathname?.endsWith(item.pageHref)));
 
               return (
                 <li key={item.id}>

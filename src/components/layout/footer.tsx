@@ -33,7 +33,7 @@ export async function Footer() {
   const certificatesAvailable = getVerifiedCertificates(locale).length > 0;
   const cvAvailable = isCvAvailable();
   const sectionLinks = sectionNavItems.filter(
-    (item) => !item.page && (!item.requiresCertificates || certificatesAvailable),
+    (item) => !item.requiresCertificates || certificatesAvailable,
   );
   const year = await getCopyrightYear();
 

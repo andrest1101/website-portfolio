@@ -57,9 +57,10 @@ export function SiteHeader({ items }: SiteHeaderProps) {
         <nav aria-label="Primary" className="hidden lg:block">
           <ul className="flex items-center gap-0.5">
             {items.map((item) => {
-              const isActive = item.page
-                ? pathname === item.href || pathname?.endsWith(item.href)
-                : activeId === item.id;
+              const isActive =
+                activeId === item.id ||
+                (item.pageHref !== undefined &&
+                  (pathname === item.pageHref || pathname?.endsWith(item.pageHref)));
 
               return (
                 <li key={item.id}>

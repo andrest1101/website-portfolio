@@ -21,12 +21,12 @@ export async function ArtTeaser({ index }: ArtTeaserProps) {
   const t = await getTranslations("ArtTeaser");
 
   return (
-    <Section id="art-preview" titleId="art-preview-title">
+    <Section id="art" titleId="art-title">
       <Reveal>
         <SectionHeading
           index={index}
           eyebrow={t("eyebrow")}
-          titleId="art-preview-title"
+          titleId="art-title"
           title={t("title")}
           description={t("description")}
         />
