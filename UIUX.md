@@ -529,16 +529,16 @@ Motion must express hierarchy, respond to intent, and make the interface feel al
 
 ### Motion preference
 
-The site is motion-forward: animations are on by default unless the operating system requests reduced motion. A compact Motion toggle (footer and mobile menu) lets each visitor explicitly reduce motion or re-enable it; the choice is stored in `localStorage`, applied before paint through `data-motion`, and survives language switches.
+The site is motion-forward: animations are on by default for every visitor. A compact Motion toggle (footer and mobile menu) lets each visitor turn motion off or back on; the choice is stored in `localStorage`, applied before paint through `data-motion`, and survives language switches. The operating system's `prefers-reduced-motion` setting is not applied automatically (owner decision, 2026-12-21); the toggle is how a visitor opts out.
 
 ### Accessibility & Performance
 
-- Respect `prefers-reduced-motion`: every keyframe, scroll-driven effect, tilt, magnetic transform, and view transition is disabled unless the visitor explicitly enables full motion; content renders in its final visible state.
+- Motion turns off only after an explicit visitor choice: when the Motion toggle is set to reduced, every keyframe, scroll-driven effect, tilt, magnetic transform, and view transition is disabled; content renders in its final visible state.
 - All motion uses transform, opacity, clip-path, or filter — never layout-triggering properties.
 - Never hide essential content behind animation. Reveal wrappers and flip headings must be progressive enhancement: content renders visible in HTML/CSS without JavaScript, and no-JS or reduced-motion users see the full content immediately. Do not rely on client-side animation state to make content visible.
 - Lighthouse LCP element (hero heading/portrait) never starts at `opacity: 0`.
 - Continuous animations stay decorative, use `pointer-events: none`, and pause on hover/focus where they carry text.
-- Media-query checks keep the Web Animations API controller aligned with the visitor's effective motion preference.
+- The Web Animations API controller reads the effective preference from `data-motion`, which stays in sync with stored choices.
 
 ---
 

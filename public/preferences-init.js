@@ -20,11 +20,8 @@
 
   try {
     var motion = localStorage.getItem("andre-portfolio-motion");
-    var reduced =
-      motion === "reduced" ||
-      (motion !== "full" && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-    document.documentElement.setAttribute("data-motion", reduced ? "reduced" : "full");
+    document.documentElement.setAttribute("data-motion", motion === "reduced" ? "reduced" : "full");
   } catch {
-    // Without storage the OS media query still drives the CSS fallback.
+    // Without storage the default stays on; the visitor can still toggle it.
   }
 })();

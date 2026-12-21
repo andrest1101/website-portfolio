@@ -14,7 +14,7 @@ export function getReducedMotionQuery(): MediaQueryList | null {
   return reducedMotionQuery;
 }
 
-/** Explicit visitor choice, or null when the site should follow the OS. */
+/** Explicit visitor choice, or null when nothing has been stored yet. */
 export function readStoredMotionPreference(): MotionPreference | null {
   if (typeof window === "undefined") {
     return null;
@@ -29,8 +29,10 @@ export function readStoredMotionPreference(): MotionPreference | null {
 }
 
 /**
- * Reconcile the `data-motion` attribute with storage and the OS preference.
- * Called after hydration, on navigation, and when the OS preference changes so
+ * Reconcile the `data-motion` attribute with storage.
+ *
+ * Motion is on by default for every visitor; only an explicit "off" choice is
+ * honored. Called after hydration, on navigation, and on preference changes so
  * the setting survives locale switches and client transitions.
  */
 export function syncMotionPreference(): void {
@@ -38,15 +40,7 @@ export function syncMotionPreference(): void {
     return;
   }
 
-  const root = document.documentElement;
-  const stored = readStoredMotionPreference();
-
-  if (stored) {
-    root.dataset.motion = stored;
-    return;
-  }
-
-  root.dataset.motion = getReducedMotionQuery()?.matches ? "reduced" : "full";
+  document.documentElement.dataset.motion = readStoredMotionPreference() ?? "full";
 }
 
 /** Effective motion check, honoring explicit choice before the OS setting. */
@@ -81,4 +75,4 @@ export function setMotionPreference(preference: MotionPreference): void {
 }
 
 /** Applies the effective motion preference before paint to avoid a flash. */
-export const motionInitScript = `(function(){try{var s=localStorage.getItem("${MOTION_STORAGE_KEY}");var m=(s==="full"||s==="reduced")?s:(window.matchMedia("(prefers-reduced-motion: reduce)").matches?"reduced":"full");document.documentElement.setAttribute("data-motion",m);}catch(e){}})();`;
+export const motionInitScript = `(function(){try{var s=localStorage.getItem("${MOTION_STORAGE_KEY}");var m=(s==="reduced")?"reduced":"full";document.documentElement.setAttribute("data-motion",m);}catch(e){}})();`;
