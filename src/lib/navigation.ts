@@ -18,6 +18,7 @@ export const sectionNavItems: readonly NavItem[] = [
   { id: "projects", href: "/#projects" },
   { id: "experience", href: "/#experience" },
   { id: "certificates", href: "/#certificates", requiresCertificates: true },
+  { id: "design", href: "/#design", pageHref: "/design" },
   { id: "art", href: "/#art", pageHref: "/art" },
   { id: "contact", href: "/#contact" },
 ];

@@ -13,6 +13,7 @@
     "home": "Home",
     "about": "About",
     "projects": "Projects",
+    "design": "Design",
     "art": "Art",
     "experience": "Experience",
     "certificates": "Certificates",
@@ -344,6 +345,41 @@
     "description": "A few favourites from the sketchbook. The full collection lives on the art page.",
     "cta": "View all {count} works",
     "openLabel": "Open the art gallery"
+  },
+  "DesignCategories": {
+    "solidworks": "SOLIDWORKS",
+    "autocad": "AutoCAD",
+    "figma": "Figma",
+    "poster": "Poster"
+  },
+  "DesignPage": {
+    "metaTitle": "Design",
+    "metaDescription": "A gallery of CAD models and design work by Andre Robert Silitonga, including SOLIDWORKS and AutoCAD pieces.",
+    "eyebrow": "Design Collection",
+    "title": "Built in CAD, collected here.",
+    "description": "A gallery of CAD models and design work from my mechatronics coursework. Open any piece to see it full size.",
+    "gallery": "Gallery",
+    "works": "Design works",
+    "count": "{count} works",
+    "filterLabel": "Filter design works by category",
+    "all": "All",
+    "showingAll": "Showing all {count, plural, one {# work} other {# works}}.",
+    "showingFiltered": "Showing {count, plural, one {# work} other {# works}} in {category}.",
+    "total": "{count, plural, one {# work} other {# works}} total",
+    "openLabel": "Open {category} design work {index}",
+    "workAlt": "{category} design work {index}",
+    "viewer": "Design image viewer",
+    "previous": "Previous work",
+    "next": "Next work",
+    "counter": "{index} / {total}",
+    "empty": "No design works are published yet."
+  },
+  "DesignTeaser": {
+    "eyebrow": "Design Collection",
+    "title": "Built in CAD, out in the open.",
+    "description": "A few picks from the design collection: SOLIDWORKS models and AutoCAD pieces from my mechatronics coursework. The full gallery lives on the design page.",
+    "cta": "View all {count} design works",
+    "openLabel": "Open the design gallery"
   },
   "ProjectGallery": {
     "viewer": "Project image viewer",

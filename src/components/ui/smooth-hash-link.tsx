@@ -13,6 +13,12 @@ import { prefersReducedMotion } from "@/lib/motion";
 type SmoothHashLinkProps = ComponentProps<typeof LocalizedLink> & {
   /** Extra callback for closing menus after an in-page jump. */
   onNavigate?: () => void;
+  /**
+   * Wait until an open sheet releases its body scroll lock before scrolling.
+   * Without this, a same-page jump started while the mobile sheet is closing
+   * gets cut off when the lock is released mid-scroll.
+   */
+  deferScroll?: boolean;
 };
 
 /**
@@ -20,7 +26,13 @@ type SmoothHashLinkProps = ComponentProps<typeof LocalizedLink> & {
  * of a router navigation. Cross-page hash links navigate without the browser's
  * instant jump, then `HashScroll` animates to the target once the page renders.
  */
-export function SmoothHashLink({ href, onClick, onNavigate, ...props }: SmoothHashLinkProps) {
+export function SmoothHashLink({
+  href,
+  onClick,
+  onNavigate,
+  deferScroll = false,
+  ...props
+}: SmoothHashLinkProps) {
   const locale = useLocale() as Locale;
   const router = useRouter();
 
@@ -49,11 +61,32 @@ export function SmoothHashLink({ href, onClick, onNavigate, ...props }: SmoothHa
       }
 
       event.preventDefault();
-      target.scrollIntoView({
-        behavior: prefersReducedMotion() ? "auto" : "smooth",
-        block: "start",
-      });
       history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+
+      const scroll = () => {
+        target.scrollIntoView({
+          behavior: prefersReducedMotion() ? "auto" : "smooth",
+          block: "start",
+        });
+      };
+
+      if (deferScroll) {
+        // Radix keeps `data-scroll-locked` on <body> until the sheet's exit
+        // animation unmounts its scroll lock; scroll once it is released.
+        const scrollWhenReleased = () => {
+          if (document.body.hasAttribute("data-scroll-locked")) {
+            window.requestAnimationFrame(scrollWhenReleased);
+            return;
+          }
+
+          scroll();
+        };
+
+        window.requestAnimationFrame(scrollWhenReleased);
+      } else {
+        scroll();
+      }
+
       onNavigate?.();
       return;
     }

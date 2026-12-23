@@ -71,6 +71,7 @@ export function MobileNav({ items, activeId, open, onOpenChange, onReturnFocus }
                   <SheetClose asChild>
                     <SmoothHashLink
                       href={item.href}
+                      deferScroll
                       aria-current={isActive ? "location" : undefined}
                       className={cn(
                         "flex min-h-12 items-center justify-between gap-3 rounded-xl px-4 font-heading text-base font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus",
@@ -118,6 +119,7 @@ export function MobileNav({ items, activeId, open, onOpenChange, onReturnFocus }
           <SheetClose asChild>
             <SmoothHashLink
               href="/#contact"
+              deferScroll
               className={cn(
                 buttonVariants({ variant: "primary", size: "lg" }),
                 "w-full rounded-full",

@@ -127,7 +127,11 @@ export function SiteHeader({ items }: SiteHeaderProps) {
                 activeId={activeId}
                 open={menuOpen}
                 onOpenChange={setMenuOpen}
-                onReturnFocus={() => menuButtonRef.current?.focus()}
+                // The header stays pinned at the top of the viewport, so focus
+                // return needs no scroll. Without preventScroll, focusing the
+                // sticky button shifts the page away from a section just
+                // reached from the menu.
+                onReturnFocus={() => menuButtonRef.current?.focus({ preventScroll: true })}
               />
             </Suspense>
           ) : null}

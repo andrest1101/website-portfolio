@@ -247,12 +247,14 @@ Navigation:
 - Projects.
 - Experience.
 - Certificates.
-- Contact.
+- Design.
+- Art.
 
 Link behavior:
 
-- Navbar items are homepage section anchors (`/#about`, `/#projects`, `/#experience`, `/#certificates`, `/#contact`). On the homepage they scroll smoothly to the section and indicate the active section.
-- Dedicated pages (`/projects`, `/certificates`, `/cv`, project case studies) are reached through section CTAs, cards, and the footer.
+- Navbar items are homepage section anchors (`/#about`, `/#projects`, `/#experience`, `/#certificates`, `/#design`, `/#art`); the Contact CTA targets `/#contact`. On the homepage they scroll smoothly to the section and indicate the active section.
+- Design and Art sit after Certificates, in that order: Design for CAD and engineering design work, Art for hand-drawn pieces. Each nav item lands on its homepage preview section; the full galleries (`/design`, `/art`) are reached through each preview's "View all" CTA, cards, and footer links. While `/design` or `/art` is open, its nav link keeps the active green underline.
+- Dedicated pages (`/projects`, `/design`, `/art`, `/certificates`, `/cv`, project case studies) are reached through section CTAs, cards, and the footer.
 - Navbar items without an available target section are hidden. For example, the Certificates item is hidden while no verified certificates exist.
 - On subpages, the same anchor links navigate back to the homepage section.
 - Clicking a section anchor on the same page scrolls smoothly instead of jumping; cross-page anchors navigate first and scroll after the page transition. Reduced motion switches this to an instant jump.
@@ -384,7 +386,17 @@ Lightbox:
 - Keyboard navigation.
 - Image alternative text.
 
-### 6.8 Contact
+### 6.8 Design
+
+A separate collection from software projects (the five project case studies stay unchanged). The homepage section previews four featured CAD works and links to the full `/design` gallery through a "View all {count} design works" CTA.
+
+- Categories: SOLIDWORKS, AutoCAD, Figma, Poster (Project Based Learning). Only categories that currently contain published works are shown as filters, so empty planned categories never appear.
+- Works are published without invented titles, dates, or descriptions; each shows its category badge and gallery number until the owner supplies real details.
+- Gallery: category filter chips with counts (same pressed-state and live status pattern as Projects), masonry columns that keep each PNG's intrinsic aspect ratio, and a lazy-loaded lightbox with previous/next controls, keyboard arrows, Escape, and focus return.
+- Homepage teaser cards use a 4:3 crop; the gallery and lightbox never crop a work. Images are served unoptimized so the owner's PNG screenshots keep their original sharpness.
+- Source files for download (AutoCAD/SOLIDWORKS) are not offered yet; a download action is only added once the owner supplies the actual files.
+
+### 6.9 Contact
 
 Visual direction:
 
@@ -396,7 +408,7 @@ Visual direction:
 
 Keep it simple and direct.
 
-### 6.9 Footer
+### 6.10 Footer
 
 - Owner name.
 - Copyright.
@@ -583,6 +595,13 @@ Every icon-only button must have an accessible label.
 - Avoid destructive cropping; previews use `object-top` in the card and `object-contain` in the lightbox.
 - Use optimized previews via `next/image`.
 - Link to the original credential on dicoding.com.
+
+### Design
+
+- Owner-provided PNG screenshots live under `public/images/design/<category>/` (for example `solidworks/`, `autocad/`); they are published at their original resolution and never re-encoded or cropped.
+- Teaser cards use `object-cover` inside a 4:3 frame; the `/design` gallery renders the intrinsic aspect ratio and the lightbox uses `object-contain`.
+- Every work carries a visible category badge; alt text names the category and work number without inventing a title.
+- Figma app designs and posters are added later under the same content module; no placeholder works or empty category filters are shown.
 
 ### Audio
 

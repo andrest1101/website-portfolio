@@ -71,6 +71,11 @@ export async function Footer() {
                 </LocalizedLink>
               </li>
               <li>
+                <LocalizedLink href="/design" className={footerLinkClass}>
+                  {tNav("design")}
+                </LocalizedLink>
+              </li>
+              <li>
                 <LocalizedLink href="/art" className={footerLinkClass}>
                   {tNav("art")}
                 </LocalizedLink>

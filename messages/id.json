@@ -13,6 +13,7 @@
     "home": "Beranda",
     "about": "Tentang",
     "projects": "Proyek",
+    "design": "Desain",
     "art": "Karya",
     "experience": "Pengalaman",
     "certificates": "Sertifikat",
@@ -344,6 +345,41 @@
     "description": "Beberapa karya favorit dari buku gambar. Koleksi lengkapnya ada di halaman karya.",
     "cta": "Lihat semua {count} karya",
     "openLabel": "Buka galeri karya"
+  },
+  "DesignCategories": {
+    "solidworks": "SOLIDWORKS",
+    "autocad": "AutoCAD",
+    "figma": "Figma",
+    "poster": "Poster"
+  },
+  "DesignPage": {
+    "metaTitle": "Desain",
+    "metaDescription": "Galeri model CAD dan karya desain Andre Robert Silitonga, termasuk karya SOLIDWORKS dan AutoCAD.",
+    "eyebrow": "Koleksi Desain",
+    "title": "Dibuat di CAD, dikumpulkan di sini.",
+    "description": "Galeri model CAD dan karya desain dari mata kuliah mekatronika saya. Buka salah satu karya untuk melihatnya dalam ukuran penuh.",
+    "gallery": "Galeri",
+    "works": "Karya desain",
+    "count": "{count} karya",
+    "filterLabel": "Filter karya desain berdasarkan kategori",
+    "all": "Semua",
+    "showingAll": "Menampilkan semua {count} karya.",
+    "showingFiltered": "Menampilkan {count} karya dalam {category}.",
+    "total": "total {count} karya",
+    "openLabel": "Buka karya desain {category} {index}",
+    "workAlt": "Karya desain {category} {index}",
+    "viewer": "Penampil gambar desain",
+    "previous": "Karya sebelumnya",
+    "next": "Karya berikutnya",
+    "counter": "{index} / {total}",
+    "empty": "Belum ada karya desain yang dipublikasikan."
+  },
+  "DesignTeaser": {
+    "eyebrow": "Koleksi Desain",
+    "title": "Dibuat di CAD, dipamerkan di sini.",
+    "description": "Beberapa pilihan dari koleksi desain: model SOLIDWORKS dan karya AutoCAD dari mata kuliah mekatronika. Galeri lengkapnya ada di halaman desain.",
+    "cta": "Lihat semua {count} karya desain",
+    "openLabel": "Buka galeri desain"
   },
   "ProjectGallery": {
     "viewer": "Penampil gambar proyek",

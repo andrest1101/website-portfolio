@@ -61,6 +61,11 @@ These items stay unchecked below and are never fabricated in the UI:
 - Second motion pass (owner request, 2026-12-19): portrait metadata updated to 842×1070; letter-flip section headings and a hero typewriter; draggable toolkit marquee with auto-scroll, momentum, keyboard support and a reduced-motion fallback; sliding theme pill plus a longer circular View Transition with a non-View-Transitions overlay fallback; parallax project covers, timeline draw, stronger hover/underline/sheen states; and an explicit Motion toggle that can override reduced motion while the default still follows the OS.
 - Remaining gaps stay omitted rather than invented: no CekGizi contributions/cover, no Sign Language details/cover, no CV PDF, no achievements, no X/domain link.
 
+### Design collection update (2026-12-23)
+
+- Added the separate Design collection with `/design` (EN) and `/id/design` (ID), kept apart from the five software project case studies. The nav item and footer link sit after Certificates and before Art; the homepage section `#design` previews four featured works and routes to the full gallery through "View all {count} design works".
+- Categories are SOLIDWORKS, AutoCAD, Figma, and Poster (Project Based Learning); only categories with published works render as filters. Nineteen owner-supplied PNG screenshots (13 SOLIDWORKS, 6 AutoCAD) are published under `public/images/design/` without titles, dates, or invented metadata; gallery images are served unoptimized to preserve their sharpness and uncropped in the lightbox. Figma and Poster works, plus downloadable CAD/SOLIDWORKS source files, are not added yet.
+
 ### Bilingual update (2026-12-19)
 
 - next-intl locale routing: English at `/`, Indonesian at `/id`, all pages under `src/app/[locale]`, and `src/proxy.ts` combining locale negotiation with the unknown-project 404 guard.
