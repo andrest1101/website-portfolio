@@ -65,7 +65,7 @@ export const profile: Profile = {
     "Based in Batam, Indonesia.",
     "Studying D4 Teknik Mekatronika at Politeknik Negeri Batam.",
     "Interested in software development, AI, and digital products.",
-    "Learns best by building real projects, and writes a PRD before coding.",
+    "Learns best by building real projects.",
     "Currently exploring mobile apps, web development, and AI integration.",
   ],
   cv: {

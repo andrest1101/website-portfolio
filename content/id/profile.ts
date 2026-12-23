@@ -65,7 +65,7 @@ export const profile: Profile = {
     "Berbasis di Batam, Indonesia.",
     "Menempuh D4 Teknik Mekatronika di Politeknik Negeri Batam.",
     "Tertarik pada pengembangan perangkat lunak, AI, dan produk digital.",
-    "Belajar paling baik lewat membangun proyek nyata, dan menulis PRD sebelum mulai ngoding.",
+    "Belajar paling baik lewat membangun proyek nyata.",
     "Saat ini mengeksplorasi aplikasi mobile, pengembangan web, dan integrasi AI.",
   ],
   cv: {
