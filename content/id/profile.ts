@@ -58,6 +58,8 @@ export const profile: Profile = {
     "Arsitektur perangkat lunak",
     "Aplikasi AI",
     "Desain produk dan UI/UX",
+    "Seni",
+    "Musik",
     "Rekayasa dan pemecahan masalah",
     "Pembelajaran berkelanjutan",
   ],

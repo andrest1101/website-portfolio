@@ -58,6 +58,8 @@
     - Software architecture.
     - AI applications.
     - Product design and UI/UX.
+    - Art.
+    - Music.
     - Engineering and problem-solving.
     - Continuous learning.
 
