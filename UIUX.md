@@ -304,7 +304,7 @@ Left:
 
 - Biography.
 - Educational background.
-- Technical interests.
+- Technical and creative interests, including Art and Music.
 - Current focus.
 
 Right:
@@ -395,6 +395,7 @@ A separate collection from software projects (the five project case studies stay
 - Figma is presented as four project albums (Habify, LaporAja, Puskeshat, Rupchain) rather than loose screens. Each album card shows a layered cover preview, year, tool, title, summary, and screen count; opening it reveals a dialog with the full-size screen stage, a thumbnail filmstrip, keyboard navigation (ArrowLeft/Right, Home, End), and a metadata sidebar (year, role, team, tools, description, responsibility, learning).
 - Every Figma album states plainly that it is static UI design only, with no interactive prototype or functional app. No prototype links, fake controls, or claims of a working app are shown.
 - Image works open in a lightbox that only cycles through image works (SOLIDWORKS, AutoCAD, posters), so the gallery card number matches the lightbox counter; Figma albums never enter that image rotation.
+- Every image stage (Project, Art, Design image lightboxes, the Figma album stage, and the case-study hero cover) uses the shared zoomable image stage: zoom in/out/reset buttons, double-click, touchpad pinch or Ctrl + scroll, pan once zoomed, and keyboard `+`, `-`, `0`. Magnifier affordances are visible at rest, not only on hover.
 - Gallery: category filter chips with counts (same pressed-state and live status pattern as Projects), masonry columns that keep each work's intrinsic aspect ratio, and dialogs loaded on demand the first time a work is opened.
 - Homepage teaser cards use a 4:3 crop for images and the same layered preview stage for a Figma album; the gallery and lightbox never crop a work. Screenshots are served unoptimized so the owner's PNG exports keep their original sharpness.
 - Source files for download (AutoCAD/SOLIDWORKS) are not offered yet; a download action is only added once the owner supplies the actual files.
@@ -523,7 +524,8 @@ Motion must express hierarchy, respond to intent, and make the interface feel al
 ### Choreography
 
 - **Hero:** CSS-keyframed entrance for eyebrow, headline, positioning, tagline, CTAs, social links, and stats; a typewriter focus line that cycles verified `currentFocus` phrases after hydration; a clip-path/scale frame reveal for the portrait; slow-drifting aura orbs; rotating circular text badge; pulse dot on the availability pill; pointer-tracked spotlight (`--mx`/`--my`).
-- **Page enter:** each page is wrapped in a React `<ViewTransition>` with a short enter/exit fade-rise; project cover images share a `view-transition-name` so the poster morphs between its card and the case-study hero. The header and footer sit outside the transition and stay anchored. `src/app/template.tsx` keeps a transform-only fallback for browsers without View Transitions.
+- **Page enter:** each page is wrapped in a React `<ViewTransition>` with a short enter/exit glide. Unmarked navigations slide in from the right; navigations tagged `nav-back` (for example returning to the home page from a subpage) slide in from the left. Old content leaves quickly, new content fades fast, and the horizontal slide lasts about 0.36 seconds. Project cover images share a `view-transition-name` so the poster morphs between its card and the case-study hero. The header and footer sit outside the transition and stay anchored. `src/app/template.tsx` keeps a transform-only fallback for browsers without View Transitions.
+- **Section jumps:** navbar and in-page hash links scroll to the target with a cancelable smooth scroll capped at about 0.65 seconds, then play a short settle on the target section, mirroring the direction of travel. Cross-page hash navigation jumps to the target before the new route paints, so the route transition captures the page already at the section.
 - **Toolkit marquee:** a draggable strip under the hero listing verified tools. It auto-scrolls slowly, supports pointer drag with momentum, arrow-key panning, pause on hover/focus, and a screen-reader list. Under reduced motion the automatic scroll stops but manual dragging still works.
 - **Scroll reveals:** progressive-enhancement `Reveal` wrapper with `up`, `left`, `right`, `zoom`, and `fade` variants. Hidden only after hydration for below-fold elements; content stays visible in server HTML and for no-JS/reduced-motion visitors.
 - **Text effects:** section headings split into letter spans that flip in 3D with a stagger when they enter the viewport. The accessible title stays as plain text; the animated glyphs are `aria-hidden` and only armed after hydration.

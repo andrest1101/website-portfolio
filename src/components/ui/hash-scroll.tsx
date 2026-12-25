@@ -1,48 +1,74 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 
 import { consumePendingHash } from "@/lib/hash-scroll";
-import { prefersReducedMotion } from "@/lib/motion";
+import { jumpToTarget, scrollToTarget } from "@/lib/scroll";
 
-function scrollToHash(hash: string, attempts = 0): void {
-  const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
-  if (!target) {
-    if (attempts < 60) {
-      window.requestAnimationFrame(() => scrollToHash(hash, attempts + 1));
-    }
-    return;
+function findTarget(hash: string): HTMLElement | null {
+  const id = decodeURIComponent(hash.slice(1));
+  if (!id) {
+    return null;
   }
 
-  target.scrollIntoView({
-    behavior: prefersReducedMotion() ? "auto" : "smooth",
-    block: "start",
-  });
-  history.replaceState(null, "", hash);
+  return document.getElementById(id);
 }
 
 /**
- * Finishes cross-page hash navigation after the new route renders, and keeps
- * back/forward hash changes smooth. Renders nothing.
+ * Finishes cross-page hash navigation before the new route paints, so the
+ * route transition captures the page already scrolled to the target. Back and
+ * forward hash changes keep the smooth scroll.
  */
 export function HashScroll() {
   const pathname = usePathname();
+  const frameRef = useRef(0);
 
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const pending = consumePendingHash();
 
-    if (pending) {
-      const timer = window.setTimeout(() => scrollToHash(pending), 220);
-      return () => window.clearTimeout(timer);
+    if (!pending) {
+      return;
     }
+
+    let attempts = 0;
+
+    const apply = () => {
+      const target = findTarget(pending);
+
+      if (!target) {
+        if (attempts < 60) {
+          attempts += 1;
+          frameRef.current = window.requestAnimationFrame(apply);
+        }
+        return;
+      }
+
+      jumpToTarget(target);
+      history.replaceState(history.state, "", pending);
+    };
+
+    apply();
+
+    return () => {
+      if (frameRef.current !== 0) {
+        window.cancelAnimationFrame(frameRef.current);
+      }
+    };
   }, [pathname]);
 
   useEffect(() => {
     const handleHashChange = () => {
-      if (window.location.hash) {
-        scrollToHash(window.location.hash);
+      if (!window.location.hash) {
+        return;
+      }
+
+      const target = findTarget(window.location.hash);
+
+      if (target) {
+        scrollToTarget(target);
       }
     };
 

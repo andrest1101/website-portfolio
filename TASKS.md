@@ -27,6 +27,12 @@ A successful build alone does not mean a phase is complete.
 
 ---
 
+### Interaction polish (2026-12-25)
+
+- Interests now include Art and Music (EN) and Seni and Musik (ID) in `content/{en,id}/profile.ts`; `CONTENT.md` and `UIUX.md` reflect the updated list.
+- Added a shared `ZoomableImage` stage. It is used by the Project, Art, and Design image lightboxes, the Figma album stage, and the case-study hero cover via a new magnifier control. Zoom supports buttons, double-click, touchpad pinch or Ctrl + scroll, pan once zoomed, and keyboard `+`/`-`/`0`. Magnifier affordances on Art, Design, and Project gallery cards are visible at rest instead of hover-only.
+- Navigation motion: same-page hash links now use a cancelable smooth scroll capped at about 0.65 seconds and play a short settle on the target section. Cross-page hash navigation jumps to the target before the new route paints. Route view transitions now slide (exit in 0.16 seconds, fade in 0.18 seconds, horizontal slide about 0.36 seconds), with `nav-back` links sliding in from the left.
+
 ## Launch Readiness Snapshot (2026-12-19)
 
 ### Completed

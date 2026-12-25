@@ -8,11 +8,12 @@ import { LocalizedLink } from "@/components/ui/localized-link";
 import type { Locale } from "@/i18n/routing";
 import { setPendingHash } from "@/lib/hash-scroll";
 import { localeHref } from "@/lib/href";
-import { prefersReducedMotion } from "@/lib/motion";
+import { scrollToTarget } from "@/lib/scroll";
 
 type SmoothHashLinkProps = ComponentProps<typeof LocalizedLink> & {
   /** Extra callback for closing menus after an in-page jump. */
   onNavigate?: () => void;
+  transitionTypes?: string[];
   /**
    * Wait until an open sheet releases its body scroll lock before scrolling.
    * Without this, a same-page jump started while the mobile sheet is closing
@@ -24,13 +25,14 @@ type SmoothHashLinkProps = ComponentProps<typeof LocalizedLink> & {
 /**
  * Internal link that turns same-page hash targets into a smooth scroll instead
  * of a router navigation. Cross-page hash links navigate without the browser's
- * instant jump, then `HashScroll` animates to the target once the page renders.
+ * instant jump, then `HashScroll` scrolls to the target once the page renders.
  */
 export function SmoothHashLink({
   href,
   onClick,
   onNavigate,
   deferScroll = false,
+  transitionTypes,
   ...props
 }: SmoothHashLinkProps) {
   const locale = useLocale() as Locale;
@@ -61,13 +63,10 @@ export function SmoothHashLink({
       }
 
       event.preventDefault();
-      history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+      history.replaceState(history.state, "", `${url.pathname}${url.search}${url.hash}`);
 
       const scroll = () => {
-        target.scrollIntoView({
-          behavior: prefersReducedMotion() ? "auto" : "smooth",
-          block: "start",
-        });
+        scrollToTarget(target);
       };
 
       if (deferScroll) {
@@ -93,7 +92,20 @@ export function SmoothHashLink({
 
     event.preventDefault();
     setPendingHash(url.hash);
-    router.push(`${url.pathname}${url.search}`, { scroll: false });
+
+    let types = transitionTypes;
+
+    if (!types) {
+      const isHomePath = (path: string) => path === "/" || path === `/${locale}`;
+      if (isHomePath(url.pathname) && !isHomePath(window.location.pathname)) {
+        types = ["nav-back"];
+      }
+    }
+
+    router.push(`${url.pathname}${url.search}`, {
+      scroll: false,
+      ...(types ? { transitionTypes: types } : {}),
+    });
     onNavigate?.();
   }
 
