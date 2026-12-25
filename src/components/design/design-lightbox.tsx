@@ -3,6 +3,7 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { KeyboardEvent } from "react";
+import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
@@ -34,6 +35,7 @@ export function DesignLightbox({
 }: DesignLightboxProps) {
   const t = useTranslations("DesignPage");
   const tCategories = useTranslations("DesignCategories");
+  const [maximized, setMaximized] = useState(false);
   const position = Math.min(index, works.length - 1);
   const active = works[position];
 
@@ -75,7 +77,11 @@ export function DesignLightbox({
           event.preventDefault();
           onReturnFocus();
         }}
-        className="max-h-[92svh] w-full max-w-[calc(100%-2rem)] gap-0 overflow-hidden p-0 sm:max-w-6xl"
+        className={
+          maximized
+            ? "image-viewer-dialog !top-0 !left-0 flex !h-[100dvh] !h-[100svh] !max-h-none !w-full !max-w-none !translate-x-0 !translate-y-0 flex-col gap-0 overflow-hidden rounded-none p-0 sm:!max-w-none"
+            : "image-viewer-dialog flex h-[min(calc(68svh+12rem),92svh)] max-h-[92svh] w-full max-w-[calc(100%-2rem)] flex-col gap-0 overflow-hidden p-0 sm:max-w-6xl"
+        }
       >
         <DialogTitle className="sr-only">{t("viewer")}</DialogTitle>
         <DialogDescription className="sr-only">
@@ -83,8 +89,21 @@ export function DesignLightbox({
           {category} · {counter}
         </DialogDescription>
 
-        <div className="bg-surface-2 p-4 pt-14 sm:p-6 sm:pt-14">
-          <div key={active.src} className="media-image-in relative h-[68svh] w-full">
+        <div
+          className={
+            maximized
+              ? "image-viewer-panel flex min-h-0 flex-1 flex-col bg-surface-2 p-3 pt-14 sm:p-6 sm:pt-14"
+              : "image-viewer-panel flex flex-none flex-col bg-surface-2 p-4 pt-14 sm:p-6 sm:pt-14"
+          }
+        >
+          <div
+            key={active.src}
+            className={
+              maximized
+                ? "image-viewer-media media-image-in relative min-h-0 flex-1"
+                : "image-viewer-media media-image-in relative h-[68svh] w-full flex-none"
+            }
+          >
             <ZoomableImage
               src={active.src}
               alt={
@@ -95,6 +114,8 @@ export function DesignLightbox({
               width={active.width}
               height={active.height}
               unoptimized
+              maximized={maximized}
+              onToggleMaximize={() => setMaximized((value) => !value)}
             />
           </div>
         </div>

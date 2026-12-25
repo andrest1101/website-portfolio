@@ -1,6 +1,6 @@
 "use client";
 
-import { RotateCcw, ZoomIn, ZoomOut } from "lucide-react";
+import { Maximize2, Minimize2, RotateCcw, ZoomIn, ZoomOut } from "lucide-react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import {
@@ -82,6 +82,8 @@ type ZoomableImageProps = {
    * zoom and panning take over once the image is zoomed.
    */
   allowTouchScroll?: boolean;
+  maximized?: boolean;
+  onToggleMaximize?: () => void;
   className?: string;
 };
 
@@ -106,6 +108,8 @@ export function ZoomableImage({
   quality = 90,
   unoptimized = false,
   allowTouchScroll = false,
+  maximized = false,
+  onToggleMaximize,
   className,
 }: ZoomableImageProps) {
   const t = useTranslations("ImageZoom");
@@ -568,6 +572,25 @@ export function ZoomableImage({
           className="pointer-events-none object-contain"
         />
       </div>
+
+      {onToggleMaximize ? (
+        <button
+          type="button"
+          aria-label={maximized ? t("restoreViewer") : t("maximizeViewer")}
+          title={maximized ? t("restoreViewer") : t("maximizeViewer")}
+          onClick={onToggleMaximize}
+          className={cn(
+            TOOLBAR_BUTTON_CLASS,
+            "absolute top-3 right-3 z-20 size-10 border border-border bg-bg/90 shadow-lg backdrop-blur",
+          )}
+        >
+          {maximized ? (
+            <Minimize2 aria-hidden="true" className="size-4" strokeWidth={1.9} />
+          ) : (
+            <Maximize2 aria-hidden="true" className="size-4" strokeWidth={1.9} />
+          )}
+        </button>
+      ) : null}
 
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-end justify-between gap-2 p-3">
         <span className="hidden items-center rounded-full border border-border bg-bg/85 px-2.5 py-1 text-[0.625rem] font-medium text-fg-muted backdrop-blur sm:inline-flex">

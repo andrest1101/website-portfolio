@@ -15,6 +15,8 @@
     "zoomIn": "Zoom in",
     "zoomOut": "Zoom out",
     "reset": "Reset zoom",
+    "maximizeViewer": "Maximize viewer",
+    "restoreViewer": "Restore viewer size",
     "hint": "Pinch or Ctrl + scroll to zoom"
   },
   "Navigation": {

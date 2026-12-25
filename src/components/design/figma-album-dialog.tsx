@@ -31,6 +31,7 @@ export function FigmaAlbumDialog({
   onOpenChange,
   onReturnFocus,
 }: FigmaAlbumDialogProps) {
+  const [maximized, setMaximized] = useState(false);
   const t = useTranslations("DesignPage");
   const tCategories = useTranslations("DesignCategories");
   const total = project.screens.length;
@@ -109,7 +110,11 @@ export function FigmaAlbumDialog({
           setIndex(coverPosition);
           onReturnFocus();
         }}
-        className="flex h-[min(46rem,92svh)] w-full max-w-[calc(100%-1.5rem)] flex-col gap-0 overflow-hidden p-0 sm:max-w-6xl lg:max-w-[80rem]"
+        className={
+          maximized
+            ? "image-viewer-dialog !top-0 !left-0 flex !h-[100dvh] !h-[100svh] !max-h-none !w-full !max-w-none !translate-x-0 !translate-y-0 flex-col gap-0 overflow-hidden rounded-none p-0 sm:!max-w-none"
+            : "image-viewer-dialog flex h-[min(46rem,92svh)] w-full max-w-[calc(100%-1.5rem)] flex-col gap-0 overflow-hidden p-0 sm:max-w-6xl lg:max-w-[80rem]"
+        }
       >
         <DialogTitle className="sr-only">
           {t("albumDialogTitle", { title: project.title })}
@@ -118,7 +123,13 @@ export function FigmaAlbumDialog({
 
         <div className="flex min-h-0 flex-1 flex-col overflow-y-auto lg:grid lg:grid-cols-[minmax(0,1fr)_22rem] lg:overflow-hidden">
           <div className="flex shrink-0 flex-col bg-surface-2 lg:min-h-0 lg:flex-1">
-            <div className="relative flex h-[42svh] shrink-0 items-center justify-center p-4 pt-14 sm:h-[46svh] sm:p-6 sm:pt-14 lg:h-auto lg:min-h-0 lg:flex-1 lg:p-8 lg:pt-14">
+            <div
+              className={
+                maximized
+                  ? "image-viewer-media relative flex min-h-[45svh] flex-1 items-center justify-center p-3 pt-14 sm:p-6 sm:pt-14 lg:min-h-0 lg:p-8 lg:pt-14"
+                  : "image-viewer-media relative flex h-[42svh] shrink-0 items-center justify-center p-4 pt-14 sm:h-[46svh] sm:p-6 sm:pt-14 lg:h-auto lg:min-h-0 lg:flex-1 lg:p-8 lg:pt-14"
+              }
+            >
               <div key={screen.src} className="media-image-in relative h-full w-full">
                 <ZoomableImage
                   src={screen.src}
@@ -131,6 +142,8 @@ export function FigmaAlbumDialog({
                   height={screen.height}
                   unoptimized
                   allowTouchScroll
+                  maximized={maximized}
+                  onToggleMaximize={() => setMaximized((value) => !value)}
                 />
               </div>
             </div>

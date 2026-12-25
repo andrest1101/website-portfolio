@@ -677,6 +677,39 @@ html.is-dragging .marquee {
   animation: media-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+.image-viewer-dialog {
+  transition:
+    top 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    left 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    max-width 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    max-height 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    translate 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.image-viewer-panel,
+.image-viewer-media {
+  transition:
+    flex 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion]) .image-viewer-dialog,
+  html:not([data-motion]) .image-viewer-panel,
+  html:not([data-motion]) .image-viewer-media {
+    transition: none;
+  }
+}
+
+html[data-motion="reduced"] .image-viewer-dialog,
+html[data-motion="reduced"] .image-viewer-panel,
+html[data-motion="reduced"] .image-viewer-media {
+  transition: none;
+}
+
 .hero-orb {
   position: absolute;
   border-radius: 9999px;
