@@ -64,7 +64,14 @@ These items stay unchecked below and are never fabricated in the UI:
 ### Design collection update (2026-12-23)
 
 - Added the separate Design collection with `/design` (EN) and `/id/design` (ID), kept apart from the five software project case studies. The nav item and footer link sit after Certificates and before Art; the homepage section `#design` previews four featured works and routes to the full gallery through "View all {count} design works".
-- Categories are SOLIDWORKS, AutoCAD, Figma, and Poster (Project Based Learning); only categories with published works render as filters. Nineteen owner-supplied PNG screenshots (13 SOLIDWORKS, 6 AutoCAD) are published under `public/images/design/` without titles, dates, or invented metadata; gallery images are served unoptimized to preserve their sharpness and uncropped in the lightbox. Figma and Poster works, plus downloadable CAD/SOLIDWORKS source files, are not added yet.
+- Categories are SOLIDWORKS, AutoCAD, Figma, and Poster (Project Based Learning); only categories with published works render as filters. Nineteen owner-supplied PNG screenshots (13 SOLIDWORKS, 6 AutoCAD) are published under `public/images/design/` without titles, dates, or invented metadata; gallery images are served unoptimized to preserve their sharpness and uncropped in the lightbox. Figma and Poster works were added in the 2026-12-25 expansion below; downloadable CAD/SOLIDWORKS source files are still not added.
+
+### Design collection expansion: posters and Figma albums (2026-12-25)
+
+- Added the two owner-supplied posters (`stop-distraksi-handphone.webp` and `cartesian-mesin-kendali.webp`, 2000×2828 WebP quality 90 derived from the 4961×7016 originals kept in gitignored `source-assets/design/poster/`) under the Poster (Project Based Learning) category.
+- Added four Figma project albums (Habify, LaporAja, Puskeshat, Rupchain) with 12 static screens each. Project folders and screens were renamed to semantic, ordered file names; each project has an accurate README.md. LaporAja's duplicate home export was removed from the public set and kept in `source-assets/design/figma/laporaja-app/`.
+- Figma is shown as album cards that open a dedicated dialog with a full-size screen stage (unoptimized), thumbnail filmstrip, Arrow/Home/End navigation, metadata sidebar, and an explicit "static UI design only, no interactive prototype" notice. The image lightbox now cycles only through image works so card numbers match the viewer counter.
+- The Design collection now totals 25 works (13 SOLIDWORKS, 6 AutoCAD, 4 Figma albums, 2 posters) in both EN and ID. The homepage teaser shows one pick per category. Downloadable CAD/SOLIDWORKS source files remain deferred.
 
 ### Bilingual update (2026-12-19)
 

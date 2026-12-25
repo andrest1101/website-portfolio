@@ -572,6 +572,22 @@ html.is-dragging .marquee {
     linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
 }
 
+/* Themed stage behind layered Figma album previews */
+.figma-stage {
+  background-color: var(--surface-2);
+  background:
+    radial-gradient(
+      circle at 50% 32%,
+      color-mix(in oklab, var(--accent) 16%, transparent),
+      transparent 58%
+    ),
+    linear-gradient(
+      180deg,
+      var(--surface-2) 0%,
+      color-mix(in oklab, var(--surface-2) 78%, var(--bg)) 100%
+    );
+}
+
 .portrait-glow {
   background: radial-gradient(
     circle,

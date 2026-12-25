@@ -1,16 +1,27 @@
 "use client";
 
-import { ZoomIn } from "lucide-react";
+import { ArrowUpRight, Images, ZoomIn } from "lucide-react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { lazy, Suspense, useRef, useState, type CSSProperties } from "react";
 
+import { FigmaProjectVisual } from "@/components/design/figma-project-visual";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { designCategories } from "@content/design";
-import type { DesignCategory, DesignWork } from "@content/design";
+import type {
+  DesignCategory,
+  DesignWork,
+  FigmaProjectWork,
+  ImageDesignWork,
+} from "@content/design";
 
 const DesignLightbox = lazy(() =>
   import("./design-lightbox").then((mod) => ({ default: mod.DesignLightbox })),
+);
+
+const FigmaAlbumDialog = lazy(() =>
+  import("./figma-album-dialog").then((mod) => ({ default: mod.FigmaAlbumDialog })),
 );
 
 type DesignFilter = DesignCategory | "all";
@@ -20,10 +31,11 @@ type DesignGalleryProps = {
 };
 
 /**
- * Filterable masonry gallery for the design collection. Every piece opens in
- * a lightbox; the dialog bundle is loaded on demand the first time a work is
- * opened. Images are served unoptimized so the owner's PNG screenshots keep
- * their original sharpness.
+ * Filterable masonry gallery for the design collection. Image works open in a
+ * lightbox that only cycles through images, so card numbers match the viewer
+ * counter. Figma projects are album cards that open a dedicated screen viewer.
+ * Both dialog bundles load on demand the first time a work is opened. Images
+ * are served unoptimized so the owner's screenshots keep their sharpness.
  */
 export function DesignGallery({ works }: DesignGalleryProps) {
   const t = useTranslations("DesignPage");
@@ -32,6 +44,9 @@ export function DesignGallery({ works }: DesignGalleryProps) {
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [lightboxLoaded, setLightboxLoaded] = useState(false);
+  const [album, setAlbum] = useState<FigmaProjectWork | null>(null);
+  const [albumOpen, setAlbumOpen] = useState(false);
+  const [albumLoaded, setAlbumLoaded] = useState(false);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
 
   const categories = designCategories.filter((category) =>
@@ -39,17 +54,33 @@ export function DesignGallery({ works }: DesignGalleryProps) {
   );
   const filtered =
     activeFilter === "all" ? works : works.filter((work) => work.category === activeFilter);
+  const imageWorks = filtered.filter((work): work is ImageDesignWork => work.kind === "image");
+  const imagePositionById = new Map(imageWorks.map((work, index) => [work.id, index]));
   const activeLabel = activeFilter === "all" ? t("all") : tCategories(activeFilter);
+  // Figma albums and posters read better as two wider columns that fill the
+  // row; the image-only categories keep the three-column masonry rhythm.
+  const wideCards = activeFilter === "figma" || activeFilter === "poster";
 
-  function openAt(index: number, trigger: HTMLButtonElement) {
+  function openImageAt(index: number, trigger: HTMLButtonElement) {
     triggerRef.current = trigger;
     setActiveIndex(index);
     setLightboxLoaded(true);
     setOpen(true);
   }
 
+  function openAlbum(project: FigmaProjectWork, trigger: HTMLButtonElement) {
+    triggerRef.current = trigger;
+    setAlbum(project);
+    setAlbumLoaded(true);
+    setAlbumOpen(true);
+  }
+
   function prefetchLightbox() {
     void import("./design-lightbox");
+  }
+
+  function prefetchAlbum() {
+    void import("./figma-album-dialog");
   }
 
   if (works.length === 0) {
@@ -111,34 +142,107 @@ export function DesignGallery({ works }: DesignGalleryProps) {
         </p>
       </div>
 
-      <ul key={activeFilter} className="mt-8 columns-1 gap-4 sm:columns-2 lg:columns-3">
+      <ul
+        key={activeFilter}
+        className={cn(
+          "mt-8 columns-1 gap-4 sm:columns-2",
+          wideCards ? "lg:columns-2" : "lg:columns-3",
+        )}
+      >
         {filtered.map((work, index) => {
-          const number = String(index + 1).padStart(2, "0");
           const category = tCategories(work.category);
+          const delayStyle = {
+            "--enter-delay": `${Math.min(index, 12) * 45}ms`,
+          } as CSSProperties;
+
+          if (work.kind === "figma") {
+            const screenCount = work.screens.length;
+
+            return (
+              <li key={work.id} className="card-enter mb-4 break-inside-avoid" style={delayStyle}>
+                <button
+                  type="button"
+                  onClick={(event) => openAlbum(work, event.currentTarget)}
+                  onPointerEnter={prefetchAlbum}
+                  onFocus={prefetchAlbum}
+                  aria-label={t("openAlbumLabel", { title: work.title, count: screenCount })}
+                  data-tilt=""
+                  data-tilt-strength="1.1"
+                  className="group relative block w-full cursor-pointer overflow-hidden rounded-2xl border border-border bg-surface text-left transition-colors duration-300 hover:border-accent/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                >
+                  <span className="relative block aspect-[4/3] overflow-hidden border-b border-border bg-surface-2">
+                    <FigmaProjectVisual project={work} sizes="(min-width: 1024px) 12vw, 24vw" />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute top-2.5 left-2.5 rounded-md border border-border bg-bg/85 px-1.5 py-0.5 font-mono text-[0.625rem] leading-none tracking-[0.1em] text-fg-muted uppercase backdrop-blur"
+                    >
+                      {category}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute top-2.5 right-2.5 grid size-8 place-items-center rounded-full border border-border bg-bg/85 text-fg-muted backdrop-blur transition-colors duration-300 group-hover:border-accent/50 group-hover:text-accent-strong"
+                    >
+                      <Images className="size-3.5" strokeWidth={1.9} />
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute right-2.5 bottom-2.5 rounded-md border border-border bg-bg/85 px-1.5 py-0.5 font-mono text-[0.625rem] leading-none tracking-[0.1em] text-fg-muted uppercase backdrop-blur"
+                    >
+                      {t("screens", { count: screenCount })}
+                    </span>
+                  </span>
+
+                  <span className="block p-4">
+                    <span className="flex items-center justify-between gap-2 font-mono text-[0.625rem] tracking-[0.12em] text-fg-muted uppercase">
+                      <span>{work.year}</span>
+                      <span>{work.tools}</span>
+                    </span>
+                    <span className="mt-1.5 block font-heading text-lg leading-snug font-semibold tracking-tight text-fg">
+                      {work.title}
+                    </span>
+                    <span className="mt-1.5 line-clamp-2 block text-sm leading-relaxed text-fg-muted">
+                      {work.summary}
+                    </span>
+                    <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-accent-strong">
+                      {t("viewAlbum")}
+                      <ArrowUpRight
+                        aria-hidden="true"
+                        strokeWidth={1.9}
+                        className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      />
+                    </span>
+                  </span>
+                </button>
+              </li>
+            );
+          }
+
+          const imagePosition = imagePositionById.get(work.id) ?? 0;
+          const number = String(imagePosition + 1).padStart(2, "0");
 
           return (
-            <li
-              key={work.src}
-              className="card-enter mb-4 break-inside-avoid"
-              style={
-                {
-                  "--enter-delay": `${Math.min(index, 12) * 45}ms`,
-                } as CSSProperties
-              }
-            >
+            <li key={work.id} className="card-enter mb-4 break-inside-avoid" style={delayStyle}>
               <button
                 type="button"
-                onClick={(event) => openAt(index, event.currentTarget)}
+                onClick={(event) => openImageAt(imagePosition, event.currentTarget)}
                 onPointerEnter={prefetchLightbox}
                 onFocus={prefetchLightbox}
-                aria-label={t("openLabel", { category, index: number })}
+                aria-label={
+                  work.title
+                    ? t("openTitledLabel", { category, title: work.title })
+                    : t("openLabel", { category, index: imagePosition + 1 })
+                }
                 data-tilt=""
                 data-tilt-strength="1.1"
                 className="group relative block w-full cursor-zoom-in overflow-hidden rounded-2xl border border-border bg-surface-2 transition-colors duration-300 hover:border-accent/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
               >
                 <Image
                   src={work.src}
-                  alt={t("workAlt", { category, index: index + 1 })}
+                  alt={
+                    work.title
+                      ? `${work.title} (${category})`
+                      : t("workAlt", { category, index: imagePosition + 1 })
+                  }
                   width={work.width}
                   height={work.height}
                   unoptimized
@@ -175,11 +279,23 @@ export function DesignGallery({ works }: DesignGalleryProps) {
       {lightboxLoaded ? (
         <Suspense fallback={null}>
           <DesignLightbox
-            works={filtered}
+            works={imageWorks}
             index={activeIndex}
             open={open}
             onOpenChange={setOpen}
             onIndexChange={setActiveIndex}
+            onReturnFocus={() => triggerRef.current?.focus()}
+          />
+        </Suspense>
+      ) : null}
+
+      {albumLoaded && album ? (
+        <Suspense fallback={null}>
+          <FigmaAlbumDialog
+            key={album.slug}
+            project={album}
+            open={albumOpen}
+            onOpenChange={setAlbumOpen}
             onReturnFocus={() => triggerRef.current?.focus()}
           />
         </Suspense>

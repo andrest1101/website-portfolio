@@ -7,10 +7,10 @@ import type { KeyboardEvent } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import type { DesignWork } from "@content/design";
+import type { ImageDesignWork } from "@content/design";
 
 type DesignLightboxProps = {
-  works: readonly DesignWork[];
+  works: readonly ImageDesignWork[];
   index: number;
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -19,9 +19,10 @@ type DesignLightboxProps = {
 };
 
 /**
- * Full-size viewer for a design category, loaded on demand. Radix Dialog
- * handles Escape, focus trapping, and focus return; arrow keys move between
- * the works that are currently shown in the gallery.
+ * Full-size viewer for the image works in the design gallery (SOLIDWORKS,
+ * AutoCAD, posters), loaded on demand. Radix Dialog handles Escape, focus
+ * trapping, and focus return; arrow keys move between the image works that
+ * are currently shown. Figma project albums use their own dialog.
  */
 export function DesignLightbox({
   works,
@@ -78,6 +79,7 @@ export function DesignLightbox({
       >
         <DialogTitle className="sr-only">{t("viewer")}</DialogTitle>
         <DialogDescription className="sr-only">
+          {active.title ? `${active.title} · ` : ""}
           {category} · {counter}
         </DialogDescription>
 
@@ -88,7 +90,11 @@ export function DesignLightbox({
           >
             <Image
               src={active.src}
-              alt={t("workAlt", { category, index: position + 1 })}
+              alt={
+                active.title
+                  ? `${active.title} (${category})`
+                  : t("workAlt", { category, index: position + 1 })
+              }
               fill
               sizes="(min-width: 1024px) 72rem, 100vw"
               unoptimized
@@ -111,6 +117,11 @@ export function DesignLightbox({
           </Button>
 
           <div className="flex min-w-0 flex-col items-center gap-1">
+            {active.title ? (
+              <span className="max-w-full truncate text-sm font-medium text-fg">
+                {active.title}
+              </span>
+            ) : null}
             <span className="max-w-full truncate rounded-md border border-border bg-surface-2 px-1.5 py-0.5 font-mono text-[0.625rem] tracking-[0.1em] text-fg-muted uppercase">
               {category}
             </span>

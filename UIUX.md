@@ -253,7 +253,7 @@ Navigation:
 Link behavior:
 
 - Navbar items are homepage section anchors (`/#about`, `/#projects`, `/#experience`, `/#certificates`, `/#design`, `/#art`); the Contact CTA targets `/#contact`. On the homepage they scroll smoothly to the section and indicate the active section.
-- Design and Art sit after Certificates, in that order: Design for CAD and engineering design work, Art for hand-drawn pieces. Each nav item lands on its homepage preview section; the full galleries (`/design`, `/art`) are reached through each preview's "View all" CTA, cards, and footer links. While `/design` or `/art` is open, its nav link keeps the active green underline.
+- Design and Art sit after Certificates, in that order: Design for CAD, Figma UI, and poster work, Art for hand-drawn pieces. Each nav item lands on its homepage preview section; the full galleries (`/design`, `/art`) are reached through each preview's "View all" CTA, cards, and footer links. While `/design` or `/art` is open, its nav link keeps the active green underline.
 - Dedicated pages (`/projects`, `/design`, `/art`, `/certificates`, `/cv`, project case studies) are reached through section CTAs, cards, and the footer.
 - Navbar items without an available target section are hidden. For example, the Certificates item is hidden while no verified certificates exist.
 - On subpages, the same anchor links navigate back to the homepage section.
@@ -388,12 +388,15 @@ Lightbox:
 
 ### 6.8 Design
 
-A separate collection from software projects (the five project case studies stay unchanged). The homepage section previews four featured CAD works and links to the full `/design` gallery through a "View all {count} design works" CTA.
+A separate collection from software projects (the five project case studies stay unchanged). The homepage section previews four featured works, one from each category (a SOLIDWORKS assembly, an AutoCAD drawing, a Figma album, and a poster), and links to the full `/design` gallery through a "View all {count} design works" CTA.
 
 - Categories: SOLIDWORKS, AutoCAD, Figma, Poster (Project Based Learning). Only categories that currently contain published works are shown as filters, so empty planned categories never appear.
-- Works are published without invented titles, dates, or descriptions; each shows its category badge and gallery number until the owner supplies real details.
-- Gallery: category filter chips with counts (same pressed-state and live status pattern as Projects), masonry columns that keep each PNG's intrinsic aspect ratio, and a lazy-loaded lightbox with previous/next controls, keyboard arrows, Escape, and focus return.
-- Homepage teaser cards use a 4:3 crop; the gallery and lightbox never crop a work. Images are served unoptimized so the owner's PNG screenshots keep their original sharpness.
+- SOLIDWORKS and AutoCAD works and posters are published without invented titles, dates, or descriptions; each shows its category badge and gallery number until the owner supplies real details. Posters use the real titles printed on them for alt text.
+- Figma is presented as four project albums (Habify, LaporAja, Puskeshat, Rupchain) rather than loose screens. Each album card shows a layered cover preview, year, tool, title, summary, and screen count; opening it reveals a dialog with the full-size screen stage, a thumbnail filmstrip, keyboard navigation (ArrowLeft/Right, Home, End), and a metadata sidebar (year, role, team, tools, description, responsibility, learning).
+- Every Figma album states plainly that it is static UI design only, with no interactive prototype or functional app. No prototype links, fake controls, or claims of a working app are shown.
+- Image works open in a lightbox that only cycles through image works (SOLIDWORKS, AutoCAD, posters), so the gallery card number matches the lightbox counter; Figma albums never enter that image rotation.
+- Gallery: category filter chips with counts (same pressed-state and live status pattern as Projects), masonry columns that keep each work's intrinsic aspect ratio, and dialogs loaded on demand the first time a work is opened.
+- Homepage teaser cards use a 4:3 crop for images and the same layered preview stage for a Figma album; the gallery and lightbox never crop a work. Screenshots are served unoptimized so the owner's PNG exports keep their original sharpness.
 - Source files for download (AutoCAD/SOLIDWORKS) are not offered yet; a download action is only added once the owner supplies the actual files.
 
 ### 6.9 Contact
@@ -598,10 +601,13 @@ Every icon-only button must have an accessible label.
 
 ### Design
 
-- Owner-provided PNG screenshots live under `public/images/design/<category>/` (for example `solidworks/`, `autocad/`); they are published at their original resolution and never re-encoded or cropped.
-- Teaser cards use `object-cover` inside a 4:3 frame; the `/design` gallery renders the intrinsic aspect ratio and the lightbox uses `object-contain`.
-- Every work carries a visible category badge; alt text names the category and work number without inventing a title.
-- Figma app designs and posters are added later under the same content module; no placeholder works or empty category filters are shown.
+- Owner-provided SOLIDWORKS and AutoCAD PNG screenshots live under `public/images/design/solidworks/` and `public/images/design/autocad/`; they are published at their original resolution and never re-encoded or cropped.
+- Posters live under `public/images/design/poster/` as 2000×2828 WebP derivatives (quality 90) of the 4961×7016 PNG originals, which stay in the gitignored `source-assets/design/poster/` so visitors do not download ~21 MB. Their real printed titles are used for alt text.
+- Figma project screens live under `public/images/design/figma/<slug>/` as original PNG exports renamed `01-...` through `12-...` in screen order, with a README.md per project recording the screen order and static-only status. The duplicate LaporAja home export is kept outside the public build in `source-assets/design/figma/laporaja-app/`, leaving 12 unique screens per project.
+- Gallery cards, album stage, and lightbox use `object-contain` for Figma screens and posters and `unoptimized` for full-size images so they stay sharp; the Figma filmstrip thumbnails use small optimized previews, and the decorative side previews in album cards use quality 90.
+- Teaser cards use `object-cover` inside a 4:3 frame for image works and the layered album stage for Figma; the `/design` gallery renders the intrinsic aspect ratio.
+- Every work carries a visible category badge; alt text names the category and work number, or the real poster title, without inventing a title.
+- No placeholder works or empty category filters are shown.
 
 ### Audio
 

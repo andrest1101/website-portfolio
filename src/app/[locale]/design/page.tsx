@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 
 import { DesignGallery } from "@/components/design/design-gallery";
 import { PageTransition } from "@/components/layout/page-transition";
 import { Container } from "@/components/ui/container";
 import { Reveal } from "@/components/ui/reveal";
-import { designWorks } from "@content/design";
+import { getDesignWorks } from "@content/design";
 import { toLocale } from "@/i18n/routing";
 import { createPageMetadata } from "@/lib/metadata";
 
@@ -26,6 +26,8 @@ export async function generateMetadata({
 
 export default async function DesignPage() {
   const t = await getTranslations("DesignPage");
+  const locale = toLocale(await getLocale());
+  const works = getDesignWorks(locale);
 
   return (
     <PageTransition>
@@ -54,7 +56,7 @@ export default async function DesignPage() {
                 </h2>
               </div>
 
-              <DesignGallery works={designWorks} />
+              <DesignGallery works={works} />
             </Reveal>
           </Container>
         </section>
