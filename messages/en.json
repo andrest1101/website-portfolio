@@ -9,6 +9,14 @@
   "Common": {
     "close": "Close"
   },
+  "ImageZoom": {
+    "stageLabel": "Zoomable image",
+    "controlsLabel": "Image zoom controls",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "reset": "Reset zoom",
+    "hint": "Pinch or Ctrl + scroll to zoom"
+  },
   "Navigation": {
     "home": "Home",
     "about": "About",
@@ -406,6 +414,7 @@
     "openImage": "Open image {index}",
     "previous": "Previous image",
     "next": "Next image",
-    "counter": "{index} / {total}"
+    "counter": "{index} / {total}",
+    "zoomImage": "Zoom image"
   }
 }

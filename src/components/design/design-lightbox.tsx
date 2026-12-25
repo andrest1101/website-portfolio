@@ -1,12 +1,12 @@
 "use client";
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 import type { KeyboardEvent } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { ZoomableImage } from "@/components/ui/zoomable-image";
 import type { ImageDesignWork } from "@content/design";
 
 type DesignLightboxProps = {
@@ -84,21 +84,17 @@ export function DesignLightbox({
         </DialogDescription>
 
         <div className="bg-surface-2 p-4 pt-14 sm:p-6 sm:pt-14">
-          <div
-            key={active.src}
-            className="media-image-in relative h-[68svh] w-full overflow-hidden rounded-xl border border-border bg-bg"
-          >
-            <Image
+          <div key={active.src} className="media-image-in relative h-[68svh] w-full">
+            <ZoomableImage
               src={active.src}
               alt={
                 active.title
                   ? `${active.title} (${category})`
                   : t("workAlt", { category, index: position + 1 })
               }
-              fill
-              sizes="(min-width: 1024px) 72rem, 100vw"
+              width={active.width}
+              height={active.height}
               unoptimized
-              className="object-contain"
             />
           </div>
         </div>

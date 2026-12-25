@@ -9,6 +9,14 @@
   "Common": {
     "close": "Tutup"
   },
+  "ImageZoom": {
+    "stageLabel": "Gambar yang dapat di-zoom",
+    "controlsLabel": "Kontrol zoom gambar",
+    "zoomIn": "Perbesar",
+    "zoomOut": "Perkecil",
+    "reset": "Atur ulang zoom",
+    "hint": "Cubit atau Ctrl + scroll untuk zoom"
+  },
   "Navigation": {
     "home": "Beranda",
     "about": "Tentang",
@@ -406,6 +414,7 @@
     "openImage": "Buka gambar {index}",
     "previous": "Gambar sebelumnya",
     "next": "Gambar berikutnya",
-    "counter": "{index} / {total}"
+    "counter": "{index} / {total}",
+    "zoomImage": "Perbesar gambar"
   }
 }

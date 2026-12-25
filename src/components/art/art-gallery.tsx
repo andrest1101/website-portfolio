@@ -117,7 +117,7 @@ export function ArtGallery({ artworks, className }: ArtGalleryProps) {
                 />
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute top-2.5 right-2.5 grid size-8 place-items-center rounded-full border border-white/20 bg-black/40 text-white opacity-0 backdrop-blur transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
+                  className="pointer-events-none absolute top-2.5 right-2.5 grid size-8 place-items-center rounded-full border border-white/20 bg-black/45 text-white opacity-85 backdrop-blur transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
                 >
                   <ZoomIn className="size-3.5" strokeWidth={1.9} />
                 </span>

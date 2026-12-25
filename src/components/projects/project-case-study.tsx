@@ -14,6 +14,7 @@ import type { Project } from "@/types/content";
 
 import { ProjectCard } from "./project-card";
 import { ProjectCover } from "./project-cover";
+import { ProjectCoverZoom } from "./project-cover-zoom";
 import { ProjectGallery } from "./project-gallery";
 import { ProjectLinks } from "./project-links";
 import { ProjectStatusLabel } from "./project-status";
@@ -343,6 +344,7 @@ export function ProjectCaseStudy({ project, relatedProjects }: ProjectCaseStudyP
         <Container className="relative py-8 md:py-12">
           <LocalizedLink
             href="/projects"
+            transitionTypes={["nav-back"]}
             className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-fg-muted transition-colors duration-200 hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
           >
             <ArrowRight aria-hidden="true" className="size-4 rotate-180" strokeWidth={1.9} />
@@ -385,13 +387,16 @@ export function ProjectCaseStudy({ project, relatedProjects }: ProjectCaseStudyP
               ) : null}
             </div>
 
-            <ProjectCover
-              project={project}
-              index={index}
-              priority
-              sizes="(min-width: 1024px) 46vw, 100vw"
-              className="group aspect-[16/9] rounded-2xl border border-border"
-            />
+            <div className="relative">
+              <ProjectCover
+                project={project}
+                index={index}
+                priority
+                sizes="(min-width: 1024px) 46vw, 100vw"
+                className="aspect-[16/9] rounded-2xl border border-border"
+              />
+              {project.cover ? <ProjectCoverZoom image={project.cover} /> : null}
+            </div>
           </div>
 
           {metaItems.length > 0 ? (
@@ -446,7 +451,7 @@ export function ProjectCaseStudy({ project, relatedProjects }: ProjectCaseStudyP
                 </h2>
               </div>
               <Button asChild variant="secondary" className="rounded-full">
-                <LocalizedLink href="/projects">
+                <LocalizedLink href="/projects" transitionTypes={["nav-back"]}>
                   {t("allProjects")}
                   <ArrowRight aria-hidden="true" strokeWidth={1.9} />
                 </LocalizedLink>

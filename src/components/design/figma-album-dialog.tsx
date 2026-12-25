@@ -7,6 +7,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { ZoomableImage } from "@/components/ui/zoomable-image";
 import { prefersReducedMotion } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import type { FigmaProjectWork } from "@content/design";
@@ -119,17 +120,17 @@ export function FigmaAlbumDialog({
           <div className="flex shrink-0 flex-col bg-surface-2 lg:min-h-0 lg:flex-1">
             <div className="relative flex h-[42svh] shrink-0 items-center justify-center p-4 pt-14 sm:h-[46svh] sm:p-6 sm:pt-14 lg:h-auto lg:min-h-0 lg:flex-1 lg:p-8 lg:pt-14">
               <div key={screen.src} className="media-image-in relative h-full w-full">
-                <Image
+                <ZoomableImage
                   src={screen.src}
                   alt={t("screenAlt", {
                     index: position + 1,
                     total,
                     label: screen.label,
                   })}
-                  fill
-                  sizes="(min-width: 1024px) 58vw, 100vw"
+                  width={screen.width}
+                  height={screen.height}
                   unoptimized
-                  className="object-contain"
+                  allowTouchScroll
                 />
               </div>
             </div>

@@ -1,12 +1,12 @@
 "use client";
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 import type { KeyboardEvent } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { ZoomableImage } from "@/components/ui/zoomable-image";
 import type { Artwork } from "@content/art";
 
 type ArtLightboxProps = {
@@ -76,17 +76,13 @@ export function ArtLightbox({
         <DialogDescription className="sr-only">{counter}</DialogDescription>
 
         <div className="bg-surface-2 p-4 pt-14 sm:p-6 sm:pt-14">
-          <div
-            key={active.src}
-            className="media-image-in relative h-[68svh] w-full overflow-hidden rounded-xl border border-border bg-bg"
-          >
-            <Image
+          <div key={active.src} className="media-image-in relative h-[68svh] w-full">
+            <ZoomableImage
               src={active.src}
               alt={t("artworkAlt", { index: position + 1 })}
-              fill
-              sizes="(min-width: 1024px) 64rem, 100vw"
-              quality={90}
-              className="object-contain"
+              width={active.width}
+              height={active.height}
+              unoptimized
             />
           </div>
         </div>

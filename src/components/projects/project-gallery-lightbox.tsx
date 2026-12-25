@@ -1,12 +1,12 @@
 "use client";
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 import type { KeyboardEvent } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { ZoomableImage } from "@/components/ui/zoomable-image";
 import type { ProjectImage } from "@/types/content";
 
 type ProjectGalleryLightboxProps = {
@@ -42,13 +42,14 @@ export function ProjectGalleryLightbox({
     index: String(position + 1).padStart(2, "0"),
     total: String(images.length).padStart(2, "0"),
   });
+  const multiple = images.length > 1;
 
   function step(direction: 1 | -1) {
     onIndexChange((position + direction + images.length) % images.length);
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
-    if (images.length < 2) {
+    if (!multiple) {
       return;
     }
 
@@ -76,17 +77,13 @@ export function ProjectGalleryLightbox({
         <DialogDescription className="sr-only">{counter}</DialogDescription>
 
         <div className="bg-surface-2 p-4 pt-14 sm:p-6 sm:pt-14">
-          <div
-            key={active.src}
-            className="media-image-in relative h-[68svh] w-full overflow-hidden rounded-xl border border-border bg-bg"
-          >
-            <Image
+          <div key={active.src} className="media-image-in relative h-[68svh] w-full">
+            <ZoomableImage
               src={active.src}
               alt={active.alt}
-              fill
-              sizes="(min-width: 1024px) 64rem, 100vw"
-              quality={90}
-              className="object-contain"
+              width={active.width}
+              height={active.height}
+              unoptimized
             />
           </div>
         </div>
@@ -97,6 +94,7 @@ export function ProjectGalleryLightbox({
             variant="secondary"
             size="icon"
             aria-label={t("previous")}
+            disabled={!multiple}
             onClick={() => step(-1)}
             className="rounded-full"
           >
@@ -113,6 +111,7 @@ export function ProjectGalleryLightbox({
             variant="secondary"
             size="icon"
             aria-label={t("next")}
+            disabled={!multiple}
             onClick={() => step(1)}
             className="rounded-full"
           >
