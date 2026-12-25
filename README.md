@@ -7,7 +7,6 @@
   <a href="https://react.dev/"><img alt="React 19.3.1" src="https://img.shields.io/badge/React-19.3.1-149ECA?logo=react&logoColor=white" /></a>
   <a href="https://www.typescriptlang.org/"><img alt="TypeScript strict" src="https://img.shields.io/badge/TypeScript-Strict-3178C6?logo=typescript&logoColor=white" /></a>
   <a href="https://tailwindcss.com/"><img alt="Tailwind CSS v4" src="https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?logo=tailwindcss&logoColor=white" /></a>
-  <a href="https://pnpm.io/"><img alt="pnpm 12" src="https://img.shields.io/badge/pnpm-12-F69220?logo=pnpm&logoColor=white" /></a>
 </p>
 
 <p>A bilingual portfolio for <strong>Andre Robert Silitonga</strong>, a Mechatronics Engineering student and software developer based in Batam, Indonesia. It presents software projects, engineering and product-design work, creative interests, and professional background through a responsive Next.js application.</p>
