@@ -29,6 +29,7 @@ export function ProjectGallery({ images, className }: ProjectGalleryProps) {
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [lightboxLoaded, setLightboxLoaded] = useState(false);
+  const [lightboxSession, setLightboxSession] = useState(0);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
 
   if (images.length === 0) {
@@ -38,6 +39,8 @@ export function ProjectGallery({ images, className }: ProjectGalleryProps) {
   function openAt(index: number, trigger: HTMLButtonElement) {
     triggerRef.current = trigger;
     setActiveIndex(index);
+    // Remount the viewer per opening so a maximized session never carries over.
+    setLightboxSession((session) => session + 1);
     setLightboxLoaded(true);
     setOpen(true);
   }
@@ -93,6 +96,7 @@ export function ProjectGallery({ images, className }: ProjectGalleryProps) {
       {lightboxLoaded ? (
         <Suspense fallback={null}>
           <ProjectGalleryLightbox
+            key={lightboxSession}
             images={images}
             index={activeIndex}
             open={open}

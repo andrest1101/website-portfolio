@@ -459,7 +459,7 @@ export function ProjectCaseStudy({ project, relatedProjects }: ProjectCaseStudyP
             </div>
 
             <Reveal className="mt-8">
-              <ul className="grid gap-6 md:grid-cols-2">
+              <ul className="grid grid-cols-1 gap-6 md:grid-cols-2">
                 {relatedProjects.map((related) => (
                   <li key={related.slug} className="h-full">
                     <ProjectCard

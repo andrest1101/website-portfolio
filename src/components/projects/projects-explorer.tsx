@@ -82,7 +82,10 @@ export function ProjectsExplorer({ projects, categories }: ProjectsExplorerProps
       </div>
 
       {filtered.length > 0 ? (
-        <ul key={activeFilter} className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <ul
+          key={activeFilter}
+          className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3"
+        >
           {filtered.map((project, index) => (
             <li
               key={project.slug}

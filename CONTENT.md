@@ -718,3 +718,41 @@ Before publishing:
 Optional information (testimonials, inspiration links, logo, Instagram/X) may remain unpublished.
 
 The website must never expose private information merely to fill a section.
+
+---
+
+## 11. Design & Art Collections
+
+Published works live under `public/images/design/` (SOLIDWORKS, AutoCAD, poster, Figma albums) and `public/images/art/`. The owner-supplied Drive and Figma links are recorded in `README.md` files next to each asset set and are the single source for the site's `downloadUrl` / `figmaUrl` fields.
+
+### SOLIDWORKS
+
+- 13 published works in gallery order: `design_1` to `design_7`, `design_8A` to `design_8E`, and `assembly_8A_to_8E`.
+- `public/images/design/solidworks/README.md` lists 14 Drive links: `01` to `14`.
+- Entries `11` and `12` share the same Drive file as supplied; entry `14` has no matching image in the folder yet, so it is not attached to any work.
+
+### AutoCAD
+
+- 8 published works: `design_1` to `design_8`.
+- `public/images/design/autocad/README.md` lists 8 Drive links, one per work in gallery order.
+
+### Posters
+
+- 2 published posters: "Stop Distraksi Handphone" and "Cartesian: Mesin Kendali Konvensional Manual-Automatic System".
+- `public/images/design/poster/README.md` lists 2 Drive links in gallery order.
+
+### Figma
+
+- 4 static UI albums: Habify (`habify-app`), LaporAja (`laporaja-app`), Puskeshat (`puskeshat-app`), Rupchain (`rupchain-app`).
+- `public/images/design/figma/README.md` maps each project to its Figma design file. The Puskesmas Online file was originally written under the `habify-app` key by mistake; it belongs to `puskeshat-app`.
+- Only exported screens are published. The site links to the Figma file ("View in Figma") but never claims a working prototype or app.
+
+### Art
+
+- 14 hand-drawn works: `art_01` to `art_14`.
+- `public/images/art/README.md` lists 14 Drive links in gallery order. Entries `04` to `14` share the same Drive file as supplied.
+
+### Publication Notes
+
+- Drive and Figma links are published exactly as supplied; no URL is invented or silently de-duplicated.
+- Before wider distribution, confirm the owner has permission to publish the poster content and the Figma mockups (which may contain names or sample data).

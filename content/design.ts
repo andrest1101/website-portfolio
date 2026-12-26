@@ -1,5 +1,7 @@
 import type { Locale } from "@/i18n/routing";
 
+import { driveDownloadUrl } from "@content/links";
+
 /**
  * Design collection shown in the homepage teaser and the /design gallery.
  *
@@ -9,6 +11,9 @@ import type { Locale } from "@/i18n/routing";
  * metadata (sourced from the owner's README files) and a set of static UI
  * screens exported from Figma. Nothing here claims a working app or an
  * interactive prototype.
+ *
+ * Every work links to the owner-supplied source: a Google Drive file for the
+ * image works and the Figma design file for each album.
  */
 export type DesignCategory = "solidworks" | "autocad" | "figma" | "poster";
 
@@ -26,6 +31,8 @@ export type ImageDesignWork = DesignImage & {
   readonly category: "solidworks" | "autocad" | "poster";
   /** Real title printed on the work (currently only posters). Used for alt text. */
   readonly title?: string;
+  /** Owner-supplied Google Drive file that the visitor can download from. */
+  readonly downloadUrl: string;
 };
 
 export type FigmaScreen = DesignImage & {
@@ -46,6 +53,8 @@ export type FigmaProjectWork = {
   readonly role: string;
   readonly team: string;
   readonly tools: string;
+  /** Owner-supplied Figma design file for this album. */
+  readonly figmaUrl: string;
   readonly cover: DesignImage;
   readonly screens: readonly FigmaScreen[];
 };
@@ -66,6 +75,7 @@ export const designCategories: readonly DesignCategory[] = [
 type ImageWorkSource = DesignImage & {
   readonly category: ImageDesignWork["category"];
   readonly title?: LocalizedText;
+  readonly downloadUrl: string;
 };
 
 type FigmaScreenSource = DesignImage & {
@@ -83,131 +93,191 @@ type FigmaProjectSource = {
   readonly role: LocalizedText;
   readonly team: LocalizedText;
   readonly tools: string;
+  readonly figmaUrl: string;
   /** Index into `screens` of the screen used as the gallery card cover. */
   readonly coverIndex: number;
   readonly screens: readonly FigmaScreenSource[];
 };
 
+// Links follow the owner's README files in gallery order. The SOLIDWORKS
+// link file lists 14 Drive files for 13 images: `11` and `12` repeat the
+// same file id as supplied, and `14` has no matching image yet.
 const imageWorkSources: readonly ImageWorkSource[] = [
   {
     src: "/images/design/solidworks/design_1.png",
     width: 1365,
     height: 747,
     category: "solidworks",
+    // README 01
+    downloadUrl: driveDownloadUrl("1Dq7APLOBetkPb8CHc6Ihh7z7hef7x8US"),
   },
   {
     src: "/images/design/solidworks/design_2.png",
     width: 651,
     height: 741,
     category: "solidworks",
+    // README 02
+    downloadUrl: driveDownloadUrl("1i203FJapAoO9HY2sXb4yahRQxthAAoy3"),
   },
   {
     src: "/images/design/solidworks/design_3.png",
     width: 1056,
     height: 737,
     category: "solidworks",
+    // README 03
+    downloadUrl: driveDownloadUrl("1V-ygqUYRq2dYBPwdI5XKXDQYnngnD1c_"),
   },
   {
     src: "/images/design/solidworks/design_4.png",
     width: 720,
     height: 773,
     category: "solidworks",
+    // README 04
+    downloadUrl: driveDownloadUrl("1NBBV1GgKEw1OG6Vxfl-esvDg6DxMbwPV"),
   },
   {
     src: "/images/design/solidworks/design_5.png",
     width: 1045,
     height: 610,
     category: "solidworks",
+    // README 05
+    downloadUrl: driveDownloadUrl("1GoAPaPj-EjwyZLCZpQvlk_4-Z86uHgUj"),
   },
   {
     src: "/images/design/solidworks/design_6.png",
     width: 1068,
     height: 712,
     category: "solidworks",
+    // README 06
+    downloadUrl: driveDownloadUrl("1cDbX00h_CUpHUqwMT3HNycYBLL921WDd"),
   },
   {
     src: "/images/design/solidworks/design_7.png",
     width: 737,
     height: 766,
     category: "solidworks",
+    // README 07
+    downloadUrl: driveDownloadUrl("17w2G2RzUOsUlJYiWE63PGjMh0AtJjhdr"),
   },
   {
     src: "/images/design/solidworks/design_8A.png",
     width: 1152,
     height: 772,
     category: "solidworks",
+    // README 08
+    downloadUrl: driveDownloadUrl("1hZ1nCQCSqixwuT9_4qAFt2XPt9fVE1L3"),
   },
   {
     src: "/images/design/solidworks/design_8B.png",
     width: 911,
     height: 793,
     category: "solidworks",
+    // README 09
+    downloadUrl: driveDownloadUrl("1_t69X--95Tdkw8f6GfK-fxuCfFPM2YQ_"),
   },
   {
     src: "/images/design/solidworks/design_8C.png",
     width: 807,
     height: 690,
     category: "solidworks",
+    // README 10
+    downloadUrl: driveDownloadUrl("17788R08zOUT4-SJ5zRlO_k57aXU-jrMD"),
   },
   {
     src: "/images/design/solidworks/design_8D.png",
     width: 868,
     height: 832,
     category: "solidworks",
+    // README 11
+    downloadUrl: driveDownloadUrl("1ad3ck-S02hzb0dA28lwtCg8-oaScd6Ea"),
   },
   {
     src: "/images/design/solidworks/design_8E.png",
     width: 997,
     height: 592,
     category: "solidworks",
+    // README 12
+    downloadUrl: driveDownloadUrl("1ad3ck-S02hzb0dA28lwtCg8-oaScd6Ea"),
   },
   {
     src: "/images/design/solidworks/assembly_8A_to_8E.png",
     width: 1085,
     height: 802,
     category: "solidworks",
+    // README 13
+    downloadUrl: driveDownloadUrl("1bz6K4NLVryS1nglUNLY5_E0lSaeEIK2q"),
   },
   {
     src: "/images/design/autocad/design_1.png",
     width: 1058,
     height: 702,
     category: "autocad",
+    // README 01
+    downloadUrl: driveDownloadUrl("1C9uwAjzDTq3_I4yhnP28MPc7rsYPStf0"),
   },
   {
     src: "/images/design/autocad/design_2.png",
     width: 691,
     height: 682,
     category: "autocad",
+    // README 02
+    downloadUrl: driveDownloadUrl("1mxzhIKA3UeZ4B_xvEUygBzuz0G0eph9-"),
   },
   {
     src: "/images/design/autocad/design_3.png",
     width: 596,
     height: 686,
     category: "autocad",
+    // README 03
+    downloadUrl: driveDownloadUrl("13CgKyD-1rAnbp8RycUuvKqF2jytQrdDp"),
   },
   {
     src: "/images/design/autocad/design_4.png",
     width: 877,
     height: 666,
     category: "autocad",
+    // README 04
+    downloadUrl: driveDownloadUrl("1AGSdpbFfSUPhFI96KpeH71zRPQ80cRez"),
   },
   {
     src: "/images/design/autocad/design_5.png",
     width: 701,
     height: 692,
     category: "autocad",
+    // README 05
+    downloadUrl: driveDownloadUrl("1Gu5u-MaYBHfWLu0MmzgBkEX5P_83IdIh"),
   },
   {
     src: "/images/design/autocad/design_6.png",
     width: 958,
     height: 671,
     category: "autocad",
+    // README 06
+    downloadUrl: driveDownloadUrl("105URdcmcMdGyRSQtXG7pGbLMIU_oFapd"),
+  },
+  {
+    src: "/images/design/autocad/design_7.png",
+    width: 836,
+    height: 700,
+    category: "autocad",
+    // README 07
+    downloadUrl: driveDownloadUrl("1Tz0fBwv2keeKFDxFt3OuHkjurtysB_dr"),
+  },
+  {
+    src: "/images/design/autocad/design_8.png",
+    width: 897,
+    height: 701,
+    category: "autocad",
+    // README 08
+    downloadUrl: driveDownloadUrl("1_M82Y6teU04mOOCthURj8zItxaCapz1k"),
   },
   {
     src: "/images/design/poster/stop-distraksi-handphone.webp",
     width: 2000,
     height: 2828,
     category: "poster",
+    // README 01
+    downloadUrl: driveDownloadUrl("1zJiVR6e60eBDl2TO4XjBOADDYe72SyKC"),
     title: {
       en: "Stop Distraksi Handphone",
       id: "Stop Distraksi Handphone",
@@ -218,6 +288,8 @@ const imageWorkSources: readonly ImageWorkSource[] = [
     width: 2000,
     height: 2828,
     category: "poster",
+    // README 02
+    downloadUrl: driveDownloadUrl("1nTLVFy8wJ1KhgJ9Zou1g0tUpvOiMoPtd"),
     title: {
       en: "Cartesian: Mesin Kendali Konvensional Manual-Automatic System",
       id: "Cartesian: Mesin Kendali Konvensional Manual-Automatic System",
@@ -249,6 +321,8 @@ const figmaProjectSources: readonly FigmaProjectSource[] = [
     role: { en: "User Interface Designer", id: "Desainer UI" },
     team: { en: "Individual project", id: "Proyek individu" },
     tools: "Figma",
+    figmaUrl:
+      "https://www.figma.com/design/0RxTSHlumGARqDG6VWHPKM/Habify?node-id=2002-14&t=8sObPCtrC4p7eV3A-1",
     // 06-home.png: the daily dashboard is the most representative cover.
     coverIndex: 5,
     screens: [
@@ -349,6 +423,8 @@ const figmaProjectSources: readonly FigmaProjectSource[] = [
     role: { en: "User Interface Designer", id: "Desainer UI" },
     team: { en: "Individual project", id: "Proyek individu" },
     tools: "Figma",
+    figmaUrl:
+      "https://www.figma.com/design/tC0zYMkPeozZdxPW4bllb4/Portfolio-3---Lapor-Aja-?t=8sObPCtrC4p7eV3A-1",
     // 04-home.png: the home feed introduces the reporting and education flows.
     coverIndex: 3,
     screens: [
@@ -449,6 +525,8 @@ const figmaProjectSources: readonly FigmaProjectSource[] = [
     role: { en: "User Interface Designer", id: "Desainer UI" },
     team: { en: "Individual project", id: "Proyek individu" },
     tools: "Figma",
+    figmaUrl:
+      "https://www.figma.com/design/BgUsITJLv76sDBp5GJrOMv/Portfolio-1--Puskesmas-Online-?node-id=0-1&t=8sObPCtrC4p7eV3A-1",
     // 03-home.png: the home screen introduces the service and registration shortcuts.
     coverIndex: 2,
     screens: [
@@ -549,6 +627,8 @@ const figmaProjectSources: readonly FigmaProjectSource[] = [
     role: { en: "User Interface Designer", id: "Desainer UI" },
     team: { en: "Individual project", id: "Proyek individu" },
     tools: "Figma",
+    figmaUrl:
+      "https://www.figma.com/design/xSTumAniL51vASvDdOuJC4/Portfolio-2--crypto-exchange-?node-id=0-1&t=8sObPCtrC4p7eV3A-1",
     // 03-home.png: the dashboard shows the balance, quick actions, and top coins.
     coverIndex: 2,
     screens: [
@@ -640,6 +720,7 @@ function resolveImageWork(source: ImageWorkSource, locale: Locale): ImageDesignW
     width: source.width,
     height: source.height,
     category: source.category,
+    downloadUrl: source.downloadUrl,
     ...(source.title ? { title: resolveText(source.title, locale) } : {}),
   };
 }
@@ -665,6 +746,7 @@ function resolveFigmaProject(source: FigmaProjectSource, locale: Locale): FigmaP
     role: resolveText(source.role, locale),
     team: resolveText(source.team, locale),
     tools: source.tools,
+    figmaUrl: source.figmaUrl,
     cover: {
       src: coverScreen.src,
       width: coverScreen.width,

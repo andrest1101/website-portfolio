@@ -1,12 +1,13 @@
 "use client";
 
-import { ChevronLeft, ChevronRight, Info } from "lucide-react";
+import { ChevronLeft, ChevronRight, ExternalLink, Info } from "lucide-react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { ExternalAnchor } from "@/components/ui/external-anchor";
 import { ZoomableImage } from "@/components/ui/zoomable-image";
 import { prefersReducedMotion } from "@/lib/motion";
 import { cn } from "@/lib/utils";
@@ -23,7 +24,10 @@ type FigmaAlbumDialogProps = {
  * Album viewer for a Figma project, loaded on demand. Radix Dialog handles
  * Escape, focus trapping, and focus return; arrow keys, Home, and End move
  * between the static screens while the filmstrip keeps the active screen in
- * view. Nothing here simulates an interactive prototype.
+ * view. Nothing here simulates an interactive prototype; the sidebar carries
+ * the owner-supplied Figma file link for visitors who want the source design.
+ * Maximizing fills the viewport and keeps the stage above the fold on small
+ * screens; the metadata sidebar remains reachable by scrolling below it.
  */
 export function FigmaAlbumDialog({
   project,
@@ -112,7 +116,7 @@ export function FigmaAlbumDialog({
         }}
         className={
           maximized
-            ? "image-viewer-dialog !top-0 !left-0 flex !h-[100dvh] !h-[100svh] !max-h-none !w-full !max-w-none !translate-x-0 !translate-y-0 flex-col gap-0 overflow-hidden rounded-none p-0 sm:!max-w-none"
+            ? "image-viewer-dialog !top-0 !left-0 flex !h-dvh !max-h-none !w-full !max-w-none !translate-x-0 !translate-y-0 flex-col gap-0 overflow-hidden rounded-none p-0"
             : "image-viewer-dialog flex h-[min(46rem,92svh)] w-full max-w-[calc(100%-1.5rem)] flex-col gap-0 overflow-hidden p-0 sm:max-w-6xl lg:max-w-[80rem]"
         }
       >
@@ -122,11 +126,16 @@ export function FigmaAlbumDialog({
         <DialogDescription className="sr-only">{project.summary}</DialogDescription>
 
         <div className="flex min-h-0 flex-1 flex-col overflow-y-auto lg:grid lg:grid-cols-[minmax(0,1fr)_22rem] lg:overflow-hidden">
-          <div className="flex shrink-0 flex-col bg-surface-2 lg:min-h-0 lg:flex-1">
+          <div
+            className={cn(
+              "flex flex-col bg-surface-2 lg:min-h-0 lg:flex-1",
+              maximized ? "h-full min-h-0 shrink-0 lg:h-auto" : "shrink-0",
+            )}
+          >
             <div
               className={
                 maximized
-                  ? "image-viewer-media relative flex min-h-[45svh] flex-1 items-center justify-center p-3 pt-14 sm:p-6 sm:pt-14 lg:min-h-0 lg:p-8 lg:pt-14"
+                  ? "image-viewer-media relative flex min-h-0 flex-1 items-center justify-center p-3 pt-14 sm:p-6 sm:pt-14 lg:p-8 lg:pt-14"
                   : "image-viewer-media relative flex h-[42svh] shrink-0 items-center justify-center p-4 pt-14 sm:h-[46svh] sm:p-6 sm:pt-14 lg:h-auto lg:min-h-0 lg:flex-1 lg:p-8 lg:pt-14"
               }
             >
@@ -204,7 +213,7 @@ export function FigmaAlbumDialog({
                     aria-current={isActive ? "true" : undefined}
                     onClick={() => setIndex(itemIndex)}
                     className={cn(
-                      "relative h-20 shrink-0 cursor-pointer overflow-hidden rounded-lg border bg-surface-2 p-0.5 transition-[border-color,opacity,box-shadow] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus sm:h-24",
+                      "relative h-20 min-w-11 shrink-0 cursor-pointer overflow-hidden rounded-lg border bg-surface-2 p-0.5 transition-[border-color,opacity,box-shadow] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus sm:h-24",
                       isActive
                         ? "border-accent opacity-100 shadow-[0_0_0_1px_var(--accent)]"
                         : "border-border opacity-65 hover:border-fg/30 hover:opacity-100",
@@ -247,6 +256,15 @@ export function FigmaAlbumDialog({
               />
               <span>{t("staticNotice")}</span>
             </p>
+
+            <ExternalAnchor
+              href={project.figmaUrl}
+              aria-label={t("viewInFigmaLabel", { title: project.title })}
+              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-border bg-surface-2 px-4 text-sm font-medium text-fg transition-colors duration-200 hover:border-accent/40 hover:bg-bg hover:text-accent-strong"
+            >
+              <ExternalLink aria-hidden="true" className="size-4" strokeWidth={1.9} />
+              {t("viewInFigma")}
+            </ExternalAnchor>
 
             <dl className="grid grid-cols-2 gap-x-4 gap-y-3 border-t border-border pt-4 text-sm">
               <div>

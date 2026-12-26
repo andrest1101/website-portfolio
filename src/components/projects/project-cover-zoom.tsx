@@ -25,9 +25,12 @@ export function ProjectCoverZoom({ image }: ProjectCoverZoomProps) {
   const t = useTranslations("ProjectGallery");
   const [open, setOpen] = useState(false);
   const [loaded, setLoaded] = useState(false);
+  const [session, setSession] = useState(0);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
 
   function openViewer() {
+    // Remount the viewer per opening so a maximized session never carries over.
+    setSession((value) => value + 1);
     setLoaded(true);
     setOpen(true);
   }
@@ -54,6 +57,7 @@ export function ProjectCoverZoom({ image }: ProjectCoverZoomProps) {
       {loaded ? (
         <Suspense fallback={null}>
           <ProjectGalleryLightbox
+            key={session}
             images={[image]}
             index={0}
             open={open}

@@ -88,7 +88,7 @@ type ZoomableImageProps = {
 };
 
 const TOOLBAR_BUTTON_CLASS =
-  "grid size-8 place-items-center rounded-full text-fg-muted transition-colors duration-200 hover:bg-surface-2 hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
+  "grid size-11 place-items-center rounded-full text-fg-muted transition-colors duration-200 hover:bg-surface-2 hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
 
 /**
  * Fit-to-frame image stage with touchpad, touch, mouse, and keyboard zoom.
@@ -536,6 +536,29 @@ export function ZoomableImage({
     }
   }
 
+  // Clean up when the browser takes pointer capture away (for example when a
+  // finger leaves the surface or the stage is interrupted) so a stale gesture
+  // can never leave the image stuck in a dragging state.
+  function handleLostPointerCapture(event: ReactPointerEvent<HTMLDivElement>) {
+    const pointers = pointersRef.current;
+
+    if (!pointers.delete(event.pointerId)) {
+      return;
+    }
+
+    if (pointers.size === 0) {
+      gestureRef.current = null;
+      downPosRef.current = null;
+      setDragging(false);
+      return;
+    }
+
+    const [remaining] = [...pointers.values()];
+    gestureRef.current =
+      viewRef.current.scale > 1.01 ? { type: "pan", lastX: remaining.x, lastY: remaining.y } : null;
+    setDragging(false);
+  }
+
   return (
     <div
       ref={containerRef}
@@ -548,6 +571,7 @@ export function ZoomableImage({
       onPointerMove={handlePointerMove}
       onPointerUp={(event) => finishPointer(event, true)}
       onPointerCancel={(event) => finishPointer(event, false)}
+      onLostPointerCapture={handleLostPointerCapture}
       onDragStart={(event) => event.preventDefault()}
       style={{ touchAction: zoomed || !allowTouchScroll ? "none" : "pan-y" }}
       className={cn(
@@ -581,7 +605,7 @@ export function ZoomableImage({
           onClick={onToggleMaximize}
           className={cn(
             TOOLBAR_BUTTON_CLASS,
-            "absolute top-3 right-3 z-20 size-10 border border-border bg-bg/90 shadow-lg backdrop-blur",
+            "absolute top-3 right-3 z-20 size-11 border border-border bg-bg/90 shadow-lg backdrop-blur",
           )}
         >
           {maximized ? (

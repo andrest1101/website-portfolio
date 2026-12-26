@@ -41,7 +41,7 @@ export async function FeaturedProjects() {
       )}
 
       {secondary.length > 0 ? (
-        <div className="mt-6 grid gap-6 md:grid-cols-2">
+        <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
           {secondary.map((project, index) => (
             <Reveal key={project.slug} delay={100 + index * 80} className="h-full">
               <ProjectCard project={project} variant="default" />

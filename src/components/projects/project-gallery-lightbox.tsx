@@ -22,6 +22,8 @@ type ProjectGalleryLightboxProps = {
 /**
  * Full-size viewer for project images, loaded on demand. Radix Dialog handles
  * Escape, focus trapping, and focus return; arrow keys move between images.
+ * The stage fills whatever height the dialog has in both states, so the
+ * counter bar never clips on short viewports.
  */
 export function ProjectGalleryLightbox({
   images,
@@ -75,27 +77,17 @@ export function ProjectGalleryLightbox({
         }}
         className={
           maximized
-            ? "image-viewer-dialog !top-0 !left-0 flex !h-[100dvh] !h-[100svh] !max-h-none !w-full !max-w-none !translate-x-0 !translate-y-0 flex-col gap-0 overflow-hidden rounded-none p-0 sm:!max-w-none"
-            : "image-viewer-dialog flex h-[min(calc(68svh+12rem),92svh)] max-h-[92svh] w-full max-w-[calc(100%-2rem)] flex-col gap-0 overflow-hidden p-0 sm:max-w-5xl"
+            ? "image-viewer-dialog !top-0 !left-0 flex !h-dvh !max-h-none !w-full !max-w-none !translate-x-0 !translate-y-0 flex-col gap-0 overflow-hidden rounded-none p-0"
+            : "image-viewer-dialog flex h-[min(calc(100svh_-_2rem),40rem)] w-[calc(100%-2rem)] max-w-5xl flex-col gap-0 overflow-hidden p-0 sm:max-w-5xl"
         }
       >
         <DialogTitle className="sr-only">{t("viewer")}</DialogTitle>
         <DialogDescription className="sr-only">{counter}</DialogDescription>
 
-        <div
-          className={
-            maximized
-              ? "image-viewer-panel flex min-h-0 flex-1 flex-col bg-surface-2 p-3 pt-14 sm:p-6 sm:pt-14"
-              : "image-viewer-panel flex flex-none flex-col bg-surface-2 p-4 pt-14 sm:p-6 sm:pt-14"
-          }
-        >
+        <div className="image-viewer-panel flex min-h-0 flex-1 flex-col bg-surface-2 p-4 pt-14 sm:p-6 sm:pt-14">
           <div
             key={active.src}
-            className={
-              maximized
-                ? "image-viewer-media media-image-in relative min-h-0 flex-1"
-                : "image-viewer-media media-image-in relative h-[68svh] w-full flex-none"
-            }
+            className="image-viewer-media media-image-in relative min-h-0 w-full flex-1"
           >
             <ZoomableImage
               src={active.src}
@@ -109,7 +101,7 @@ export function ProjectGalleryLightbox({
           </div>
         </div>
 
-        <div className="flex items-center justify-between gap-3 border-t border-border bg-surface p-4">
+        <div className="flex flex-none items-center justify-between gap-3 border-t border-border bg-surface p-4">
           <Button
             type="button"
             variant="secondary"
